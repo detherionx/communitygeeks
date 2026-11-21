@@ -49,6 +49,10 @@
 .lx-media-art{aspect-ratio:16/9}
 .lx-media-art picture{display:block;height:100%}
 .lx-media-art img{width:100%;height:100%;object-fit:contain}
+/* Event photos in the November cards (21 Nov 2026): 3:2 crops, caption in the site caption style */
+.lx-photo{aspect-ratio:auto;margin:0}
+.lx-photo img{display:block;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.lx-photo figcaption{margin-top:8px;color:var(--muted-on-ink);font:var(--t-small)}
 /* Dark art (the talk's tombstone, from the deck) sits in a black box; lighten maps its near-black onto the box exactly */
 .lx-media-dark{border-radius:12px;background:var(--ink)}
 .lx-media-dark img{mix-blend-mode:lighten}

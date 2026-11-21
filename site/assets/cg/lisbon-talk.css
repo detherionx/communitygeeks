@@ -34,6 +34,8 @@
 /* Loading Zone slides (21 Nov 2026): /lisbon/loading-zone/. Stage photo under the intro, then the slides in one column, no text. */
 .talk-photo{max-width:480px;margin:40px 0 0}
 .talk-photo img{display:block;width:100%;height:auto;border-radius:8px}
+.talk-photo-wide{max-width:720px}   /* landscape event photos (21 Nov 2026) */
+.talk-photo figcaption{margin-top:8px;color:var(--muted);font:var(--t-small)}
 .talk-deck{display:grid;gap:24px;max-width:960px;padding:48px 0;border-top:1px solid var(--line)}
 .talk-back{margin-top:40px}
 .talk-back a{font-weight:var(--w-bold);color:var(--link)}

@@ -73,6 +73,7 @@ a.cg-feature:hover strong{text-decoration:underline;text-underline-offset:4px}
 .cg-card-trip a:hover strong,.cg-card-trip a.d:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .cg-card-plain:hover strong{text-decoration:none}
 .cg-one{display:grid}
+.cg-card .cg-sub{margin-top:16px}   /* Events menu (21 Nov 2026): "Past" under "Coming up" in the same card */
 @media (max-width:1180px){.cg-lang{display:none}}
 @media (max-width:860px){
   .js .cg-toggle{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line-on-ink);border-radius:999px;background:none;color:var(--paper);cursor:pointer;font:var(--t-body);font-weight:var(--w-bold)}
