@@ -20,7 +20,11 @@
     document.body.classList.toggle('cg-menu-open', open); if (!open) close();
   });
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeAll));
-  document.addEventListener('click', e => { if (!hdr.contains(e.target)) closeAll(); });
+  document.addEventListener('click', e => {
+    if (hdr.contains(e.target)) return;
+    const t = trigs.find(t => t.getAttribute('aria-expanded') === 'true'), f = document.activeElement, back = t && (panel(t).contains(f) || f === document.body);   // a click on blank space, not on another control
+    closeAll(); if (back) t.focus({ preventScroll: true });
+  });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const t = trigs.find(t => t.getAttribute('aria-expanded') === 'true');
