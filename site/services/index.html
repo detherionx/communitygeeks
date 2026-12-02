@@ -5,46 +5,38 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/services/">
-<title>Services: programmes for game studios and for software and AI teams · Communitygeeks</title>
-<meta name="description" content="Communitygeeks programmes for two markets: Uncopyable, Player Panel and Player Makers for game studios, Builder programmes for software and AI companies.">
+<title>Services · Community and AI for games · Communitygeeks</title>
+<meta name="description" content="Communitygeeks services sorted by buyer: AI and game-tech companies, accelerators and universities, game studios, and Player Makers.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/assets/cg/tokens.css?v=8d52a2ce">
-<link rel="stylesheet" href="/assets/cg/chrome.css?v=bfaa6e20">
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=37a91c26">
 <link rel="stylesheet" href="/assets/cg/system.css?v=7d51f47d"><style>
-/* Offer cards (28 Oct 2026): the approved menu illustrations as matching image areas (transparent art with its own margins,
-   contained, never cropped). The band sits close under the hero.
-   Two sides since 6 Nov 2026 (founder: two top paths); since 15 Nov 2026 Gaming holds Uncopyable, Player Panel and Player Makers,
-   AI & AI infrastructure holds Builder programmes. Each programme is one linked row inside its side's card. */
 .doors-band{padding-top:clamp(8px,1.5vw,16px)}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.doors .card{display:flex;flex-direction:column;gap:12px;padding:24px 32px 32px;scroll-margin-top:96px}
+.doors.doors-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.doors .card{display:flex;flex-direction:column;gap:12px;padding:24px 28px 30px;scroll-margin-top:96px}
 .doors .door-art{display:block;aspect-ratio:16/9;min-height:0;margin:0 0 4px}
 .doors .door-art picture{display:block;height:100%}
 .doors .door-art img{display:block;width:100%;height:100%;object-fit:contain}
 .doors .card .serif{color:var(--ink)}
-.doors .card .h2{font:var(--t-body);font-weight:var(--w-bold)}   /* card titles: body size, bold */
-.doors .subs{display:grid;margin-top:8px;border-top:1px solid var(--line)}
-.doors .subs a{display:grid;gap:6px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
-.doors .subs b{font:var(--t-body);font-weight:var(--w-bold)}
-.doors .subs .d{color:var(--muted);font:var(--t-body)}
-.doors .subs .meta{color:var(--muted);font:var(--t-small)}
-.doors .subs .go{color:var(--link);font:var(--t-body);font-weight:var(--w-bold);text-decoration:underline 1px;text-underline-offset:4px}
-.doors .subs a:hover .go{text-decoration-thickness:2px}
-.doors .subs a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.doors .res{margin-top:4px;font:var(--t-small)}
-.cmp{overflow-x:auto}
-.compare .grp th{padding-bottom:0;color:var(--muted);font:var(--t-small)}
-@media (max-width:900px){.doors{grid-template-columns:1fr}.doors .door-art{aspect-ratio:2/1}}
+.doors .card .h2{font:var(--t-body);font-weight:var(--w-bold)}
+.doors .meta{margin-top:auto;padding-top:8px;color:var(--muted);font:var(--t-small)}
+.makers-strip{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:24px 28px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);--link:var(--action);--focus:var(--action)}
+.makers-strip strong{display:block;font:var(--t-body);font-weight:var(--w-bold)}
+.makers-strip p{color:var(--muted);font:var(--t-body);max-width:62ch}
+.scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:1024px){.doors.doors-3{grid-template-columns:1fr}}
+@media (max-width:900px){.doors,.scope-grid{grid-template-columns:1fr}.doors .door-art{aspect-ratio:2/1}}
 @media (max-width:640px){.doors .card{padding:20px 22px 24px}}
-.pp-line{max-width:62ch;margin-top:24px;color:var(--ink);font:var(--t-body)}</style>
+.pp-line{max-width:62ch;margin-top:32px}</style>
 <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
 <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
-<meta property="og:title" content="Services: programmes for game studios and for software and AI teams">
-<meta property="og:description" content="Communitygeeks programmes for two markets: Uncopyable, Player Panel and Player Makers for game studios, Builder programmes for software and AI companies.">
+<meta property="og:title" content="Services · Community and AI for games">
+<meta property="og:description" content="Communitygeeks services sorted by buyer: AI and game-tech companies, accelerators and universities, game studios, and Player Makers.">
 <meta property="og:url" content="https://communitygeeks.ai/services/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/services-og.jpg">
@@ -52,8 +44,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two pairs of astronauts on grey benches: one pair playtests a red handheld game, the other connects a blue plug into a white software module.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Services: programmes for game studios and for software and AI teams">
-<meta name="twitter:description" content="Communitygeeks programmes for two markets: Uncopyable, Player Panel and Player Makers for game studios, Builder programmes for software and AI companies.">
+<meta name="twitter:title" content="Services · Community and AI for games">
+<meta name="twitter:description" content="Communitygeeks services sorted by buyer: AI and game-tech companies, accelerators and universities, game studios, and Player Makers.">
 <meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/services-og.jpg">
 <meta name="twitter:image:alt" content="Two pairs of astronauts on grey benches: one pair playtests a red handheld game, the other connects a blue plug into a white software module.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
@@ -66,34 +58,21 @@
   <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav">Menu</button>
   <nav class="cg-nav" id="cg-nav" aria-label="Primary">
     <button class="cg-trig is-current" type="button" aria-expanded="false" aria-controls="cg-m-services">Services<span aria-hidden="true"></span></button>
-    <div class="cg-mega cg-mega-sm" id="cg-m-services" hidden>
+    <div class="cg-mega cg-mega-md" id="cg-m-services" hidden>
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-pair">
-            
-            <div class="cg-card cg-card-trip cg-card-side"><a href="/services/#gaming"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 1200w, /assets/home/normalised/menu-uncopyable-2400.avif 2400w" sizes="380px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 1200w, /assets/home/normalised/menu-uncopyable-2400.webp 2400w" sizes="380px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>Gaming</strong></a><a class="d" href="/uncopyable/">Uncopyable: find your first players before launch</a><a class="d" href="/services/player-panel/">Player Panel: a standing group of 50 real players for your game</a><a class="d" href="/services/player-makers/">Player Makers: programmes for players who make things around your game</a><a class="d" href="/services/studio-programmes/">Studio Programmes: workshops for universities, accelerators and associations</a></div>
-            <div class="cg-card cg-card-trip cg-card-side"><a href="/services/#ai"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 1200w, /assets/home/normalised/menu-builder-programmes-2400.avif 2400w" sizes="380px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 1200w, /assets/home/normalised/menu-builder-programmes-2400.webp 2400w" sizes="380px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>AI &amp; AI infrastructure</strong></a><a class="d" href="/services/builder-programmes/">Builder programmes: grow the builder ecosystem around your product</a></div>
+          <div class="cg-trio">
+            <a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 1200w, /assets/home/normalised/menu-builder-programmes-2400.avif 2400w" sizes="320px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 1200w, /assets/home/normalised/menu-builder-programmes-2400.webp 2400w" sizes="320px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>AI &amp; game-tech companies</strong><span class="d">Live-build testing, player-trust advisory for AI tools and Player Makers programmes.</span></a>
+            <a class="cg-card" href="/services/programmes/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/research-player-contributions-800.avif 800w, /assets/home/normalised/research-player-contributions.avif 1600w" sizes="320px"><img src="/assets/home/normalised/research-player-contributions-800.webp" srcset="/assets/home/normalised/research-player-contributions-800.webp 800w, /assets/home/normalised/research-player-contributions.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Accelerators &amp; universities</strong><span class="d">Hands-on workshops and cohorts on first players and human-directed AI.</span></a>
+            <a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 1200w, /assets/home/normalised/menu-uncopyable-2400.avif 2400w" sizes="320px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 1200w, /assets/home/normalised/menu-uncopyable-2400.webp 2400w" sizes="320px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>Game studios</strong><span class="d">First players, founding communities and pre-launch blind AI checks.</span></a>
           </div>
-          <a class="cg-all" href="/services/"><b>All programmes</b><span>Formats, timelines and prices</span></a>
+          <a class="cg-all" href="/services/"><b>All services</b><span>Overview, Player Makers and how we scope work</span></a>
         </div>
       </div>
     </div>
-    <button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-research">Research<span aria-hidden="true"></span></button>
-    <div class="cg-mega" id="cg-m-research" hidden>
-      <button class="cg-x" type="button">Close ×</button>
-      <div class="cg-mgrid">
-        <div class="cg-mlinks">
-          <div class="cg-pair">
-            <a class="cg-card" href="/research/games/"><strong>Gaming</strong><span class="d">Why players choose a game and stay: first players, active communities and players as makers.</span></a>
-            <a class="cg-card" href="/research/builder-ecosystems/"><strong>AI &amp; AI infrastructure</strong><span class="d">What makes a builder ecosystem thrive, and the programmes that support it.</span></a>
-          </div>
-          <div class="cg-alls"><a class="cg-all" href="/research/"><b>Research overview</b><span>Both tracks and how the research works</span></a><a class="cg-all" href="/research/articles/"><b>All articles</b><span>Every field note, newest first</span></a></div>
-        </div>
-        <a class="cg-feature" href="/research/the-end-of-the-line/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/research-obs-009-800.avif 800w, /assets/home/normalised/research-obs-009.avif 1600w" sizes="420px"><img src="/assets/home/normalised/research-obs-009-800.webp" srcset="/assets/home/normalised/research-obs-009-800.webp 800w, /assets/home/normalised/research-obs-009.webp 1600w" sizes="420px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>The End of the Line</strong><span class="d">How builder ecosystems at AI companies are replacing traditional community management.</span><span class="sc">Field note · 15 Oct 2026</span></a>
-      </div>
-    </div>
-    <a class="cg-nojs" href="/services/">Services</a><a class="cg-nojs" href="/research/">Research</a>
+    <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/research/articles/">Research</a>
     <a class="cg-nojs" href="/events/">Events</a><button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-events">Events<span aria-hidden="true"></span></button>
     <div class="cg-mega cg-mega-sm" id="cg-m-events" hidden>
       <button class="cg-x" type="button">Close ×</button>
@@ -114,31 +93,41 @@
   <div class="wrap">
     <div class="phero-copy">
       <nav class="crumb" aria-label="Breadcrumb"><span aria-current="page">Services</span></nav>
-      <h1 class="h1" id="h1">Two markets, one way of working.</h1>
-      <p class="lede">For game studios, from first players to players who help build the game. For software and AI teams, the builder ecosystem around your product.</p>
+      <h1 class="h1" id="h1">Community and AI for games.</h1>
+      <p class="lede">Three ways we work across the games industry, plus Player Makers for live games and UGC platforms.</p>
       
-      <div class="acts"><a class="tl" href="#compare">Compare the programmes</a></div>
+      <div class="acts"><a class="tl" href="#scope">How engagements are scoped</a></div>
     </div>
     
   </div>
 </section>
 
-<section class="band doors-band" aria-label="Gaming and AI programmes">
-  <div class="wrap doors">
-    <article class="card" id="gaming" aria-labelledby="gaming-t"><span class="door-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 1200w, /assets/home/normalised/menu-uncopyable-2400.avif 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 560px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 1200w, /assets/home/normalised/menu-uncopyable-2400.webp 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 560px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><h2 class="h2" id="gaming-t">Gaming</h2><p class="serif">For game studios: from first players to players who help build the game.</p>
-      <ul class="subs"><li><a href="/uncopyable/"><b>Uncopyable</b><span class="d">Before launch: find your first players through playtests, feedback loops and small creators.</span><span class="meta">Self-paced kit · Uncopyable Sprint · Studio retainer</span><span class="go">Explore Uncopyable</span></a></li><li><a href="/services/player-panel/"><b>Player Panel</b><span class="d">In development or early access: a standing group of 50 real players for studios of 10 to 150 people.</span><span class="meta">Monthly panel · from €4,500 a month per game</span><span class="go">Explore Player Panel</span></a></li><li><a href="/services/player-makers/"><b>Player Makers</b><span class="d">For live games where players make things: mods, maps, guides, tools and AI remixes.</span><span class="meta">Maker Scan · Player Makers programme</span><span class="go">Explore Player Makers</span></a></li><li><a href="/services/studio-programmes/"><b>Studio Programmes</b><span class="d">For universities, accelerators and associations</span><span class="go">Explore Studio Programmes</span></a></li></ul><p class="res"><a class="tl" href="/research/games/#levels">The research behind it</a></p></article>
-    <article class="card" id="ai" aria-labelledby="ai-t"><span class="door-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 1200w, /assets/home/normalised/menu-builder-programmes-2400.avif 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 560px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 1200w, /assets/home/normalised/menu-builder-programmes-2400.webp 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 560px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><h2 class="h2" id="ai-t">AI &amp; AI infrastructure</h2><p class="serif">For software and AI teams: grow the builder ecosystem around your product.</p>
-      <ul class="subs"><li><a href="/services/builder-programmes/"><b>Builder programmes</b><span class="d">Developer, contributor and partner programmes, from first-project support to builder cohorts.</span><span class="meta">Programme Check · Decision Review · Programme Build · Programme Support</span><span class="go">Explore Builder programmes</span></a></li></ul></article>
+<section class="band doors-band" aria-label="Services by buyer">
+  <div class="wrap">
+    <div class="doors doors-3">
+    <article class="card" id="game-tech" aria-labelledby="game-tech-t"><span class="door-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 1200w, /assets/home/normalised/menu-builder-programmes-2400.avif 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 360px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 1200w, /assets/home/normalised/menu-builder-programmes-2400.webp 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 360px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><h2 class="h2" id="game-tech-t">AI &amp; game-tech companies</h2><p class="serif">Candid testing on a live game build, player-trust advisory for AI tools, partner workshops and platform creator tracks.</p>
+      <p class="meta">Live-Build Field Check · Decision Review · Programme Build · Ongoing Advisory</p>
+      <p><a class="tl" href="/services/game-tech/">For AI &amp; game-tech</a></p>
+    </article>
+    <article class="card" id="programmes" aria-labelledby="programmes-t"><span class="door-art"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-player-contributions-800.avif 800w, /assets/home/normalised/research-player-contributions.avif 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 360px"><img src="/assets/home/normalised/research-player-contributions-800.webp" srcset="/assets/home/normalised/research-player-contributions-800.webp 800w, /assets/home/normalised/research-player-contributions.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 360px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><h2 class="h2" id="programmes-t">Accelerators, associations &amp; universities</h2><p class="serif">Hands-on workshops and cohorts on finding a game’s first players and building games or studio ops with human-directed AI.</p>
+      <p class="meta">Project &amp; AI clinic · Sprint series · Semester companion · Cohort track</p>
+      <p><a class="tl" href="/services/programmes/">For programmes</a></p>
+    </article>
+    <article class="card" id="studios" aria-labelledby="studios-t"><span class="door-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 1200w, /assets/home/normalised/menu-uncopyable-2400.avif 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 360px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 1200w, /assets/home/normalised/menu-uncopyable-2400.webp 2400w" sizes="(max-width: 900px) calc(100vw - 32px), 360px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><h2 class="h2" id="studios-t">Game studios</h2><p class="serif">Find your first genre-fit players, keep early testers as a founding community, and test AI content and disclosure wording under NDA.</p>
+      <p class="meta">First-player sprint · Founding-player programme · Blind AI &amp; disclosure check</p>
+      <p><a class="tl" href="/services/studios/">For studios</a></p>
+    </article></div>
+    <div class="makers-strip">
+      <div><strong>Live games &amp; UGC platforms: Player Makers</strong><p>When players already build mods, maps, guides, tools or AI remixes around your game or platform: set clear ownership rules and run the first cycle.</p></div>
+      <a class="tl" href="/services/player-makers/">Explore Player Makers</a>
+    </div>
   </div>
 </section>
-<section class="band light" id="compare" aria-labelledby="cmp-t">
+<section class="band light" id="scope" aria-labelledby="scp-t">
   <div class="wrap">
-    <div class="sec-h"><h2 class="h2" id="cmp-t">Who each one is for, and what it costs.</h2></div>
-    <div class="cmp"><table class="compare">
-      <thead><tr class="grp"><td></td><th scope="colgroup" colspan="3">Gaming</th><th scope="colgroup" colspan="1">AI &amp; AI infrastructure</th></tr><tr><td></td><th scope="col">Uncopyable</th><th scope="col">Player Panel</th><th scope="col">Player Makers</th><th scope="col">Builder programmes</th></tr></thead>
-      <tbody><tr><th scope="row">For whom</th><td data-col="Uncopyable">Small game studios before launch</td><td data-col="Player Panel">Studios of 10 to 150 people with a game in development or early access, and publishers who want a panel across several games</td><td data-col="Player Makers">Studios and platforms with a live game where players already make things, or that plan to open mod support or creation tools</td><td data-col="Builder programmes">Software and AI teams deciding, launching or running a community, developer or partner programme</td></tr><tr><th scope="row">Format</th><td data-col="Uncopyable">Self-paced kit · Uncopyable Sprint · Studio retainer</td><td data-col="Player Panel">A standing panel of 50 players, one playtest round a month</td><td data-col="Player Makers">Maker Scan · Player Makers programme</td><td data-col="Builder programmes">Programme Check · Decision Review · Programme Build · Programme Support</td></tr><tr><th scope="row">Timeline</th><td data-col="Uncopyable">Kit from December 2026 · Sprint 4 weeks · Retainer monthly, 3-month minimum</td><td data-col="Player Panel">Players picked in the first two weeks, then monthly</td><td data-col="Player Makers">2 weeks · 13 weeks, stop gate after week 4</td><td data-col="Builder programmes">2 weeks · 4 weeks · 13 weeks · Ongoing, monthly</td></tr><tr><th scope="row">Price</th><td data-col="Uncopyable">Kit €149 · Sprint €1,900 · Retainer from €750/month</td><td data-col="Player Panel">From €4,500/month per game, 3-month minimum</td><td data-col="Player Makers">Maker Scan €4,000 (2 weeks) · Programme €42,000 (13 weeks)</td><td data-col="Builder programmes">€4,000 · €14,000 · €42,000 · from €4,000/month</td></tr></tbody>
-    </table></div>
-    <p class="pp-line">Running a programme for studios or students? See <a href="/services/studio-programmes/">Studio Programmes</a>.</p>
+    <div class="sec-h"><h2 class="h2" id="scp-t">How engagements are scoped</h2><p>Every piece is scoped to your team, stage and calendar. Start with a 20-minute call.</p></div>
+    <div class="scope-grid"><article class="card"><h3 class="h3">Two-week diagnostic</h3><p>Hands-on testing on our live game build plus 3 to 4 interviews (Live-Build Field Check), or active creator mapping (Maker Scan).</p></article><article class="card"><h3 class="h3">Workshops and sprint series</h3><p>Single clinics, 4-week studio sprints or 4 to 6 week cohort series tailored to your showcase or launch calendar.</p></article><article class="card"><h3 class="h3">Build and handover</h3><p>Four-week Decision Review with a clear stop gate, followed by launching your studio, founding-player or maker cohort and handing ownership back.</p></article><article class="card"><h3 class="h3">Ongoing advisory</h3><p>Monthly support agreed in writing alongside your partnerships, marketing or studio leadership team.</p></article></div>
+    <p class="pp-line"><a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=services">Book a conversation</a></p>
   </div>
 </section>
 <section class="cta" id="contact" aria-labelledby="ct-t">
@@ -150,9 +139,9 @@
 </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Communitygeeks: community and ecosystem strategy.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/uncopyable/">For indie studios: Uncopyable</a></li><li><a href="/services/player-panel/">For studios of 10 to 150: Player Panel</a></li><li><a href="/services/player-makers/">For live games: Player Makers</a></li><li><a href="/services/studio-programmes/">For universities and accelerators: Studio Programmes</a></li><li><a href="/services/builder-programmes/">For software and AI teams: Builder programmes</a></li><li><a href="/services/">All programmes</a></li></ul></nav>
-    <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/">Overview</a></li><li><a href="/research/games/">Gaming</a></li><li><a href="/research/builder-ecosystems/">AI &amp; AI infrastructure</a></li><li><a href="/research/articles/">All articles</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We bring AI into games with the players on board.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">AI &amp; game-tech companies</a></li><li><a href="/services/programmes/">Accelerators &amp; universities</a></li><li><a href="/services/studios/">Game studios</a></li><li><a href="/services/player-makers/">Player Makers</a></li><li><a href="/services/">All services</a></li></ul></nav>
+    <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
     <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>Bilbao&nbsp;·&nbsp;<span class="cg-nw">11–12 Dec</span></li><li>Taipei&nbsp;·&nbsp;<span class="cg-nw">21–24 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
     <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/about/">About</a></li><li><a href="https://cal.com/communitygeeks/30min">Book a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li></ul></nav>
   </div>

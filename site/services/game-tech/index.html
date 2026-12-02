@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://communitygeeks.ai/services/game-tech/">
+<title>AI & game-tech companies · Communitygeeks</title>
+<meta name="description" content="Candid testing on a live game build, player-trust advisory for AI tools, partner workshops and Player Makers programmes for AI and game-tech companies.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=8d52a2ce">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/research-ai-builders-800.avif 800w, /assets/home/normalised/research-ai-builders.avif 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=37a91c26">
+<link rel="stylesheet" href="/assets/cg/system.css?v=7d51f47d"><style>
+.u-page{--u-deep:var(--ink);--u-deep-2:var(--ink-2);--u-line-deep:var(--line-on-ink);--u-muted-deep:var(--muted-on-ink);--u-accent:var(--ink);--u-accent-soft:color-mix(in srgb,var(--u-accent) 6%,transparent)}
+.u-band{padding:112px 0}
+.u-band .wrap{max-width:calc(1120px + 2*var(--g))}
+.u-paper{background:var(--paper);color:var(--ink);--link:var(--action);--focus:var(--action);--btn-bg:var(--action);--btn-fg:var(--surface);--btn-bg-hover:var(--action-hover)}
+.u-white{background:var(--surface);color:var(--ink);--link:var(--action);--focus:var(--action);--btn-bg:var(--action);--btn-fg:var(--surface);--btn-bg-hover:var(--action-hover)}
+.u-deep{background:var(--u-deep);color:var(--paper);--u-accent:var(--paper);--link:var(--action-on-ink);--focus:var(--action-on-ink);--btn-bg:var(--action-on-ink);--btn-fg:var(--ink);--btn-bg-hover:var(--action-on-ink-hover)}
+.u-sh{display:grid;gap:12px;max-width:62ch;margin-bottom:48px}
+.u-sh h2{font:var(--t-h2);}
+.u-sh .intro{color:var(--muted);font:var(--t-body)}
+.u-deep .u-sh .intro{color:var(--muted-on-ink)}
+.u-note{color:var(--muted);font:var(--t-small)}
+.u-deep .u-note{color:var(--muted-on-ink)}
+.u-page .ic{width:24px;height:24px;color:var(--ink)}
+.u-deep .ic{color:var(--paper)}
+
+.u-who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.u-who li{display:grid;gap:16px;align-content:start;padding:28px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:var(--t-body)}
+.u-paper .u-scope{margin-top:24px}
+
+.u-parts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.u-parts li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:12px 16px;padding:28px;border-radius:16px;background:var(--paper);border-top:3px solid var(--u-accent)}
+.u-parts .u-ic{grid-area:1/2/2/3;align-self:start;width:84px;height:84px;margin:-8px -8px 0 0}
+.u-parts .u-ic img{display:block;width:100%;height:100%;object-fit:contain}
+.u-parts h3{grid-area:1/1;align-self:center;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.u-parts li>p{grid-column:1/-1}
+.u-parts p{max-width:56ch;color:var(--muted);font:var(--t-body)}
+.u-parts .eg,.u-take .eg{padding:14px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.u-parts .eg b,.u-take .eg b{color:var(--ink)}
+.u-take .eg{display:grid;gap:4px;max-width:58ch;margin-top:12px}
+.u-take .eg p{color:var(--muted);font:var(--t-body)}
+
+.u-cycle{margin-top:96px}
+.u-cycle-h{display:grid;gap:8px;max-width:56ch;margin-bottom:40px}
+.u-cycle-h h3{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.u-cycle-h p{color:var(--muted);font:var(--t-body)}
+.u-steps{--gap:24px;--mk:36px;--cn:color-mix(in srgb,var(--muted) 45%,transparent);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--gap)}
+.u-steps li{position:relative;display:grid;grid-template-rows:var(--mk) auto auto;gap:12px;align-content:start}
+.u-steps .mk{display:grid;place-items:center;width:var(--mk);height:var(--mk);border-radius:50%;background:var(--ink);color:var(--paper);font:var(--t-small);font-variant-numeric:tabular-nums}
+.u-steps h4{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.u-steps p{color:var(--muted);font:var(--t-body)}
+.u-steps li:not(:last-child)::after{content:"";position:absolute;top:calc(var(--mk) / 2);left:calc(var(--mk) + 10px);right:calc(10px - var(--gap));border-top:1px solid var(--cn)}
+.u-steps li:not(:last-child)::before{content:"";position:absolute;top:calc(var(--mk) / 2 - 3px);right:calc(11px - var(--gap));width:7px;height:7px;border-top:1px solid var(--cn);border-right:1px solid var(--cn);transform:rotate(45deg)}
+.u-repeat{display:flex;gap:10px;align-items:center;margin-top:32px;color:var(--ink);font:var(--t-body)}
+.u-repeat svg{flex:none;width:20px;height:20px;color:var(--muted)}
+
+.u-resp{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:48px;padding:40px;border-radius:16px;background:var(--paper)}
+.u-resp h3{margin-bottom:12px;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.u-resp ul{display:grid;gap:8px;padding-left:1.2em;list-style:disc;color:var(--ink);font:var(--t-body)}
+.u-resp li::marker{color:var(--muted)}
+.u-resp .own{margin-top:16px;color:var(--muted);font:var(--t-body)}
+
+.u-ev{padding-top:80px}
+.u-disc{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 64px;align-items:center}
+.u-disc.has-art{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.u-chart{max-width:720px;margin:0}
+.u-chart h3{margin-bottom:20px;color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
+.u-bars{display:grid;gap:16px}
+.u-bars li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 3.5rem;gap:16px;align-items:center}
+.u-bars .lb{color:var(--paper);font:var(--t-body)}
+.u-bars .tr{height:12px;border-radius:6px;background:var(--u-line-deep)}
+.u-bars .tr i{display:block;width:var(--v);height:100%;border-radius:6px;background:var(--paper)}
+.u-bars .val{color:var(--paper);text-align:right;font:var(--t-body);font-weight:var(--w-bold)}
+.u-chart figcaption{margin-top:20px;color:var(--muted-on-ink);font:var(--t-small)}
+.u-disc .u-evart{justify-self:end;width:100%;max-width:360px}
+.u-disc .u-evart img{display:block;width:100%;height:auto}
+.u-voices{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;align-items:start;margin-top:72px;padding-top:48px;border-top:1px solid var(--u-line-deep)}
+.u-voices figure{display:grid;gap:16px;margin:0}
+.u-voices blockquote,.u-voices .pass{margin:0;max-width:40ch;color:var(--paper);font:var(--t-body)}
+.u-voices .att{color:var(--muted-on-ink);font:var(--t-small)}
+.u-voices a{color:var(--link);text-decoration:underline 1px;text-underline-offset:3px}
+.u-voices a:hover{text-decoration-thickness:2px}
+.u-take{display:grid;gap:12px;justify-items:start;margin-top:96px;padding:64px 56px;border-radius:16px;background:var(--paper);color:var(--ink);--link:var(--action);--focus:var(--action)}
+.u-take .i{margin-top:12px;color:var(--ink);font:var(--t-body)}
+.u-take .h{max-width:14ch;color:var(--ink);font:var(--t-h2)}
+.u-take .x{max-width:52ch;margin-top:12px;color:var(--muted);font:var(--t-body)}
+.u-take figure{display:grid;gap:16px;margin:24px 0 0}
+.u-take blockquote{margin:0;max-width:40ch;color:var(--ink);font:var(--t-body)}
+.u-take .att{color:var(--muted);font:var(--t-small)}
+.u-take .att a{color:var(--link);text-decoration:underline 1px;text-underline-offset:3px}
+.u-take .att a:hover{text-decoration-thickness:2px}
+
+.u-prices{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.u-prices.u-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.u-price{position:relative;display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.u-price.top{border:2px solid var(--ink)}
+.u-price h3,.u-price h4{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.u-price p{color:var(--muted);font:var(--t-body)}
+.u-price p b{color:var(--ink)}
+.u-price .facts{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font:var(--t-small)}
+.u-ticks{display:grid;gap:8px;align-content:start}
+.u-ticks li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;color:var(--ink);font:var(--t-body)}
+.u-price .btn{margin-top:auto;align-self:flex-start}
+.u-price .btn-line{color:var(--ink)}
+
+.u-faq{max-width:820px;border-top:1px solid var(--line)}
+.u-faq details{border-bottom:1px solid var(--line)}
+.u-faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;list-style:none;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.u-faq summary::-webkit-details-marker{display:none}
+.u-faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:transform .2s}
+.u-faq details[open] summary::after{transform:rotate(45deg)}
+.u-faq summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.u-faq details p{max-width:62ch;padding:0 0 24px;color:var(--muted);font:var(--t-body)}
+@media (prefers-reduced-motion:reduce){.u-faq summary::after{transition:none}}
+
+.u-fgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,32vw,400px);gap:24px 64px;align-items:center}
+.u-fmain{grid-area:1/1}.u-fmeta{grid-area:2/1}.u-fart{grid-area:1/2/3/3}
+.u-final h2{max-width:22ch;color:var(--paper);font:var(--t-h2);}
+.u-final .acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:32px}
+.u-fart img{display:block;width:100%;height:auto}
+.u-final .founder{display:flex;gap:14px;align-items:center}
+.u-final .founder img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.u-final .founder p{max-width:56ch;color:var(--muted-on-ink);font:var(--t-small)}
+.u-final .founder b{color:var(--paper)}
+
+@media (max-width:1100px){.u-prices.u-three{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .u-steps{grid-template-columns:1fr;gap:24px}
+  .u-steps li{grid-template-columns:var(--mk) minmax(0,1fr);grid-template-rows:auto;column-gap:16px;row-gap:4px}
+  .u-steps .mk{grid-row:1/3}
+  .u-steps h4{grid-column:2;align-self:center}
+  .u-steps p{grid-column:2}
+  .u-steps li:not(:last-child)::after{top:calc(var(--mk) + 6px);bottom:-18px;left:calc(var(--mk) / 2);right:auto;border-top:0;border-left:1px solid var(--cn)}
+  .u-steps li:not(:last-child)::before{display:none}
+}
+@media (max-width:760px){
+  .u-band{padding:72px 0}.u-sh{margin-bottom:32px}
+  .u-who,.u-parts,.u-resp,.u-prices,.u-disc.has-art,.u-voices{grid-template-columns:1fr}
+  .u-cycle{margin-top:72px}.u-resp{padding:24px;margin-top:48px}
+  .u-ev{padding-top:56px}.u-voices{margin-top:56px;padding-top:40px}.u-take{margin-top:64px;padding:40px 24px}
+  .u-bars li{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.u-bars .tr{grid-column:1/-1;grid-row:2}
+  .u-disc .u-evart{justify-self:center;width:min(100%,280px)}
+  .u-price{padding:24px}
+  .u-fgrid{grid-template-columns:1fr}.u-fmain,.u-fmeta,.u-fart{grid-area:auto}
+  .u-fart{justify-self:center;width:min(100%,280px)}
+  .u-parts .u-ic{width:64px;height:64px;margin:-4px -4px 0 0}
+}
+
+.bp-parts li{grid-template-rows:auto auto 1fr}
+.bp-parts .sit{grid-area:1/1;color:var(--muted);font:var(--t-small)}
+.bp-parts h3{grid-area:2/1;align-self:start}
+.bp-parts .u-ic{grid-area:1/2/3/3;width:64px;height:64px;margin:0}
+.bp-parts li>p:not(.sit){grid-column:1/-1}
+.bp-steps{--art:150px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+.bp-steps li{grid-template-rows:var(--art) var(--mk) auto auto auto}
+.bp-steps li:not(:last-child)::after{top:calc(var(--art) + 12px + var(--mk) / 2);right:calc(10px - var(--gap))}
+.bp-steps li:not(:last-child)::before{top:calc(var(--art) + 12px + var(--mk) / 2 - 3px)}
+.bp-steps .art{width:100%;height:var(--art)}
+.bp-steps .art img{display:block;width:100%;height:100%;object-fit:contain}
+.bp-steps h3{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.bp-out{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.bp-marks{color:var(--ink);font:var(--t-small);font-weight:var(--w-bold)}
+.bp-inc{border-top:1px solid var(--line)}
+.bp-inc summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;cursor:pointer;list-style:none;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.bp-inc summary::-webkit-details-marker{display:none}
+.bp-inc summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+.bp-inc[open] summary::after{background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+.bp-inc summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.bp-inc>*:not(summary){margin-top:12px}
+.gate{display:grid;gap:4px;padding:12px 14px;border-left:3px solid color-mix(in srgb,currentColor 30%,transparent);background:var(--paper);border-radius:0 10px 10px 0;font:var(--t-body)}
+.gate b{color:var(--ink)}
+.offer .btn-line{color:var(--ink)}
+#options .u-resp,#formats .u-resp{background:var(--surface)}
+.bp-terms{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:20px;color:var(--muted);font:var(--t-body)}
+.bp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:56px}
+.bp-stats li{display:grid;gap:6px;padding-top:20px;border-top:1px solid var(--u-line-deep)}
+.bp-stats b{color:var(--paper);font:var(--t-h2)}
+.bp-stats span{color:var(--muted-on-ink);font:var(--t-body)}
+.bp-cases-h{margin-bottom:20px;color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
+.bp-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bp-cases li{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:24px;border-radius:16px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
+.bp-cases .org{color:var(--muted-on-ink);font:var(--t-small)}
+.bp-cases h4{color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
+.bp-cases p{color:var(--muted-on-ink);font:var(--t-body)}
+.bp-cases a{justify-self:start;color:var(--link);font:var(--t-body);text-decoration:underline 1px;text-underline-offset:3px}
+.bp-ev-acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:40px}
+@media (max-width:1100px){.bp-cases{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.opts{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .bp-parts .u-ic{width:56px;height:56px}
+  .bp-steps{grid-template-columns:1fr;gap:32px}
+  .bp-steps li{grid-template-columns:var(--mk) minmax(0,1fr);grid-template-rows:auto;column-gap:16px;row-gap:8px}
+  .bp-steps .art{grid-column:2;grid-row:1;height:auto;max-width:280px;aspect-ratio:8/5}
+  .bp-steps .mk{grid-row:2/4}
+  .bp-steps h3,.bp-steps p{grid-column:2}
+  .bp-steps li:not(:last-child)::after{top:auto;bottom:-26px;height:calc(100% - var(--mk) - 24px)}
+  .bp-stats{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:760px){.bp-cases{grid-template-columns:1fr}}
+.u-steps .mk,.offer .facts{font-variant-numeric:normal}
+.bp-book-lead{margin-top:12px;color:var(--muted-on-ink);font:var(--t-body)}
+.u-final .bp-book-btn{min-height:56px;padding:0 28px}
+.bp-book-mail{margin-top:20px;color:var(--muted-on-ink);font:var(--t-body)}
+</style>
+<link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Communitygeeks">
+<meta property="og:title" content="AI & game-tech companies">
+<meta property="og:description" content="Candid testing on a live game build, player-trust advisory for AI tools, partner workshops and Player Makers programmes for AI and game-tech companies.">
+<meta property="og:url" content="https://communitygeeks.ai/services/game-tech/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/builder-programmes-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two astronauts align and connect white software modules with matching blue plugs and sockets at a grey workbench.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI & game-tech companies">
+<meta name="twitter:description" content="Candid testing on a live game build, player-trust advisory for AI tools, partner workshops and Player Makers programmes for AI and game-tech companies.">
+<meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/builder-programmes-og.jpg">
+<meta name="twitter:image:alt" content="Two astronauts align and connect white software modules with matching blue plugs and sockets at a grey workbench.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
+<script defer src="/assets/cg/analytics.js"></script>
+</head>
+<body>
+<a class="cg-skip" href="#main">Skip to content</a>
+<header class="cg-hdr"><div class="cg-w">
+  <a class="cg-brand" href="/"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</a>
+  <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav">Menu</button>
+  <nav class="cg-nav" id="cg-nav" aria-label="Primary">
+    <button class="cg-trig is-current" type="button" aria-expanded="false" aria-controls="cg-m-services">Services<span aria-hidden="true"></span></button>
+    <div class="cg-mega cg-mega-md" id="cg-m-services" hidden>
+      <button class="cg-x" type="button">Close ×</button>
+      <div class="cg-mgrid">
+        <div class="cg-mlinks">
+          <div class="cg-trio">
+            <a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 1200w, /assets/home/normalised/menu-builder-programmes-2400.avif 2400w" sizes="320px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 1200w, /assets/home/normalised/menu-builder-programmes-2400.webp 2400w" sizes="320px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>AI &amp; game-tech companies</strong><span class="d">Live-build testing, player-trust advisory for AI tools and Player Makers programmes.</span></a>
+            <a class="cg-card" href="/services/programmes/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/research-player-contributions-800.avif 800w, /assets/home/normalised/research-player-contributions.avif 1600w" sizes="320px"><img src="/assets/home/normalised/research-player-contributions-800.webp" srcset="/assets/home/normalised/research-player-contributions-800.webp 800w, /assets/home/normalised/research-player-contributions.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Accelerators &amp; universities</strong><span class="d">Hands-on workshops and cohorts on first players and human-directed AI.</span></a>
+            <a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 1200w, /assets/home/normalised/menu-uncopyable-2400.avif 2400w" sizes="320px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 1200w, /assets/home/normalised/menu-uncopyable-2400.webp 2400w" sizes="320px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>Game studios</strong><span class="d">First players, founding communities and pre-launch blind AI checks.</span></a>
+          </div>
+          <a class="cg-all" href="/services/"><b>All services</b><span>Overview, Player Makers and how we scope work</span></a>
+        </div>
+      </div>
+    </div>
+    <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/research/articles/">Research</a>
+    <a class="cg-nojs" href="/events/">Events</a><button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-events">Events<span aria-hidden="true"></span></button>
+    <div class="cg-mega cg-mega-sm" id="cg-m-events" hidden>
+      <button class="cg-x" type="button">Close ×</button>
+      <div class="cg-mgrid">
+        <div class="cg-mlinks">
+          <div class="cg-pair"><a class="cg-card" href="/events/#bilbao-2026"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/bilbao-events-870.avif"><img src="/assets/home/normalised/bilbao-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: Bilbao, December 2026</strong><span class="d">Bilbao International Games Conference · 11–12 Dec · Attending</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Later</strong><a class="d" href="/events/#taipei-2027">Taipei Game Show · 21–24 Jan 2027</a><strong class="cg-sub">Past</strong><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <a class="cg-all" href="/events/"><b>All events</b></a>
+        </div>
+      </div>
+    </div>
+    <a href="/about/">About</a>
+    
+    <a class="cg-btn" href="#contact">Let’s talk</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="u-page">
+<section class="phero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="phero-copy">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true">›</span><span aria-current="page">AI &amp; game-tech companies</span></nav>
+      <h1 class="h1" id="h1">Help your AI and game-tech tools win over studios and players.</h1>
+      <p class="lede">Candid testing on a real game build, player-trust advisory for AI tools, partner workshops, and Player Makers programmes backed by community work on Tencent titles through ZAM and for DeepL, the AI translation company.</p>
+      
+      <div class="acts"><a class="btn btn-fill" href="#options">See how we work</a><a class="btn btn-line" href="https://cal.com/communitygeeks/30min?metadata[source]=game-tech">Book a conversation</a></div>
+    </div>
+    <figure class="phero-art sc-hero"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-ai-builders-800.avif 800w, /assets/home/normalised/research-ai-builders.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/home/normalised/research-ai-builders-800.webp" srcset="/assets/home/normalised/research-ai-builders-800.webp 800w, /assets/home/normalised/research-ai-builders.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="Two astronauts align and connect white software modules with matching blue plugs and sockets at a grey workbench." fetchpriority="high" decoding="async"></picture></figure>
+  </div>
+</section>
+
+<section class="u-band u-paper" aria-labelledby="sit-t">
+  <div class="wrap">
+    <div class="u-sh"><h2 id="sit-t">Where AI labs and game-tech platforms hit friction.</h2><p class="intro">Every recommendation draws on live game production with Claude Code, Codex and Gemini on Astroturfed at Chubby Boys Studios.</p></div>
+    <ul class="u-parts bp-parts">
+      <li><span class="u-ic" aria-hidden="true"></span>
+        <p class="sit">Studios sceptical of AI tools</p><h3>Turn sceptical game devs into honest early testers</h3><p>Structured testing on a real game build with candid feedback, so your product fixes real friction before pitching studios at scale.</p></li>
+      <li><span class="u-ic" aria-hidden="true"></span>
+        <p class="sit">Toolkits untested on live game builds</p><h3>Run a live-build field check on Astroturfed</h3><p>We test your AI workflow, plugin or agent skill directly on our own Godot and Blender build at Chubby Boys Studios and document every rough edge.</p></li>
+      <li><span class="u-ic" aria-hidden="true"></span>
+        <p class="sit">Partner programmes needing real proof</p><h3>Co-design an adoption story and studio programme</h3><p>Launch one clean founding-studio cohort or workshop track on your engagement stack so studios ship real player programmes on top of it.</p></li>
+      <li><span class="u-ic" aria-hidden="true"></span>
+        <p class="sit">Players modding or remixing on your platform</p><h3>Launch a structured Player Makers cycle</h3><p>Clear review rules, credit standards and a first creator cohort when players build mods, maps or AI remixes around games on your platform.</p></li></ul>
+  </div>
+</section>
+
+<section class="u-band u-white" aria-labelledby="how-t">
+  <div class="wrap bp-steps-wrap">
+    <div class="u-sh"><h2 id="how-t">From live-build test to a repeatable programme.</h2></div>
+    <ol class="u-steps bp-steps">
+      <li><picture class="art"><source type="image/avif" srcset="/assets/home/normalised/about-responses-normalised-512.avif 512w, /assets/home/normalised/about-responses-normalised.avif 1024w" sizes="(max-width: 900px) 280px, 360px"><img src="/assets/home/normalised/about-responses-normalised-512.webp" srcset="/assets/home/normalised/about-responses-normalised-512.webp 512w, /assets/home/normalised/about-responses-normalised.webp 1024w" sizes="(max-width: 900px) 280px, 360px" width="1024" height="1024" alt="A white feedback card with a blue speech bubble stands on a charcoal base." loading="lazy" decoding="async"></picture><span class="mk" aria-hidden="true">1</span><h3>Test on a real game build and interview studios</h3><p>We talk with your partner, DevRel and product leads, interview game studios, and run your workflow directly on Astroturfed.</p><p class="bp-out">A grounded report of what works and what stalls studios.</p></li>
+      <li><picture class="art"><source type="image/avif" srcset="/assets/home/normalised/research-obs-004-800.avif 800w, /assets/home/normalised/research-obs-004.avif 1600w" sizes="(max-width: 900px) 280px, 360px"><img src="/assets/home/normalised/research-obs-004-800.webp" srcset="/assets/home/normalised/research-obs-004-800.webp 800w, /assets/home/normalised/research-obs-004.webp 1600w" sizes="(max-width: 900px) 280px, 360px" width="1600" height="1000" alt="An astronaut turns a blue dial to choose between two routes on a simple navigation desk." loading="lazy" decoding="async"></picture><span class="mk" aria-hidden="true">2</span><h3>Design the trust or partner move</h3><p>We match options against studio expectations and your team capacity, naming one concrete programme, workshop track or partner flow.</p><p class="bp-out">Scoped options and one clear plan with a named owner.</p></li>
+      <li><picture class="art"><source type="image/avif" srcset="/assets/home/normalised/research-community-ecosystem-800.avif 800w, /assets/home/normalised/research-community-ecosystem.avif 1600w" sizes="(max-width: 900px) 280px, 360px"><img src="/assets/home/normalised/research-community-ecosystem-800.webp" srcset="/assets/home/normalised/research-community-ecosystem-800.webp 800w, /assets/home/normalised/research-community-ecosystem.webp 1600w" sizes="(max-width: 900px) 280px, 360px" width="1600" height="1000" alt="Two astronauts pass a blue-spined handbook through an open doorway, sharing knowledge beyond the platform boundary." loading="lazy" decoding="async"></picture><span class="mk" aria-hidden="true">3</span><h3>Launch the first cycle and hand it over</h3><p>We run the first studio cohort, workshop module or maker cycle with your team, adjust what slowed studios down and hand over the playbook.</p><p class="bp-out">A repeatable programme owned by your team.</p></li></ol>
+  </div>
+</section>
+
+<section class="u-band u-paper" id="options" aria-labelledby="op-t">
+  <div class="wrap">
+    <div class="u-sh"><h2 id="op-t">Four ways to work together.</h2><p class="intro">Platform where players build mods, maps or AI remixes? See <a href="/services/player-makers/">Player Makers</a>.</p></div>
+    <div class="opts">
+      <article class="offer" id="check"><h3 class="h3">Live-Build Field Check</h3><p class="facts"><span>2 weeks</span><span>Hands-on build test plus 3 to 4 studio interviews</span></p>
+        <p>We test your AI tool, workflow or partner kit directly on Astroturfed in Godot and Blender, pair it with candid studio feedback, and walk your team through the fixes.</p>
+        <details class="bp-inc"><summary>What’s included</summary>
+          <ul class="ticks"><li>Kickoff call to agree the workflow, SDK or partner kit to test.</li><li>Hands-on run against our live Godot and Blender game project plus 3 to 4 studio interviews.</li><li>Written map of what worked cleanly, where studios stall and what to change next, reviewed in a 60-minute walkthrough.</li></ul></details>
+        <span></span><a class="btn btn-line" href="https://cal.com/communitygeeks/30min?metadata[source]=game-tech">Book a Field Check</a></article>
+      <article class="offer" id="review"><h3 class="h3">Decision Review</h3><p class="facts"><span>4 weeks</span><span>8 to 10 studio and partner interviews</span></p>
+        <p>For game-tech and AI product leads deciding which studio programme, disclosure standard or creator track to launch or reshape.</p>
+        <p class="bp-marks">Possible outcomes: Go ahead · Change course · Hold off</p>
+        <details class="bp-inc"><summary>What’s included</summary>
+          <ul class="ticks"><li>8 to 10 interviews across your team, game studios and partners, plus a review of docs and onboarding.</li><li>Clear picture of what studios trust and what your team can realistically run.</li><li>Scoped options and one clear recommendation agreed with your budget owner.</li></ul></details>
+        <span></span><a class="btn btn-line" href="https://cal.com/communitygeeks/30min?metadata[source]=game-tech">Discuss a Decision Review</a></article>
+      <article class="offer feature" id="build"><h3 class="h3">Programme Build</h3><p class="facts"><span>13 weeks</span><span>Includes 4-week Review and stop gate</span></p>
+        <p>For a founding-studio cohort, workshop series or partner programme you want live and handed over on a set schedule.</p>
+        <details class="bp-inc"><summary>What’s included</summary>
+          <ul class="ticks"><li>Weeks 1 to 4: the Decision Review and studio baseline.</li><li>Weeks 5 to 13: programme design, launch with your team, first studio cohort, one adjustment and handover.</li></ul>
+          <p class="gate"><b>Stop gate after week 4</b>Stop at week 4 and keep the decision, or approve the 9-week build.</p>
+          <p class="note">Includes a 90-day check after handover based on your team’s reporting.</p></details>
+        <span></span><a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=game-tech">Book a conversation</a></article>
+      <article class="offer" id="support"><h3 class="h3">Ongoing Advisory</h3><p class="facts"><span>Monthly</span><span>Scoped in writing</span></p>
+        <p>Specialist help alongside your partnerships, marketing or programme teams while running studio cohorts or regional workshops.</p>
+        <details class="bp-inc"><summary>What’s included</summary>
+          <ul class="ticks"><li>Studio and player reaction checks ahead of new AI tool or platform launches.</li><li>Working sessions with the leads running your partner or studio tracks.</li><li>Quarterly review of studio adoption stories and priorities with your sponsor.</li></ul></details>
+        <span></span><a class="btn btn-line" href="#contact">Discuss your programme</a></article>
+    </div>
+    <div class="u-resp">
+      <div><h3>We bring</h3><ul><li>Hands-on testing on a live AI-built game prototype</li><li>Studio interviews and player-trust evidence</li><li>Scoped options and one clear recommendation</li><li>Programme design with your internal owner</li><li>Launch support, handover and a 90-day check</li></ul></div>
+      <div><h3>You bring</h3><ul><li>A sponsor who approves scope and budget</li><li>An operator or partner lead who owns the track after handover</li></ul></div>
+    </div>
+    <p class="bp-terms"><a class="tl" href="/services/game-tech/terms/">Scope, responsibilities and exclusions</a></p>
+  </div>
+</section>
+
+<section class="u-band u-deep" aria-labelledby="ev-t">
+  <div class="wrap">
+    <div class="u-sh"><h2 id="ev-t">Built on comparative research and live testing.</h2><p class="intro">Grounded in our study of AI and games programmes plus daily production with agents.</p></div>
+    <ul class="bp-stats"><li><b>29</b><span>practitioner conversations</span></li><li><b>230+</b><span>AI and software companies mapped</span></li></ul>
+    <h3 class="bp-cases-h">Public programmes we studied</h3>
+    <ul class="bp-cases"><li><p class="org">Zed</p><h4>Zed Guild</h4><p>Contributors move through tracks as their skills grow, from reproducing bugs to shipping features.</p><a href="https://zed.dev/blog/zed-guild-retrospective" rel="noopener">Zed’s retrospective<span class="sr">: Zed Guild</span></a></li><li><p class="org">Nebius</p><h4>Nebius Fellows</h4><p>Fellows host meetups, write tutorials, build open source on Nebius and share product feedback.</p><a href="https://nebius.com/fellows" rel="noopener">Nebius Fellows<span class="sr">: Nebius Fellows</span></a></li><li><p class="org">Anthropic</p><h4>Claude Community Ambassadors</h4><p>Ambassadors host meetups, workshops and hackathons.</p><a href="https://claude.com/community/ambassadors" rel="noopener">The ambassador programme<span class="sr">: Claude Community Ambassadors</span></a></li><li><p class="org">Fireworks AI</p><h4>Developer partners</h4><p>Tool builders show their integration works, document it from a template and apply.</p><a href="https://docs.fireworks.ai/ecosystem/integrations_process" rel="noopener">The integration process<span class="sr">: Developer partners</span></a></li><li><p class="org">Atlassian</p><h4>Atlassian Developer Engagement Pilot</h4><p>A closed developer lane inside the Atlassian Champions programme, set up to measure developer-to-developer impact before scaling to more cohorts.</p><a href="https://community.atlassian.com/forums/Community-Announcements-articles/Inside-the-Developer-Engagement-Pilot-Who-s-in-and-what-s-next/ba-p/3264771" rel="noopener">Atlassian’s announcement: Inside the Developer Engagement Pilot<span class="sr">: Atlassian Developer Engagement Pilot</span></a></li></ul>
+    <div class="bp-ev-acts"><a class="btn btn-line" href="/research/articles/">Read the research</a><a class="tl" href="/research/articles/#basis">How the research works</a></div>
+  </div>
+</section>
+
+<section class="u-band u-white" aria-labelledby="faq-t">
+  <div class="wrap">
+    <h2 class="sr" id="faq-t">Questions</h2>
+    <div class="u-faq"><details name="gt-faq"><summary>What happens at the stop gate in Programme Build?</summary><p>At the end of week 4 you decide: stop and keep the Decision Review findings, or approve the 9-week launch and handover.</p></details><details name="gt-faq"><summary>What do you need from our team?</summary><p>A sponsor who owns partner or adoption outcomes, plus a lead who runs the programme after handover.</p></details><details name="gt-faq"><summary>Do you build our underlying software or host DevRel engineers?</summary><p>No. Your engineering and partner teams own the product; we bring game-studio testing, player-trust strategy and programme execution.</p></details><details name="gt-faq"><summary>Platform where players make mods, maps or AI remixes?</summary><p>See <a href="/services/player-makers/">Player Makers</a> for dedicated creator-cycle design.</p></details></div>
+  </div>
+</section>
+
+<section class="u-band u-deep u-final" id="contact" aria-labelledby="ct-t">
+  <div class="wrap u-fgrid">
+    <div class="u-fmain">
+    <h2 id="ct-t">Tell us what you are putting in front of studios.</h2>
+    <div class="acts"><a class="btn btn-fill bp-book-btn" href="https://cal.com/communitygeeks/30min?metadata[source]=game-tech">Book a conversation</a></div>
+    <p class="bp-book-mail">Prefer email? <a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></p>
+    </div>
+    <picture class="u-fart"><source type="image/avif" srcset="/assets/home/normalised/research-ai-builders-800.avif 800w, /assets/home/normalised/research-ai-builders.avif 1600w" sizes="(max-width: 900px) 280px, 40vw"><img src="/assets/home/normalised/research-ai-builders-800.webp" srcset="/assets/home/normalised/research-ai-builders-800.webp 800w, /assets/home/normalised/research-ai-builders.webp 1600w" sizes="(max-width: 900px) 280px, 40vw" width="1600" height="1000" alt="Two astronauts align and connect white software modules with matching blue plugs and sockets at a grey workbench." loading="lazy" decoding="async"></picture>
+    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks and Chubby Boys Studios. Community work on Tencent titles through ZAM, for DeepL, the AI translation company, including the Bridges launch, and building Astroturfed with AI agents.</p></div></div>
+  </div>
+</section>
+</div>
+ </main>
+<footer class="cg-foot"><div class="cg-w">
+  <div class="cg-fgrid">
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We bring AI into games with the players on board.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">AI &amp; game-tech companies</a></li><li><a href="/services/programmes/">Accelerators &amp; universities</a></li><li><a href="/services/studios/">Game studios</a></li><li><a href="/services/player-makers/">Player Makers</a></li><li><a href="/services/">All services</a></li></ul></nav>
+    <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
+    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>Bilbao&nbsp;·&nbsp;<span class="cg-nw">11–12 Dec</span></li><li>Taipei&nbsp;·&nbsp;<span class="cg-nw">21–24 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
+    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/about/">About</a></li><li><a href="https://cal.com/communitygeeks/30min">Book a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li></ul></nav>
+  </div>
+  <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
+</div></footer>
+<script src="/assets/cg/site.js?v=34211529" defer></script>
+</body>
+</html>
