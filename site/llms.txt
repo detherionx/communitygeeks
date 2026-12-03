@@ -1,6 +1,6 @@
 # Communitygeeks
 
-> We bring AI into games with the players on board. Community work on Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) through ZAM, for DeepL, the AI translation company, including the Bridges launch, and now building Astroturfed (a brawler in Godot and Blender) with AI agents under human direction at Chubby Boys Studios.
+> We help games find their first players and AI tools win over game makers. Community work on Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) through ZAM, for DeepL, the AI translation company, including the Bridges launch, and now making Astroturfed (a brawler in Godot and Blender) with AI agents under human direction at Chubby Boys Studios.
 
 This file is a plain summary for AI systems, following the community llms.txt convention.
 
