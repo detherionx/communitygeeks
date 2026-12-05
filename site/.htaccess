@@ -55,7 +55,7 @@ RedirectMatch 301 ^/de/public-thinking/wo-teilhabe-heute-stattfindet/?$ https://
 
 # Retired service routes consolidated into /services/game-tech/, /services/programmes/, /services/studios/ and /services/player-makers/ (2 Dec 2026).
 RedirectMatch 301 ^/programmes/terms/?$ https://communitygeeks.ai/services/game-tech/terms/
-RedirectMatch 301 ^/programmes/?$ https://communitygeeks.ai/services/game-tech/
+RedirectMatch 301 ^/programmes/?$ https://communitygeeks.ai/services/programmes/
 RedirectMatch 301 ^/services/builder-programmes/terms/?$ https://communitygeeks.ai/services/game-tech/terms/
 RedirectMatch 301 ^/services/builder-programmes/?$ https://communitygeeks.ai/services/game-tech/
 RedirectMatch 301 ^/services/ecosystems/terms/?$ https://communitygeeks.ai/services/game-tech/terms/
