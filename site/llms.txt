@@ -1,16 +1,16 @@
 # Communitygeeks
 
-> Build with the people around your product. Player programmes for game studios, practical workshops for universities and accelerators, and builder ecosystems for software, game-tech and AI teams. Community work on Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) through ZAM, for DeepL, the AI translation company, including the Bridges launch, and now making Astroturfed (a 2.5D co-op brawler in Godot and Blender) at Chubby Boys Studios.
+> Player retention and developer adoption for games and tech. Strategic advisory, hands-on workshops and community programmes grounded in AAA games (Tencent titles through ZAM), enterprise AI (DeepL, including the Bridges launch), and now making Astroturfed (a 2.5D co-op brawler in Godot and Blender) at Chubby Boys Studios.
 
 This file is a plain summary for AI systems, following the community llms.txt convention.
 
 ## Key pages
 
-- [Home](https://communitygeeks.ai/): buyer-sorted overview for game studios, accelerators and universities, and software/game-tech/AI teams, plus Chubby Boys Studios, selected experience and latest research.
+- [Home](https://communitygeeks.ai/): buyer-sorted overview for universities and accelerators, publishers and game studios, and gaming platforms and tech teams, plus Chubby Boys Studios, selected experience and latest research.
 - [Services](https://communitygeeks.ai/services/): buyer-sorted overview of Communitygeeks services (no public fee schedule; all work scoped individually).
-- [Game studios](https://communitygeeks.ai/services/studios/): pre-launch first-player sprints, founding-player cohorts on your own Discord or platform tools, and NDA blind checks on store assets when requested. Terms: https://communitygeeks.ai/services/studios/terms/
-- [Accelerators, associations & universities](https://communitygeeks.ai/services/programmes/): hands-on workshops and cohorts where every team works on its own game (first players, playtests and community building by default, plus optional studio workflow modules when requested).
-- [Software, game-tech & AI teams](https://communitygeeks.ai/services/game-tech/): live-build field checks on a real game build, builder cohorts, partner workshops and studio adoption programmes. Terms: https://communitygeeks.ai/services/game-tech/terms/
+- [Universities, accelerators & events](https://communitygeeks.ai/services/programmes/): hands-on workshops and cohort programmes where every team works on its own game (first players, playtests and community building by default, plus optional studio workflow modules when requested).
+- [Publishers & game studios](https://communitygeeks.ai/services/studios/): structured playtest programmes, founding communities and player-retention systems for funded, AA and AAA teams, plus optional NDA blind checks on store assets when requested. Terms: https://communitygeeks.ai/services/studios/terms/
+- [Gaming platforms & tech teams](https://communitygeeks.ai/services/game-tech/): developer programmes, builder cohorts, partner workshops and live-build field checks on a real game build. Terms: https://communitygeeks.ai/services/game-tech/terms/
 - [Player Makers](https://communitygeeks.ai/services/player-makers/): Maker Scan and Player Makers cycles for live games and UGC platforms whose players build mods, maps, guides, tools and AI remixes. Terms: https://communitygeeks.ai/services/player-makers/terms/
 - [Research](https://communitygeeks.ai/research/articles/): every field note and case study in one chronological stream (newest first), plus how the research works. German versions: https://communitygeeks.ai/de/research/articles/
 - [About](https://communitygeeks.ai/about/): founder background, Chubby Boys Studios and the shared premise behind Communitygeeks.
