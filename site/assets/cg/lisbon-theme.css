@@ -27,6 +27,9 @@ header:not(.cg-hdr) a{font-weight:var(--w-regular)!important}  /* the talk deck 
 
 /* Folded article label (28 Oct 2026): author line under the title, article meta style */
 .reading .byline{margin-top:12px;color:var(--muted);font:var(--t-small)}
+.reading{max-width:668px}
+.reading h2{margin-top:44px;margin-bottom:14px}
+.reading-crumb{margin:0 0 14px;color:var(--muted);font:var(--t-small)}
 
 /* Approved Lisbon article images (28 Oct 2026): autumn lead image (opaque, 16:9) and the transparent game-night scene after Terra's question */
 .reading-figure{margin:36px 0}

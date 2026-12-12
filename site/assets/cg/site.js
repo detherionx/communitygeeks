@@ -8,7 +8,10 @@
     if (t.getAttribute('aria-expanded') !== 'true') return;
     t.setAttribute('aria-expanded', 'false'); panel(t).hidden = true; if (back) t.focus();
   });
-  const closeAll = () => { close(); nav.classList.remove('open'); tog.setAttribute('aria-expanded', 'false'); tog.textContent = 'Menu'; document.body.classList.remove('cg-menu-open'); };
+  const menuLbl = tog.dataset.menu || 'Menu', closeLbl = tog.dataset.close || 'Close';
+  const closeAll = () => { close(); nav.classList.remove('open'); tog.setAttribute('aria-expanded', 'false'); tog.textContent = menuLbl; document.body.classList.remove('cg-menu-open'); };
+  const desktopMQ = window.matchMedia('(min-width: 861px)');
+  desktopMQ.addEventListener('change', e => { if (e.matches && nav.classList.contains('open')) closeAll(); });
   trigs.forEach(t => t.addEventListener('click', () => {
     const open = t.getAttribute('aria-expanded') === 'true'; close();
     if (!open) { t.setAttribute('aria-expanded', 'true'); panel(t).hidden = false; panel(t).querySelector('a').focus({ preventScroll: true }); }
@@ -16,7 +19,7 @@
   nav.querySelectorAll('.cg-x').forEach(b => b.addEventListener('click', () => close(true)));
   tog.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
-    tog.setAttribute('aria-expanded', String(open)); tog.textContent = open ? 'Close' : 'Menu';
+    tog.setAttribute('aria-expanded', String(open)); tog.textContent = open ? closeLbl : menuLbl;
     document.body.classList.toggle('cg-menu-open', open); if (!open) close();
   });
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeAll));
@@ -26,6 +29,16 @@
     closeAll(); if (back) t.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && nav.classList.contains('open') && !desktopMQ.matches) {
+      const els = [tog, ...nav.querySelectorAll('a[href],button:not([disabled])')].filter(el => el.getClientRects().length > 0 && !el.closest('[hidden]'));
+      if (els.length) {
+        const first = els[0], last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!els.includes(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
     if (e.key !== 'Escape') return;
     const t = trigs.find(t => t.getAttribute('aria-expanded') === 'true');
     if (t) close(true); else if (nav.classList.contains('open')) { closeAll(); tog.focus(); }

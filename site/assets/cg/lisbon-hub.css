@@ -83,7 +83,8 @@
 .lx-content .lx-note{font:var(--t-small);color:var(--muted)}
 .lx-contribute{display:flex;justify-content:space-between;align-items:center;gap:40px;padding-top:72px}
 .lx-contribute h2{max-width:25ch;margin-bottom:14px}
-.lx-contribute>a{margin:0;white-space:nowrap}
+.lx-contribute .lx-contribute-acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;flex:none}
+.lx-contribute .lx-contribute-acts a{margin:0;white-space:nowrap}
 .lx-contribute .lx-contribute-g{margin-top:10px}
 /* Two tracks (30 Oct 2026): the hero's path buttons (shared .hero-route, theme.css) lead to two stacked sections, blue
    Lisbon Community Week then red DevGAMM Lisbon. A short rule in the track colour sits above each heading: decorative, no text. */
@@ -128,7 +129,7 @@
   .lx-mentor .lx-availability div{flex-direction:column;gap:2px}
   .lx-track+.lx-track{margin-top:48px}
   .lx-mini{padding:22px}
-  .lx-contribute>a{margin-top:22px}
+  .lx-contribute .lx-contribute-acts{margin-top:22px}
 }
 @media (prefers-reduced-motion:reduce){.lx-leaf,.lx-motion{display:none;animation:none}}
 /* Talk card question buttons (11 Nov 2026) */
@@ -141,7 +142,7 @@
 /* Ticket lines in body size, not small (11 Nov 2026) */
 .lx-content .lx-tickets{font:var(--t-body)}
 /* City archive (21 Nov 2026): each visit is one section, its H2 then its tracks in date order (the 15 Nov "Earlier" band is gone) */
-.lx-visit-h{margin-bottom:40px}
+.lx-page .lx-visit-h{margin-bottom:40px}
 .lx-content .lx-def{margin-top:16px}
 .lx-dark dd a{font-weight:var(--w-bold)}
-@media (max-width:760px){.lx-visit-h{margin-bottom:28px}}
+@media (max-width:760px){.lx-page .lx-visit-h{margin-bottom:28px}}

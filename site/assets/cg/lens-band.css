@@ -60,19 +60,14 @@
 .lens-x-dl-body h3{margin:0;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
 .lens-x-dl-body p{max-width:48ch;margin:0;color:var(--charcoal);font:var(--t-body)}
 .lens-x-dl-body .btn{margin-top:var(--space-8)}
-.lens-x .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;text-align:center;transition:translate .2s,background-color .2s,box-shadow .2s;font:var(--t-body);font-weight:var(--w-bold)}
+.lens-x .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;text-decoration:none;text-align:center;transition:translate .2s,background-color .2s,box-shadow .2s;font:var(--t-body);font-weight:var(--w-bold)}
 .lens-x .btn:hover{translate:0 -2px}
 .lens-x .btn-fill{background:var(--btn-bg);color:var(--btn-fg)}
 .lens-x .btn-fill:hover{background:var(--btn-bg-hover)}
 .lens-x .btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .lens-x-dl-body .lens-x-meta{color:var(--muted);font:var(--t-small)}
 
-/* Entrance, once (lens-band.js adds .is-pre only when the exhibit starts below the fold and motion is allowed). */
 .lens-x :is(h2,.lens-x-sub,.lens-x-art,.lens-x-h){transition:opacity .3s ease-out,translate .3s ease-out}
-.lens-x-sub{transition-delay:60ms}.lens-x-art{transition-delay:120ms}
-.lens-x-h:nth-of-type(1){transition-delay:200ms}.lens-x-h:nth-of-type(2){transition-delay:240ms}.lens-x-h:nth-of-type(3){transition-delay:280ms}
-.lens-x-h:nth-of-type(4){transition-delay:320ms}.lens-x-h:nth-of-type(5){transition-delay:360ms}.lens-x-h:nth-of-type(6){transition-delay:400ms}
-.lens-x.is-pre :is(h2,.lens-x-sub,.lens-x-art,.lens-x-h){opacity:0;translate:0 12px}
 
 @media (max-width:640px){
   /* Phones: one column of compact rows reads better than a 2 x 3 grid, where every question wraps onto three lines at 360px. */

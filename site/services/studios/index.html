@@ -6,19 +6,19 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/services/studios/">
 <title>Publishers & game studios · Player retention and founding communities · Communitygeeks</title>
-<meta name="description" content="Structured playtest loops, founding-player programmes and portfolio pilots for funded, AA and AAA teams.">
+<meta name="description" content="First-player cohorts, recurring player panels and portfolio pilots for funded, AA and AAA teams.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/assets/cg/tokens.css?v=8d52a2ce">
 <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/uncopyable-hero-800.avif 800w, /assets/home/normalised/uncopyable-hero.avif 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
-<link rel="stylesheet" href="/assets/cg/chrome.css?v=37a91c26">
-<link rel="stylesheet" href="/assets/cg/system.css?v=7d51f47d"><style>
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=f16ade10">
+<link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9"><style>
 .u-page{--u-deep:var(--ink);--u-deep-2:var(--ink-2);--u-line-deep:var(--line-on-ink);--u-muted-deep:var(--muted-on-ink);--u-accent:var(--ink);--u-accent-soft:color-mix(in srgb,var(--u-accent) 6%,transparent)}
-.u-band{padding:112px 0}
+.u-band{padding:clamp(56px,6vw,84px) 0}
 .u-band .wrap{max-width:calc(1120px + 2*var(--g))}
 .u-paper{background:var(--paper);color:var(--ink);--link:var(--action);--focus:var(--action);--btn-bg:var(--action);--btn-fg:var(--surface);--btn-bg-hover:var(--action-hover)}
 .u-white{background:var(--surface);color:var(--ink);--link:var(--action);--focus:var(--action);--btn-bg:var(--action);--btn-fg:var(--surface);--btn-bg-hover:var(--action-hover)}
 .u-deep{background:var(--u-deep);color:var(--paper);--u-accent:var(--paper);--link:var(--action-on-ink);--focus:var(--action-on-ink);--btn-bg:var(--action-on-ink);--btn-fg:var(--ink);--btn-bg-hover:var(--action-on-ink-hover)}
-.u-sh{display:grid;gap:12px;max-width:62ch;margin-bottom:48px}
+.u-sh{display:grid;gap:12px;max-width:62ch;margin-bottom:32px}
 .u-sh h2{font:var(--t-h2);}
 .u-sh .intro{color:var(--muted);font:var(--t-body)}
 .u-deep .u-sh .intro{color:var(--muted-on-ink)}
@@ -29,7 +29,8 @@
 
 .u-who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .u-who li{display:grid;gap:16px;align-content:start;padding:28px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:var(--t-body)}
-.u-paper .u-scope{margin-top:24px}
+.u-white .u-who li{background:var(--paper)}
+.u-paper .u-scope,.u-white .u-scope{margin-top:24px}
 
 .u-parts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .u-parts li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:12px 16px;padding:28px;border-radius:16px;background:var(--paper);border-top:3px solid var(--u-accent)}
@@ -38,12 +39,12 @@
 .u-parts h3{grid-area:1/1;align-self:center;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
 .u-parts li>p{grid-column:1/-1}
 .u-parts p{max-width:56ch;color:var(--muted);font:var(--t-body)}
-.u-parts .eg,.u-take .eg{padding:14px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.u-parts .eg,.u-take .eg{padding:12px 0 0;border-top:1px solid var(--line)}
 .u-parts .eg b,.u-take .eg b{color:var(--ink)}
-.u-take .eg{display:grid;gap:4px;max-width:58ch;margin-top:12px}
+.u-take .eg{display:grid;gap:4px;max-width:54ch;margin-top:16px}
 .u-take .eg p{color:var(--muted);font:var(--t-body)}
 
-.u-cycle{margin-top:96px}
+.u-cycle{margin-top:64px}
 .u-cycle-h{display:grid;gap:8px;max-width:56ch;margin-bottom:40px}
 .u-cycle-h h3{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
 .u-cycle-h p{color:var(--muted);font:var(--t-body)}
@@ -63,7 +64,7 @@
 .u-resp li::marker{color:var(--muted)}
 .u-resp .own{margin-top:16px;color:var(--muted);font:var(--t-body)}
 
-.u-ev{padding-top:80px}
+.u-ev{padding-top:64px}
 .u-disc{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 64px;align-items:center}
 .u-disc.has-art{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 .u-chart{max-width:720px;margin:0}
@@ -83,9 +84,9 @@
 .u-voices .att{color:var(--muted-on-ink);font:var(--t-small)}
 .u-voices a{color:var(--link);text-decoration:underline 1px;text-underline-offset:3px}
 .u-voices a:hover{text-decoration-thickness:2px}
-.u-take{display:grid;gap:12px;justify-items:start;margin-top:96px;padding:64px 56px;border-radius:16px;background:var(--paper);color:var(--ink);--link:var(--action);--focus:var(--action)}
+.u-take{display:grid;gap:12px;justify-items:start;margin-top:64px;padding:48px 44px;border-radius:16px;background:var(--paper);color:var(--ink);--link:var(--action);--focus:var(--action)}
 .u-take .i{margin-top:12px;color:var(--ink);font:var(--t-body)}
-.u-take .h{max-width:14ch;color:var(--ink);font:var(--t-h2)}
+.u-take .h{max-width:26ch;color:var(--ink);font:var(--t-h2)}
 .u-take .x{max-width:52ch;margin-top:12px;color:var(--muted);font:var(--t-body)}
 .u-take figure{display:grid;gap:16px;margin:24px 0 0}
 .u-take blockquote{margin:0;max-width:40ch;color:var(--ink);font:var(--t-body)}
@@ -149,10 +150,9 @@
   .u-parts .u-ic{width:64px;height:64px;margin:-4px -4px 0 0}
 }
 
-.bp-parts li{grid-template-rows:auto auto 1fr}
-.bp-parts .sit{grid-area:1/1;color:var(--muted);font:var(--t-small)}
-.bp-parts h3{grid-area:2/1;align-self:start}
-.bp-parts .u-ic{grid-area:1/2/3/3;width:64px;height:64px;margin:0}
+.bp-parts li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+.bp-parts .sit{grid-area:auto;color:var(--muted);font:var(--t-small)}
+.bp-parts h3{grid-area:auto;align-self:start}
 .bp-parts li>p:not(.sit){grid-column:1/-1}
 .bp-steps{--art:150px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
 .bp-steps li{grid-template-rows:var(--art) var(--mk) auto auto auto}
@@ -162,7 +162,10 @@
 .bp-steps .art img{display:block;width:100%;height:100%;object-fit:contain}
 .bp-steps h3{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
 .bp-out{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+#options .opts .offer{display:flex;flex-direction:column;gap:12px}
+#options .opts .offer .btn{margin-top:auto;align-self:flex-start}
+@media (min-width:981px){#options .opts .offer{min-height:424px}}
 .bp-marks{color:var(--ink);font:var(--t-small);font-weight:var(--w-bold)}
 .bp-inc{border-top:1px solid var(--line)}
 .bp-inc summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;cursor:pointer;list-style:none;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
@@ -171,27 +174,32 @@
 .bp-inc[open] summary::after{background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
 .bp-inc summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .bp-inc>*:not(summary){margin-top:12px}
-.gate{display:grid;gap:4px;padding:12px 14px;border-left:3px solid color-mix(in srgb,currentColor 30%,transparent);background:var(--paper);border-radius:0 10px 10px 0;font:var(--t-body)}
+.gate{display:grid;gap:4px;padding:12px 0 0;border-top:1px solid var(--line);color:var(--muted);font:var(--t-body)}
 .gate b{color:var(--ink)}
+.offer .note{padding:12px 0 0;border-top:1px solid var(--line);background:none;border-radius:0;color:var(--muted);font:var(--t-small)}
 .offer .btn-line{color:var(--ink)}
 #options .u-resp,#formats .u-resp{background:var(--surface)}
-.bp-terms{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:20px;color:var(--muted);font:var(--t-body)}
-.bp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:56px}
+.bp-terms{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:20px;max-width:60ch;color:var(--muted);font:var(--t-body)}
+.bp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-bottom:44px}
 .bp-stats li{display:grid;gap:6px;padding-top:20px;border-top:1px solid var(--u-line-deep)}
 .bp-stats b{color:var(--paper);font:var(--t-h2)}
 .bp-stats span{color:var(--muted-on-ink);font:var(--t-body)}
 .bp-cases-h{margin-bottom:20px;color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.bp-cases li{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:24px;border-radius:16px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
+.bp-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}
+.bp-track li{display:grid;gap:8px;align-content:start;padding:24px;border-radius:16px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
+.bp-track h4{color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
+.bp-track p{color:var(--muted-on-ink);font:var(--t-body)}
+.bp-cases{display:grid;grid-template-columns:1fr;gap:12px}
+.bp-cases li{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr) minmax(180px,220px);gap:8px 24px;align-items:baseline;padding:20px 24px;border-radius:14px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
 .bp-cases .org{color:var(--muted-on-ink);font:var(--t-small)}
 .bp-cases h4{color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-cases p{color:var(--muted-on-ink);font:var(--t-body)}
-.bp-cases a{justify-self:start;color:var(--link);font:var(--t-body);text-decoration:underline 1px;text-underline-offset:3px}
-.bp-ev-acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:40px}
-@media (max-width:1100px){.bp-cases{grid-template-columns:1fr 1fr}}
-@media (max-width:980px){.opts{grid-template-columns:1fr}}
+.bp-cases p:not(.org){color:var(--muted-on-ink);font:var(--t-body);max-width:54ch}
+.bp-cases a{justify-self:end;color:var(--link);font:var(--t-body);text-decoration:underline 1px;text-underline-offset:3px}
+.gt-compat{margin-top:20px;max-width:52ch;color:var(--muted);font:var(--t-body)}
+.gt-deliv,.offer .gt-deliv b{color:var(--ink);font:var(--t-body)}
+.bp-ev-acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:36px}
+@media (max-width:980px){.opts,.bp-track{grid-template-columns:1fr}}
 @media (max-width:900px){
-  .bp-parts .u-ic{width:56px;height:56px}
   .bp-steps{grid-template-columns:1fr;gap:32px}
   .bp-steps li{grid-template-columns:var(--mk) minmax(0,1fr);grid-template-rows:auto;column-gap:16px;row-gap:8px}
   .bp-steps .art{grid-column:2;grid-row:1;height:auto;max-width:280px;aspect-ratio:8/5}
@@ -200,10 +208,10 @@
   .bp-steps li:not(:last-child)::after{top:auto;bottom:-26px;height:calc(100% - var(--mk) - 24px)}
   .bp-stats{grid-template-columns:1fr;gap:20px}
 }
-@media (max-width:760px){.bp-cases{grid-template-columns:1fr}}
+@media (max-width:760px){.bp-cases li{grid-template-columns:1fr}.bp-cases a{justify-self:start}}
 .u-steps .mk,.offer .facts{font-variant-numeric:normal}
 .bp-book-lead{margin-top:12px;color:var(--muted-on-ink);font:var(--t-body)}
-.u-final .bp-book-btn{min-height:56px;padding:0 28px}
+.u-final .bp-book-btn{min-height:56px;padding:10px 28px}
 .bp-book-mail{margin-top:20px;color:var(--muted-on-ink);font:var(--t-body)}
 
 .pp-ev{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:40px 56px;align-items:start}
@@ -217,17 +225,21 @@
 .pp-steps .mk{font-variant-numeric:normal}
 .pp-steps h3{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
 .pp-line{max-width:62ch;margin-top:28px;color:var(--ink);font:var(--t-body)}
-.pp-pilot{max-width:62ch;margin-top:20px}
-.pp-one .offer,.pp-two .offer{grid-template-rows:none;align-content:start}
+.pp-pilot{max-width:54ch;margin-top:20px}
+.pp-two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;align-items:start}
+@media (max-width:900px){.pp-two-col{grid-template-columns:1fr}}
+.pp-two .offer{display:flex;flex-direction:column;gap:16px;align-content:start}
+.pp-one .offer{grid-template-rows:none;align-content:start}
 .pp-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
-.pp-two .offer .btn,.pp-one .offer .btn{justify-self:start;margin-top:8px}
+.pp-one .offer .btn{justify-self:start;margin-top:8px}
+.pp-two .offer .btn{align-self:flex-start;margin-top:auto}
 .pp-make{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:32px}
 .pp-make li{display:grid;gap:14px;align-content:start;padding:24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
 .pp-make .u-ic{display:block;width:64px;height:64px}
 .pp-make .u-ic img{display:block;width:100%;height:100%}
 @media (max-width:1100px){.pp-make{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.pp-ev,.pp-two{grid-template-columns:1fr}}
-@media (max-width:760px){.pp-make{grid-template-columns:1fr 1fr;gap:12px}.pp-make li{padding:18px}.pp-make .u-ic{width:52px;height:52px}.pp-close{margin-top:48px}}
+@media (max-width:760px){.pp-make{grid-template-columns:1fr 1fr;gap:12px}.pp-make li{padding:18px}.pp-make li:last-child:nth-child(odd){grid-column:1 / -1}.pp-make .u-ic{width:52px;height:52px}.pp-close{margin-top:48px}}
 </style>
 <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
 <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
@@ -236,7 +248,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
 <meta property="og:title" content="Publishers & game studios · Player retention and founding communities">
-<meta property="og:description" content="Structured playtest loops, founding-player programmes and portfolio pilots for funded, AA and AAA teams.">
+<meta property="og:description" content="First-player cohorts, recurring player panels and portfolio pilots for funded, AA and AAA teams.">
 <meta property="og:url" content="https://communitygeeks.ai/services/studios/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/uncopyable-og.jpg">
@@ -245,7 +257,7 @@
 <meta property="og:image:alt" content="Three astronauts gather on a grey bench to playtest a red handheld game, with a notebook for feedback.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Publishers & game studios · Player retention and founding communities">
-<meta name="twitter:description" content="Structured playtest loops, founding-player programmes and portfolio pilots for funded, AA and AAA teams.">
+<meta name="twitter:description" content="First-player cohorts, recurring player panels and portfolio pilots for funded, AA and AAA teams.">
 <meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/uncopyable-og.jpg">
 <meta name="twitter:image:alt" content="Three astronauts gather on a grey bench to playtest a red handheld game, with a notebook for feedback.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
@@ -255,19 +267,18 @@
 <a class="cg-skip" href="#main">Skip to content</a>
 <header class="cg-hdr"><div class="cg-w">
   <a class="cg-brand" href="/"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</a>
-  <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav">Menu</button>
+  <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav" data-menu="Menu" data-close="Close">Menu</button>
   <nav class="cg-nav" id="cg-nav" aria-label="Primary">
     <button class="cg-trig is-current" type="button" aria-expanded="false" aria-controls="cg-m-services">Services<span aria-hidden="true"></span></button>
     <div class="cg-mega cg-mega-md" id="cg-m-services" hidden>
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-trio">
-            <a class="cg-card" href="/services/programmes/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/research-player-contributions-800.avif 800w, /assets/home/normalised/research-player-contributions.avif 1600w" sizes="320px"><img src="/assets/home/normalised/research-player-contributions-800.webp" srcset="/assets/home/normalised/research-player-contributions-800.webp 800w, /assets/home/normalised/research-player-contributions.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Universities, accelerators &amp; events</strong><span class="d">Hands-on workshops and cohort programmes fitted to your calendar.</span></a>
-            <a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 1200w, /assets/home/normalised/menu-uncopyable-2400.avif 2400w" sizes="320px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 1200w, /assets/home/normalised/menu-uncopyable-2400.webp 2400w" sizes="320px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>Publishers &amp; game studios</strong><span class="d">Playtest programmes, founding communities and player-retention systems.</span></a>
-            <a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 1200w, /assets/home/normalised/menu-builder-programmes-2400.avif 2400w" sizes="320px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 1200w, /assets/home/normalised/menu-builder-programmes-2400.webp 2400w" sizes="320px" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture></span><strong>Gaming platforms &amp; tech teams</strong><span class="d">Developer programmes, builder cohorts, partner workshops and live-build checks.</span></a>
+          <div class="cg-trio"><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 800w, /assets/home/normalised/menu-uncopyable-2400.avif 1600w" sizes="320px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 800w, /assets/home/normalised/menu-uncopyable-2400.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Publishers &amp; game studios</strong><span class="d">First-player cohorts, recurring player panels and portfolio playbooks.</span></a><a class="cg-card" href="/services/programmes/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/research-player-contributions-800.avif 800w, /assets/home/normalised/research-player-contributions.avif 1600w" sizes="320px"><img src="/assets/home/normalised/research-player-contributions-800.webp" srcset="/assets/home/normalised/research-player-contributions-800.webp 800w, /assets/home/normalised/research-player-contributions.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Universities, accelerators &amp; events</strong><span class="d">Hands-on workshops and cohort programmes fitted to your calendar.</span></a><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 800w, /assets/home/normalised/menu-builder-programmes-2400.avif 1600w" sizes="320px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 800w, /assets/home/normalised/menu-builder-programmes-2400.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>AI &amp; game-tech teams</strong><span class="d">Live-build field checks, games industry adoption reviews and production partnerships.</span></a></div>
+          <div class="cg-alls">
+            <a class="cg-all" href="/services/player-makers/"><b>Player Makers</b><span>Mods, guides, tools &amp; AI remixes around live games.</span></a>
+            <a class="cg-all" href="/services/"><b>All services</b><span>Overview and how we scope work</span></a>
           </div>
-          <a class="cg-all" href="/services/"><b>All services</b><span>Overview, Player Makers and how we scope work</span></a>
         </div>
       </div>
     </div>
@@ -278,7 +289,7 @@
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-pair"><a class="cg-card" href="/events/#bilbao-2026"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/bilbao-events-870.avif"><img src="/assets/home/normalised/bilbao-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: Bilbao, December 2026</strong><span class="d">Bilbao International Games Conference · 11–12 Dec · Attending</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Later</strong><a class="d" href="/events/#taipei-2027">Taipei Game Show · 21–24 Jan 2027</a><strong class="cg-sub">Past</strong><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <div class="cg-pair"><a class="cg-card" href="/events/#taipei-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/taipei-events-870.avif"><img src="/assets/home/normalised/taipei-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: Taipei, January 2027</strong><span class="d">Taipei Game Show · 21–24 Jan 2027 · Attending</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
           <a class="cg-all" href="/events/"><b>All events</b></a>
         </div>
       </div>
@@ -295,7 +306,7 @@
     <div class="phero-copy">
       <nav class="crumb" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true">›</span><span aria-current="page">Publishers &amp; game studios</span></nav>
       <h1 class="h1" id="h1">Player communities that hold up through launch and scale.</h1>
-      <p class="lede">Structured playtest loops, founding-player programmes and portfolio pilots for funded, AA and AAA teams.</p>
+      <p class="lede">First-player cohorts, recurring player panels and portfolio pilots for funded, AA and AAA teams.</p>
       
       <div class="acts"><a class="btn btn-fill" href="#formats">See how we work</a><a class="tl" href="/services/programmes/">For accelerators &amp; programmes</a></div>
     </div>
@@ -303,11 +314,32 @@
   </div>
 </section>
 
-<section class="u-band u-paper" aria-labelledby="fw-t">
+<section class="u-band u-white" aria-labelledby="fw-t">
   <div class="wrap">
     <div class="u-sh"><h2 id="fw-t">Where studio player work breaks down</h2><p class="intro">Building in silence for months, then asking strangers to care on release week.</p></div>
     <ul class="u-who"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="2.5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5"/></svg><span>Hoping launch day or Steam discovery algorithms will bring your first players on their own.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-5 4v-4H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M21 12h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1.5v3.5L22 22"/></svg><span>Few strangers play your build early, and friends are too polite to tell you where they quit.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><span>Early playtesters leave after one session because nobody closed the loop or gave them a role.</span></li></ul>
     <p class="u-note u-scope">Practical player preparation and founding-community setup. No paid ads, press PR, store trailers or incentivised reviews.</p>
+  </div>
+</section>
+
+<section class="u-band u-paper" id="formats" aria-labelledby="tp-t">
+  <div class="wrap">
+    <div class="u-sh"><h2 id="tp-t">Three ways to work with your studio</h2><p class="intro">Scoped to team stage, build milestone and platform stack.</p></div>
+    <div class="u-prices u-three">
+      <article class="u-price"><h3>First-player cohort</h3><p class="facts"><span>4 weeks</span><span>Funded indies · before demo, festival or Early Access</span></p>
+        <p>Four focused weeks to put external genre players on your build, map small creators and establish a repeatable feedback loop.</p>
+        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Genre communities and small creators mapped with first outreach lines.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>One closed test with strangers outside your network plus clear action notes.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Repeatable Discord and changelog loop to keep early players active.</span></li></ul>
+        <a class="btn btn-line" href="https://cal.com/communitygeeks/30min?metadata[source]=studios">Book a cohort call</a></article>
+      <article class="u-price top"><h3>Recurring player panel</h3><p class="facts"><span>6 to 12 weeks initial cycle</span><span>AA &amp; AAA studios</span></p>
+        <p>A playtest ends with a report and the players leave. We run recurring player panels on your own Discord or platform hubs so early testers stay.</p>
+        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Genre-fit founding panel recruited alongside your early followers.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Monthly structured build rounds with clear product feedback.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Credited public changelogs and milestones that retain champions.</span></li></ul>
+        <a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=studios">Discuss a player panel</a></article>
+      <article class="u-price"><h3>Multi-title &amp; platform pilot</h3><p class="facts"><span>4 to 6 weeks</span><span>Publishers and platform partners</span></p>
+        <p>Install one repeatable player-panel playbook across two or more titles, or launch a showcase cohort on your platform engagement tools.</p>
+        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Shared recruitment and onboarding templates across portfolio games.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Structured quest or Discord loops with measurable tester return rates.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Optional NDA feedback checks on store copy, onboarding or sensitive launch topics when requested.</span></li></ul>
+        <a class="btn btn-line" href="https://cal.com/communitygeeks/30min?metadata[source]=studios">Discuss a pilot</a></article>
+    </div>
+    <p class="bp-terms">Every piece is scoped individually by build milestone, studio stage and platform count; mutual NDA available before reviewing builds. <a class="tl" href="/services/studios/terms/">Scope, responsibilities and exclusions</a></p>
   </div>
 </section>
 
@@ -317,7 +349,7 @@
     <ol class="u-parts"><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/uncopyable-find-fans.avif"><img src="/assets/home/ink/uncopyable-find-fans.webp" width="512" height="512" alt="" loading="lazy"></picture><h3>Find your first fans</h3><p>Map where your genre’s players already talk and invite the right early testers onto the build.</p><p class="eg"><b>Example:</b> Locate the subreddits, genre Discords and small creators playing games like yours and send invitations worth answering.</p></li><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/uncopyable-player-conversations.avif"><img src="/assets/home/ink/uncopyable-player-conversations.webp" width="512" height="512" alt="" loading="lazy"></picture><h3>Keep testers as a founding group</h3><p>Give early testers clear build updates and credit by name so they stay through launch.</p><p class="eg"><b>Example:</b> Turn first playtest notes into named patch-note credits and recurring milestones on your own Discord or platform engagement tools.</p></li><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/uncopyable-build-with-players.avif"><img src="/assets/home/ink/uncopyable-build-with-players.webp" width="512" height="512" alt="" loading="lazy"></picture><h3>Close the loop on real builds</h3><p>Run structured playtest rounds on Discord or platform hubs so testers see their feedback land in the next patch.</p><p class="eg"><b>Example:</b> Turn raw bug and pacing notes into a tight sprint list and public patch notes that bring testers back.</p></li><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/uncopyable-creator-partners.avif"><img src="/assets/home/ink/uncopyable-creator-partners.webp" width="512" height="512" alt="" loading="lazy"></picture><h3>Partner with small creators</h3><p>Build direct relationships with niche YouTube and Twitch creators before launch milestones.</p><p class="eg"><b>Example:</b> Share an early build cleanly with creators who cover your genre and stay clear of one-off paid hype.</p></li></ol>
     <div class="u-cycle" aria-labelledby="lp-t">
       <div class="u-cycle-h"><h3 id="lp-t">Close the loop after every build</h3><p>A playtest starts the relationship. Showing what changed and crediting helpers is what keeps early players around.</p></div>
-      <ol class="u-steps" role="list"><li><span class="mk" aria-hidden="true"></span><h4>Invite</h4><p>Reach strangers who already play games in your genre.</p></li><li><span class="mk" aria-hidden="true"></span><h4>Play</h4><p>Watch where they stall in the real build.</p></li><li><span class="mk" aria-hidden="true"></span><h4>Listen</h4><p>Separate clarity bugs and trust concerns from taste.</p></li><li><span class="mk" aria-hidden="true"></span><h4>Improve</h4><p>Ship the fix while keeping creative direction.</p></li><li><span class="mk" aria-hidden="true"></span><h4>Follow up</h4><p>Show what changed, credit helpers and keep them close.</p></li></ol>
+      <ol class="u-steps" role="list"><li><span class="mk" aria-hidden="true">1</span><h4>Invite</h4><p>Reach strangers who already play games in your genre.</p></li><li><span class="mk" aria-hidden="true">2</span><h4>Play</h4><p>Watch where they stall in the real build.</p></li><li><span class="mk" aria-hidden="true">3</span><h4>Listen</h4><p>Separate clarity bugs and trust concerns from taste.</p></li><li><span class="mk" aria-hidden="true">4</span><h4>Improve</h4><p>Ship the fix while keeping creative direction.</p></li><li><span class="mk" aria-hidden="true">5</span><h4>Follow up</h4><p>Show what changed, credit helpers and keep them close.</p></li></ol>
       <p class="u-repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v4h-4"/></svg>Repeat with the next build.</p>
     </div>
     <div class="u-resp">
@@ -345,8 +377,8 @@
         <figcaption class="att">Jamie Sefton on what publishers look for, <a href="https://gamerepublic.net/news/fast-dev-investment-discoverability-growing-markets-gr-panel-insights/" rel="noopener">Game Republic panel, January 2026</a></figcaption>
       </figure>
       <figure>
-        <p class="pass">Steam narrowed its AI disclosure rule in January 2026 to shipped content, marketing and store assets, while review data shows lower recommendation rates on AI-disclosed releases (68.4% vs. 86.3% across procedurally generated controls).</p>
-        <figcaption class="att"><a href="https://www.gamedeveloper.com/business/valve-tweaks-and-clarifies-ai-disclosure-rules-for-steam" rel="noopener">Valve rule update, Jan 2026</a> · <a href="https://arxiv.org/abs/2608.11539" rel="noopener">Bazzaz &amp; Cooper, CHI PLAY 2026</a></figcaption>
+        <p class="pass">Across GameDiscoverCo’s Steam Fan Snapshot, word of mouth (45%) sits nearly alongside long-form YouTube (57%) as a top discovery channel for new games.</p>
+        <figcaption class="att">GameDiscoverCo Steam Fan Snapshot, 16,152 Steam players, September 2026. Self-selected; skews towards dedicated players.</figcaption>
       </figure>
     </div>
     <div class="u-take">
@@ -369,31 +401,10 @@
   </div>
 </section>
 
-<section class="u-band u-paper" id="formats" aria-labelledby="tp-t">
-  <div class="wrap">
-    <div class="u-sh"><h2 id="tp-t">Three ways to work with your studio</h2><p class="intro">Scoped to team stage, build milestone and platform stack.</p></div>
-    <div class="u-prices u-three">
-      <article class="u-price"><figure class="u-photo"><picture><source type="image/avif" srcset="/assets/home/normalised/devgamm-mentors-corner-4x3-800.avif"><img src="/assets/home/normalised/devgamm-mentors-corner-4x3-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Carmelito Bauer mentoring two developers at the DevGAMM Lisbon Mentors Corner."></picture></figure>
-        <h3>First-player sprint</h3><p class="facts"><span>4 weeks</span><span>Before a demo, festival or Early Access</span></p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Genre communities and small creators mapped with first outreach lines.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>One closed test with strangers outside your network plus clear action notes.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Repeatable Discord and changelog loop to keep early players active.</span></li></ul>
-        <a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=studios">Book a sprint call</a></article>
-      <article class="u-price top"><h3>Founding-player programme</h3><p class="facts"><span>Launch and early access</span><span>Studios and publishing partners</span></p>
-        <p>A playtest ends with a report and the players leave. We design and run founding-player cohorts on your own Discord or platform engagement tools so early testers stay as the game’s first core community.</p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Genre-fit founding cohort recruited alongside your early followers.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Monthly structured build rounds with clear product feedback.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Credited public changelogs and milestones that retain champions.</span></li></ul>
-        <a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=studios">Discuss a founding programme</a></article>
-      <article class="u-price"><h3>Multi-title &amp; platform pilot</h3><p class="facts"><span>4 to 6 weeks</span><span>Publishers and platform partners</span></p>
-        <p>Install one repeatable founding-player playbook across two or more titles, or launch a showcase cohort on your platform engagement tools.</p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Shared recruitment and onboarding templates across portfolio games.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Structured quest or Discord loops with measurable tester return rates.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Optional NDA check on store copy or AI-assisted assets when requested.</span></li></ul>
-        <a class="btn btn-line" href="https://cal.com/communitygeeks/30min?metadata[source]=studios">Discuss a portfolio pilot</a></article>
-    </div>
-    <p class="bp-terms"><a class="tl" href="/services/studios/terms/">Scope, responsibilities and exclusions</a></p>
-  </div>
-</section>
-
 <section class="u-band u-white" aria-labelledby="faq-t">
   <div class="wrap">
     <h2 class="sr" id="faq-t">Questions</h2>
-    <div class="u-faq"><details name="st-faq"><summary>Do you guarantee Steam wishlists or publisher deals?</summary><p>No one can promise that. You get real player responses, documented build feedback and a live founding-player loop that strengthen pitches and launch prep.</p></details><details name="st-faq"><summary>How is this different from QA or a playtest vendor?</summary><p>QA checks scripted bugs, and typical playtest reports end when testers log off. We focus on keeping those early testers as the game’s founding community.</p></details><details name="st-faq"><summary>Can you also run NDA checks on AI content or Steam disclosure wording?</summary><p>Yes, as an optional add-on inside a sprint or cohort. Steam narrowed its AI disclosure rule in January 2026 to shipped content, marketing and store assets, so we can stress-test reactions under NDA when requested.</p></details><details name="st-faq"><summary>Do players ever leave store reviews in exchange for keys or rewards?</summary><p>Never. Steam rules strictly forbid incentivised reviews. Access and credits are for playtesting and community participation only.</p></details><details name="st-faq"><summary>Do you run our social media, ads or trailers?</summary><p>No. Ads, trailers and daily social posting stay with your team or specialist agencies.</p></details><details name="st-faq"><summary>Looking for Player Makers or institutional cohorts?</summary><p>Live games with active modders belong on <a href="/services/player-makers/">Player Makers</a>; accelerators and universities belong on <a href="/services/programmes/">Programmes</a>.</p></details></div>
+    <div class="u-faq"><details name="st-faq"><summary>Do you guarantee Steam wishlists or publisher deals?</summary><p>No one can promise that. You get real player responses, documented build feedback and a live founding-player loop that strengthen pitches and launch prep.</p></details><details name="st-faq"><summary>How is this different from QA or a playtest vendor?</summary><p>QA checks scripted bugs, and typical playtest reports end when testers log off. We focus on keeping those early testers as the game’s founding community.</p></details><details name="st-faq"><summary>How do you handle studio policies on AI?</summary><p>Studio engagements focus strictly on players, playtesting and lasting community loops. We respect each studio’s own creative and AI policies, and optional NDA checks on Steam disclosure wording or player reactions happen only when your team explicitly asks for them.</p></details><details name="st-faq"><summary>Do players ever leave store reviews in exchange for keys or rewards?</summary><p>Never. Steam rules strictly forbid incentivised reviews. Access and credits are for playtesting and community participation only.</p></details><details name="st-faq"><summary>Do you run our social media, ads or trailers?</summary><p>No. Ads, trailers and daily social posting stay with your team or specialist agencies.</p></details><details name="st-faq"><summary>Looking for Player Makers or institutional cohorts?</summary><p>Live games with active modders belong on <a href="/services/player-makers/">Player Makers</a>; accelerators and universities belong on <a href="/services/programmes/">Programmes</a>.</p></details></div>
   </div>
 </section>
 
@@ -405,21 +416,21 @@
     <p class="bp-book-mail">Prefer email? <a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></p>
     </div>
     <picture class="u-fart"><source type="image/avif" srcset="/assets/home/normalised/uncopyable-welcome-back-800.avif 800w, /assets/home/normalised/uncopyable-welcome-back.avif 1600w" sizes="(max-width: 900px) 280px, 40vw"><img src="/assets/home/normalised/uncopyable-welcome-back-800.webp" srcset="/assets/home/normalised/uncopyable-welcome-back-800.webp 800w, /assets/home/normalised/uncopyable-welcome-back.webp 1600w" sizes="(max-width: 900px) 280px, 40vw" width="1600" height="1000" alt="Two astronauts greet each other at a red arcade cabinet on a simple grey platform." loading="lazy" decoding="async"></picture>
-    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks and Chubby Boys Studios. Community work on Tencent titles through ZAM, for DeepL, the AI translation company, including the Bridges launch, and making Astroturfed at Chubby Boys Studios.</p></div></div>
+    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks. Former community lead on Tencent titles (via ZAM), DeepL and EU Academy; solo developer of Astroturfed at Chubby Boys Studios.</p></div></div>
   </div>
 </section>
 </div>
  </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Player retention, hands-on workshops and developer adoption for games and tech.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/programmes/">Universities &amp; accelerators</a></li><li><a href="/services/studios/">Publishers &amp; game studios</a></li><li><a href="/services/player-makers/">Player Makers</a></li><li><a href="/services/game-tech/">Gaming platforms &amp; tech teams</a></li><li><a href="/services/">All services</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Player retention for games, hands-on workshops and developer adoption for AI &amp; game tech.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/studios/">Publishers &amp; game studios</a></li><li><a href="/services/programmes/">Universities, accelerators &amp; events</a></li><li><a href="/services/game-tech/">AI &amp; game-tech teams</a></li><li><a href="/services/player-makers/">Player Makers</a></li><li><a href="/services/">All services</a></li></ul></nav>
     <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
-    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>Bilbao&nbsp;·&nbsp;<span class="cg-nw">11–12 Dec</span></li><li>Taipei&nbsp;·&nbsp;<span class="cg-nw">21–24 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
-    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/about/">About</a></li><li><a href="https://cal.com/communitygeeks/30min">Book a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li></ul></nav>
+    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>Taipei&nbsp;·&nbsp;<span class="cg-nw">21–24 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
+    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/about/">About</a></li><li><a href="https://cal.com/communitygeeks/30min">Book a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
   </div>
   <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
 </div></footer>
-<script src="/assets/cg/site.js?v=34211529" defer></script>
+<script src="/assets/cg/site.js?v=24eab4ad" defer></script>
 </body>
 </html>
