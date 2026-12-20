@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://communitygeeks.ai/</loc></url>
   <url><loc>https://communitygeeks.ai/about/</loc></url>
+  <url><loc>https://communitygeeks.ai/arcade/</loc></url>
+  <url><loc>https://communitygeeks.ai/contact/</loc></url>
   <url><loc>https://communitygeeks.ai/de/research/alle-werden-zu-ki-systemingenieuren/</loc></url>
   <url><loc>https://communitygeeks.ai/de/research/articles/</loc></url>
   <url><loc>https://communitygeeks.ai/de/research/builder-oekosysteme/</loc></url>
@@ -22,9 +24,11 @@
   <url><loc>https://communitygeeks.ai/lisbon/where-did-community-go/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://communitygeeks.ai/research/ai-coding-agents-systems-builders/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://communitygeeks.ai/research/articles/</loc></url>
+  <url><loc>https://communitygeeks.ai/research/blockout-to-paint-godot-spatial-contract/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://communitygeeks.ai/research/builder-ecosystems/ultimate-pdf/</loc></url>
   <url><loc>https://communitygeeks.ai/research/community-management-participation-strategy/</loc><lastmod>2026-09-09</lastmod></url>
   <url><loc>https://communitygeeks.ai/research/idea-to-product/</loc><lastmod>2026-10-08</lastmod></url>
+  <url><loc>https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://communitygeeks.ai/research/rethinking-where-participation-happens/</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://communitygeeks.ai/research/the-end-of-the-line/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://communitygeeks.ai/research/what-remains-human-when-ai-takes-over/</loc><lastmod>2026-09-07</lastmod></url>
@@ -40,4 +44,5 @@
   <url><loc>https://communitygeeks.ai/services/programmes/terms/</loc></url>
   <url><loc>https://communitygeeks.ai/services/studios/</loc></url>
   <url><loc>https://communitygeeks.ai/services/studios/terms/</loc></url>
+  <url><loc>https://communitygeeks.ai/studio/</loc></url>
 </urlset>

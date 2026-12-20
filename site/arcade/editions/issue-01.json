@@ -1,0 +1,154 @@
+{
+  "edition_id": "issue-01",
+  "code": "Issue 01",
+  "short_week": "Issue 01",
+  "published_at": "2026-12-20T18:00:00Z",
+  "date_label": "Issue 01 · Dec 2026",
+  "campaign_slug": "arcade_w01",
+  "social_image": "/arcade/social/og-arcade.jpg",
+  "sticker": null,
+  "mali_order": [
+    0,
+    1
+  ],
+  "nell_order": [
+    1,
+    0
+  ],
+  "craft_spotlight": {
+    "slot": 2,
+    "game_id": "talagaris-thirteen-roads",
+    "title": "Talagaris: Thirteen Roads · Gear-Driven Deckbuilding",
+    "desc": "Equipping or swapping weapons and shields in Garos or at The Cinder Hoof directly adds and removes Equipment Cards from your shared party deck, while enemies draw from live decks of their own."
+  },
+  "one_more_round": null,
+  "games": [
+    {
+      "slot": "01",
+      "cabinet_position": 1,
+      "status": "live",
+      "is_reserved": false,
+      "game_id": "betrayal-was-necessary",
+      "developer_id": "interprex",
+      "creator": "@Interprex",
+      "discord_handle": "@interprex",
+      "discord_copy": "interprex",
+      "title": "Betrayal Was Necessary",
+      "platform": "OpenGame",
+      "engine": null,
+      "engine_verified": false,
+      "genre": "Turn-based strategy",
+      "mode": "Single player",
+      "track": "gaming",
+      "is_wildcard": false,
+      "is_placeholder": false,
+      "quote_verified": true,
+      "desktop_only": true,
+      "requires_download": false,
+      "requires_account": false,
+      "requires_payment": false,
+      "url": "https://opengame.io/g/nkm2fptgip",
+      "preview_video": "/arcade/media/betrayal-cabinet-12s.mp4",
+      "preview_poster": "/arcade/media/betrayal-poster.webp",
+      "dev_portrait": "/arcade/media/interprex-avatar.png",
+      "social_image": "/arcade/social/og-issue-01-game-01.jpg",
+      "editorial_verdict": "Heaven and hell are at war. You're Cain. If either side wins, you lose.",
+      "mali_line": "An immortal who has to keep moving, and anyone who hits him dies. I'd start there.",
+      "nell_line": "Every attack is telegraphed. Watch what happens when two equally powerful enemies collide.",
+      "broadcast_prompt": "From a physical children's puzzle to keeping heaven and hell in stalemate.",
+      "qa": [
+        [
+          "What inspired the game?",
+          "Interprex started with North Pole Camouflage, a physical puzzle game about fitting pieces together under constraints. Into the Breach and FTL helped shape the strategy."
+        ],
+        [
+          "Why Cain?",
+          "The original idea was to keep angels and demons in balance. Cain gave that idea a protagonist and a narrative reason to keep the battle going."
+        ],
+        [
+          "How was it built?",
+          "Interprex used Claude for coding and soundtrack work, plus Nano Banana and Meshy for visual production. Interprex wrote the story and finished the 2D art in Photoshop. Claude handled the Blender edits through MCP."
+        ]
+      ],
+      "playability_verified": true,
+      "playability_verified_at": "2026-12-20T18:00:00Z",
+      "playability_verified_by": "verified logged-out desktop audit (Interprex + Drake McTine)"
+    },
+    {
+      "slot": "02",
+      "cabinet_position": 2,
+      "status": "live",
+      "is_reserved": false,
+      "game_id": "talagaris-thirteen-roads",
+      "developer_id": "drake-mctine",
+      "creator": "Drake McTine",
+      "discord_invite_label": "McTine Games on Discord",
+      "discord_invite_url": "https://discord.gg/qcx8xy2axB",
+      "title": "Talagaris: Thirteen Roads",
+      "platform": "itch.io",
+      "engine": "Godot",
+      "engine_verified": true,
+      "genre": "Tactical deckbuilding RPG",
+      "mode": "Single player",
+      "track": "ai",
+      "is_wildcard": false,
+      "is_placeholder": false,
+      "quote_verified": true,
+      "desktop_only": true,
+      "requires_download": false,
+      "requires_account": false,
+      "requires_payment": false,
+      "url": "https://drakemctine.itch.io/talagaris-thirteen-roads-demo",
+      "preview_video": "/arcade/media/talagaris-cabinet-12s.mp4",
+      "preview_poster": "/arcade/media/talagaris-poster.webp",
+      "dev_portrait": "/arcade/media/drake-avatar.png",
+      "social_image": "/arcade/social/og-issue-01-game-02.jpg",
+      "editorial_verdict": "The Cinder Hoof Tavern was where Drake's tabletop party gathered. You can visit it in the demo and meet Gildarius, the first character Drake ever played.",
+      "mali_line": "Even the enemies have their own decks. Good luck guessing what they're holding.",
+      "nell_line": "Swap a sword for a shield and your entire hand changes. Your equipment builds your deck.",
+      "broadcast_prompt": "Twenty years of tabletop adventures around the Cinder Hoof Tavern, rebuilt as a playable browser RPG.",
+      "qa": [
+        [
+          "Where did this world begin?",
+          "Drake spent two decades developing Talagaris as a dungeon master. Most sessions revolved around the Cinder Hoof Tavern, where his adventuring party gathered."
+        ],
+        [
+          "What survived from those adventures?",
+          "The tavern is still there. You can visit it in the demo and meet Gildarius, the first character Drake ever played. Several other characters and factions come directly from those campaigns."
+        ],
+        [
+          "How did it become a browser RPG?",
+          "After an earlier attempt with RPG Maker, Drake rebuilt the setting into a playable Godot browser RPG where every weapon and shield you equip shapes the cards in your party deck."
+        ]
+      ],
+      "playability_verified": true,
+      "playability_verified_at": "2026-12-20T18:00:00Z",
+      "playability_verified_by": "verified logged-out desktop audit (Interprex + Drake McTine)"
+    },
+    {
+      "slot": "03",
+      "cabinet_position": 3,
+      "status": "reserved",
+      "is_reserved": true,
+      "label": "Coming soon"
+    },
+    {
+      "slot": "04",
+      "cabinet_position": 4,
+      "status": "reserved",
+      "is_reserved": true,
+      "label": "Coming soon"
+    },
+    {
+      "slot": "05",
+      "cabinet_position": 5,
+      "status": "reserved",
+      "is_reserved": true,
+      "label": "Coming soon"
+    }
+  ],
+  "synthetic_fixture": false,
+  "playability_verified": true,
+  "playability_verified_at": "2026-12-20T18:00:00Z",
+  "playability_verified_by": "verified logged-out desktop audit (Interprex + Drake McTine)"
+}

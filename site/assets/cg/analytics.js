@@ -4,6 +4,7 @@
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
   if (!link || !window.umami) return;
+  if (link.hasAttribute('data-arcade-play') || link.hasAttribute('data-arcade-no-generic-outbound')) return;
   let url;
   try { url = new URL(link.href, location.href); } catch (err) { return; }
   const page = location.pathname;

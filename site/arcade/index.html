@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" class="arcade-page" data-theme="d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://communitygeeks.ai/arcade/">
+  <title>Chubby Boys Arcade · Curated indie browser games</title>
+  <meta name="description" content="Play curated indie browser games directly in your desktop browser inside the Chubby Boys Arcade workshop. Issue 01 opens with Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chubby Boys Arcade">
+  <meta property="og:title" content="Chubby Boys Arcade · Curated indie browser games">
+  <meta property="og:description" content="Play curated indie browser games directly in your desktop browser inside the Chubby Boys Arcade workshop. Issue 01 opens with Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
+  <meta property="og:url" content="https://communitygeeks.ai/arcade/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://communitygeeks.ai/arcade/social/og-arcade.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chubby Boys Arcade Theme D workshop cabinet with Betrayal Was Necessary on CRT 01, Talagaris: Thirteen Roads on CRT 02, and Coming soon on CRTs 03 to 05.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chubby Boys Arcade · Curated indie browser games">
+  <meta name="twitter:description" content="Play curated indie browser games directly in your desktop browser inside the Chubby Boys Arcade workshop. Issue 01 opens with Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
+  <meta name="twitter:image" content="https://communitygeeks.ai/arcade/social/og-arcade.jpg">
+  <meta name="twitter:image:alt" content="Chubby Boys Arcade Theme D workshop cabinet with Betrayal Was Necessary on CRT 01, Talagaris: Thirteen Roads on CRT 02, and Coming soon on CRTs 03 to 05.">
+  <script>
+    (function () {
+      var bg = window.innerWidth <= 760
+        ? 'url("/arcade/assets/themes/room-mobile-d.webp")'
+        : 'url("/arcade/assets/themes/room-d.webp")';
+      document.documentElement.style.setProperty("--v3-room-bg", bg);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/cg/tokens.css?v=9f69cfec">
+  <link rel="stylesheet" href="/assets/cg/arcade-workshop.css?v=d639c75f">
+<link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
+<script defer src="/assets/cg/analytics.js"></script>
+</head>
+<body class="arcade-body">
+  <a class="v3-skip" href="#v3-hotspots">Skip to arcade stations</a>
+
+  <main class="v3-viewport" id="v3-app" data-theme="d" data-issue="issue-01" data-mode="desktop" data-focus="overview">
+    <div class="v3-stage" id="v3-stage" role="application" aria-label="Chubby Boys Arcade interactive workshop">
+      <div class="v3-canvas-host" id="v3-pixi-host" aria-hidden="true"></div>
+
+      <nav class="v3-hotspots" id="v3-hotspots" aria-label="Arcade screens, controls, Founder TV, workbench, and workshop cast"></nav>
+
+      <div class="v3-video-dock" id="v3-video-dock" aria-hidden="true">
+        <video id="v3-shared-video" muted loop playsinline preload="none"></video>
+      </div>
+
+      <nav class="v3-site-nav" aria-label="Back to Communitygeeks">
+        <a class="v3-corner-link" href="/studio/">Chubby Boys Studios</a>
+        <a class="v3-corner-link" href="/">Communitygeeks</a>
+      </nav>
+
+      <button type="button" class="v3-sfx-btn" id="v3-sfx-toggle" aria-pressed="false" title="Toggle workshop sound effects">
+        <span class="v3-sfx-dot" aria-hidden="true"></span>
+        <span id="v3-sfx-label">SFX</span>
+      </button>
+
+      <div class="v3-hover-tag" id="v3-hover-tag" aria-hidden="true" hidden></div>
+      <div class="v3-toast" id="v3-toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="v3-share-fallback" id="v3-share-fallback" role="dialog" aria-label="Copy link manually" hidden>
+        <div class="v3-share-fallback-head">
+          <span class="v3-share-fallback-hint">Press Ctrl+C to copy</span>
+          <button type="button" class="v3-share-fallback-close" id="v3-share-fallback-close" aria-label="Close copy prompt">×</button>
+        </div>
+        <input type="text" class="v3-share-fallback-input" id="v3-share-fallback-input" readonly aria-label="Link to copy">
+      </div>
+
+      <button type="button" class="v3-mali-whisper" id="v3-mali-whisper" hidden aria-label="Mali next game suggestion">
+        <span class="v3-whisper-tail" aria-hidden="true"></span>
+        <span class="v3-whisper-speaker">Mali</span>
+        <span class="v3-whisper-copy" id="v3-whisper-copy"></span>
+      </button>
+
+      <section class="v3-crt-glass-stage" id="v3-crt-glass-stage" aria-label="Focused arcade game screen" hidden>
+        <div class="v3-crt-bezel" id="v3-crt-bezel">
+          <div class="v3-crt-rivets" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="v3-crt-glass" id="v3-crt-glass">
+            <img class="v3-crt-poster-fallback" id="v3-crt-poster" alt="" aria-hidden="true">
+            <div class="v3-crt-video-mount" id="v3-crt-video-mount"></div>
+
+            <button type="button" class="v3-glass-exit" id="v3-crt-exit" aria-label="Back to workshop (Escape)">
+              <kbd>Esc</kbd>
+              <span>Back to workshop</span>
+            </button>
+
+            <button type="button" class="v3-glass-share" id="v3-crt-share" aria-label="Copy share link for this game">
+              <span>Share</span>
+            </button>
+
+            <button type="button" class="v3-glass-nav is-prev" id="v3-crt-prev" title="Previous game (Left Arrow)" aria-label="Previous game">◀</button>
+            <button type="button" class="v3-glass-nav is-next" id="v3-crt-next" title="Next game (Right Arrow)" aria-label="Next game">▶</button>
+
+            <div class="v3-glass-scrim">
+              <div class="v3-glass-copy">
+                <h1 class="v3-glass-title" id="v3-crt-title">Betrayal Was Necessary</h1>
+                <p class="v3-glass-credit" id="v3-crt-credit">@Interprex · OpenGame</p>
+                <p class="v3-glass-verdict" id="v3-crt-verdict">Heaven and hell are at war. You&#x27;re Cain. If either side wins, you lose.</p>
+                <div class="v3-creator-row" id="v3-crt-creator-row" hidden>
+                  <span class="v3-discord-chip" id="v3-crt-discord-chip" hidden>
+                    <span>Discord:</span>
+                    <span class="v3-discord-handle" id="v3-crt-discord-handle"></span>
+                  </span>
+                  <button type="button" class="v3-inline-action" id="v3-crt-discord-copy" hidden>Copy Discord</button>
+                  <a class="v3-inline-action" id="v3-crt-discord-invite" href="#" target="_blank" rel="noopener" data-arcade-no-generic-outbound="1" hidden></a>
+                </div>
+              </div>
+              <div class="v3-glass-actions">
+                <a class="v3-play-btn" id="v3-crt-play" href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener" data-arcade-play="1">
+                  <span class="v3-play-tri" aria-hidden="true">▶</span>
+                  <span>Play</span>
+                </a>
+                <div class="v3-glass-subactions">
+                  <span class="v3-desktop-badge" id="v3-crt-desktop-badge" hidden>Desktop required</span>
+                  <button type="button" class="v3-inline-action" id="v3-crt-copy-url" hidden>Copy game link</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="v3-tv-stage" id="v3-tv-stage" aria-label="Founder TV Creator Notes" hidden>
+        <div class="v3-tv-cabinet">
+          <div class="v3-tv-glass" id="v3-tv-glass">
+            <div class="v3-tv-scanlines" aria-hidden="true"></div>
+            <div class="v3-tv-inner">
+              <header class="v3-tv-topbar">
+                <div class="v3-tv-onair">
+                  <span class="v3-onair-dot" aria-hidden="true"></span>
+                  <span>Founder TV</span>
+                  <span class="v3-tv-ch-badge" id="v3-tv-ch-badge">CH 01</span>
+                </div>
+                <button type="button" class="v3-glass-exit v3-glass-exit-inline" id="v3-tv-exit" aria-label="Back to workshop (Escape)">
+                  <kbd>Esc</kbd>
+                  <span>Back to workshop</span>
+                </button>
+              </header>
+
+              <div class="v3-tv-body">
+                <div class="v3-tv-guest">
+                  <div class="v3-tv-portrait-frame">
+                    <img class="v3-tv-portrait" id="v3-tv-portrait" src="/arcade/media/interprex-avatar.png" alt="Featured creator avatar">
+                  </div>
+                  <div class="v3-tv-guest-meta">
+                    <h2 class="v3-tv-game" id="v3-tv-title">Betrayal Was Necessary</h2>
+                    <p class="v3-tv-creator" id="v3-tv-creator">@Interprex · OpenGame</p>
+                    <p class="v3-tv-prompt" id="v3-tv-prompt">From a physical children&#x27;s puzzle to keeping heaven and hell in stalemate.</p>
+                    <div class="v3-creator-row" id="v3-tv-creator-row" hidden>
+                      <span class="v3-discord-chip" id="v3-tv-discord-chip" hidden>
+                        <span>Discord:</span>
+                        <span class="v3-discord-handle" id="v3-tv-discord-handle"></span>
+                      </span>
+                      <button type="button" class="v3-inline-action" id="v3-tv-discord-copy" hidden>Copy Discord</button>
+                      <a class="v3-inline-action" id="v3-tv-discord-invite" href="#" target="_blank" rel="noopener" data-arcade-no-generic-outbound="1" hidden></a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="v3-tv-beat-wrap">
+                  <div class="v3-tv-beat-card" id="v3-tv-beat-card">
+                    <div class="v3-tv-beat-meta">
+                      <span class="v3-tv-beat-counter" id="v3-tv-beat-counter">Q1 / 3</span>
+                      <span class="v3-tv-beat-done" id="v3-tv-beat-done" hidden>Story complete</span>
+                    </div>
+                    <p class="v3-tv-q" id="v3-tv-beat-q"></p>
+                    <p class="v3-tv-a" id="v3-tv-beat-a"></p>
+                  </div>
+
+                  <div class="v3-tv-beat-stepper" aria-label="Story question navigation">
+                    <button type="button" class="v3-beat-btn" id="v3-tv-beat-prev" aria-label="Previous question">◀ Prev Q</button>
+                    <div class="v3-beat-dots" id="v3-tv-beat-dots" role="tablist" aria-label="Story beats">
+                      <button type="button" class="v3-beat-dot is-active" data-beat="0" aria-label="Question 1">1</button>
+                      <button type="button" class="v3-beat-dot" data-beat="1" aria-label="Question 2">2</button>
+                      <button type="button" class="v3-beat-dot" data-beat="2" aria-label="Question 3">3</button>
+                    </div>
+                    <button type="button" class="v3-beat-btn is-next" id="v3-tv-beat-next" aria-label="Next question">Next Q ▶</button>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="v3-tv-controls">
+                <div class="v3-tv-channels" id="v3-tv-channels" role="tablist" aria-label="Founder TV channels"></div>
+                <div class="v3-tv-actions">
+                  <span class="v3-desktop-badge" id="v3-tv-desktop-badge" hidden>Desktop required</span>
+                  <button type="button" class="v3-inline-action" id="v3-tv-copy-url" hidden>Copy game link</button>
+                  <button type="button" class="v3-tv-share-btn" id="v3-tv-share" aria-label="Copy share link for this game">Share</button>
+                  <button type="button" class="v3-tv-jump-btn" id="v3-tv-jump">Jump to CRT 01</button>
+                  <a class="v3-play-btn v3-play-btn-sm" id="v3-tv-play" href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener" data-arcade-play="1">
+                    <span class="v3-play-tri" aria-hidden="true">▶</span>
+                    <span>Play</span>
+                  </a>
+                </div>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="v3-comic-bubble v3-mali-bubble" id="v3-mali-bubble" aria-label="Mali game recommendation" hidden>
+        <div class="v3-comic-tail" aria-hidden="true"></div>
+        <header class="v3-comic-head">
+          <div class="v3-comic-who">
+            <span class="v3-comic-stamp">Mali</span>
+            <span class="v3-comic-sub" id="v3-mali-sub">Combat and feel pick</span>
+          </div>
+          <button type="button" class="v3-comic-exit" id="v3-mali-exit" aria-label="Back to workshop (Escape)">
+            <kbd>Esc</kbd>
+            <span>Back</span>
+          </button>
+        </header>
+        <p class="v3-comic-text" id="v3-mali-text"></p>
+        <div class="v3-comic-actions">
+          <button type="button" class="v3-comic-btn is-primary" id="v3-mali-go-crt">Open CRT 01</button>
+          <button type="button" class="v3-comic-btn" id="v3-mali-go-tv">Open Founder TV</button>
+        </div>
+      </section>
+
+      <section class="v3-workbench-stage" id="v3-workbench-stage" aria-label="Nell Workbench and Craft Spotlight" hidden>
+        <div class="v3-wb-monitor" id="v3-wb-monitor">
+          <header class="v3-wb-head">
+            <div class="v3-wb-head-left">
+              <span class="v3-wb-led" aria-hidden="true"></span>
+              <span class="v3-wb-kicker" id="v3-wb-kicker">Workbench · Craft spotlight</span>
+            </div>
+            <button type="button" class="v3-glass-exit v3-glass-exit-inline" id="v3-wb-exit" aria-label="Back to workshop (Escape)">
+              <kbd>Esc</kbd>
+              <span>Back to workshop</span>
+            </button>
+          </header>
+
+          <div class="v3-wb-craft-grid">
+            <div class="v3-wb-craft-copy">
+              <h2 class="v3-wb-craft-title" id="v3-wb-craft-title"></h2>
+              <p class="v3-wb-craft-desc" id="v3-wb-craft-desc"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="v3-comic-bubble v3-nell-bubble" id="v3-nell-bubble">
+          <div class="v3-comic-tail is-right" aria-hidden="true"></div>
+          <div class="v3-comic-head">
+            <div class="v3-comic-who">
+              <span class="v3-comic-stamp is-cobalt">Nell</span>
+              <span class="v3-comic-sub" id="v3-nell-sub">Craft pick</span>
+            </div>
+          </div>
+          <p class="v3-comic-text v3-comic-text-sm" id="v3-nell-text"></p>
+          <div class="v3-comic-actions">
+            <button type="button" class="v3-comic-btn is-primary" id="v3-nell-go-crt">Inspect CRT 02</button>
+          </div>
+        </div>
+      </section>
+
+      <noscript>
+        <div class="v3-noscript-list">
+          <p>Chubby Boys Arcade requires JavaScript for the interactive workshop. Play Issue 01 directly:</p>
+          <ul><li><a href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener">Betrayal Was Necessary</a> by @Interprex (OpenGame)</li><li><a href="https://drakemctine.itch.io/talagaris-thirteen-roads-demo" target="_blank" rel="noopener">Talagaris: Thirteen Roads</a> by Drake McTine (itch.io)</li></ul>
+          <p><a href="/studio/">Chubby Boys Studios</a> · <a href="/">Communitygeeks</a></p>
+        </div>
+      </noscript>
+    </div>
+  </main>
+
+  <script defer src="/arcade/vendor/pixi.min.js"></script>
+  <script defer src="/assets/cg/arcade-analytics.js?v=7cef41af"></script>
+  <script defer src="/assets/cg/arcade-workshop.js?v=6bc1ac8f"></script>
+</body>
+</html>

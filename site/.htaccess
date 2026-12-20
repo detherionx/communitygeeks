@@ -16,7 +16,28 @@ RewriteRule ^(.*)$ https://communitygeeks.ai/$1 [R=301,L]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), midi=(), fullscreen=()"
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; worker-src 'self' blob:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+  <If "%{REQUEST_URI} =~ m#^/arcade/#">
+    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; worker-src 'self' blob:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+  </If>
+</IfModule>
+
+# Static asset caching and compression for fast cold and repeat loads.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 7 days"
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/avif "access plus 7 days"
+  ExpiresByType video/mp4 "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType application/json "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
 </IfModule>
 
 # Retired routes of the previous site: shared review builds and the German landing.
@@ -24,6 +45,7 @@ RedirectMatch 301 ^/mockups/field/(.*)$ https://communitygeeks.ai/$1
 RedirectMatch 301 ^/mockups/home/?(.*)$ https://communitygeeks.ai/
 RedirectMatch 302 ^/mockups/ https://communitygeeks.ai/
 RedirectMatch 301 ^/de/?$ https://communitygeeks.ai/de/research/articles/
+RedirectMatch 301 ^/arcade/issue-01/?$ https://communitygeeks.ai/arcade/
 
 # Research URL move (28 Oct 2026) and unified Research stream (2 Dec 2026). Articles keep /research/<slug>/ (German: /de/research/<slug>/).
 # Explicit rules only: no catch-all, because the former /public-thinking/builder-ecosystems/
@@ -72,7 +94,6 @@ RedirectMatch 301 ^/services/player-programmes/?$ https://communitygeeks.ai/serv
 RedirectMatch 302 ^/bilbao/?$ https://communitygeeks.ai/services/studios/?utm_source=big&utm_medium=event
 
 # Legacy page routes that pointed at homepage chapters which no longer exist in the new design.
-RedirectMatch 301 ^/contact/?$ https://communitygeeks.ai/#contact
 RedirectMatch 301 ^/approach/?$ https://communitygeeks.ai/services/
 RedirectMatch 301 ^/system/?$ https://communitygeeks.ai/services/game-tech/
 RedirectMatch 301 ^/work/?$ https://communitygeeks.ai/about/

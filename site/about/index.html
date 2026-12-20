@@ -6,10 +6,10 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/about/">
 <title>About · Communitygeeks</title>
-<meta name="description" content="Communitygeeks is Carmelito Bauer’s advisory and workshop practice for game studios, universities and AI &amp; game-tech teams, backed by solo game development on Astroturfed.">
+<meta name="description" content="We build our own games with AI at Chubby Boys Studios, and partner with AI toolmakers, creation platforms, and game studios on builder ecosystem programmes, creator progression, and player communities.">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/cg/tokens.css?v=8d52a2ce">
-<link rel="stylesheet" href="/assets/cg/chrome.css?v=f16ade10">
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=9f69cfec">
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=b843bd3d">
 <link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9"><style>
 .ab-a .wrap{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px)}
 .ab-a .h1{max-width:18ch}
@@ -18,7 +18,6 @@
 .trk2{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,2.4vw,32px)}
 .trk2>article{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:12px;padding:clamp(20px,2.4vw,32px);border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .trk2 picture img{display:block;width:85%;height:auto;margin:0 auto;aspect-ratio:4/3;object-fit:contain}
-.trk2 picture.studio-stacked img{width:min(70%,260px);height:auto;aspect-ratio:auto;margin:0 auto;object-fit:contain}
 .trk2 h3{margin-top:8px;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold);}
 .trk2 .q{max-width:30em;text-wrap:pretty;color:var(--ink);font:var(--t-body)}
 .trk2 .why,.trk2 .rt p{max-width:32em;text-wrap:pretty;color:var(--charcoal);font:var(--t-body)}
@@ -37,21 +36,29 @@
 .ab-c .tx .role{margin-top:-8px;color:var(--muted);font:var(--t-small)}
 .ab-c .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 #studio,#tracks{scroll-margin-top:96px}
-.xp-logos{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 20px;align-items:end;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.xp-logos li{display:grid;justify-items:center;align-content:end;gap:8px;min-height:64px;text-align:center}
-.xp-logos img{width:auto;height:28px;max-width:100%;object-fit:contain;filter:brightness(0);opacity:.8}
-.xp-logos img.tall{height:40px}
-.xp-logos img.whale{height:44px}
-.xp-logos small{color:var(--muted);font:var(--t-small)}
+.xp-proofs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.xp-proofs li{display:grid;align-content:start;gap:10px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.xp-logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px;min-height:48px}
+.xp-logo-mask{display:block;flex:none;background-color:var(--ink);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center}
+.xp-logo-tencent{-webkit-mask-image:url(/assets/home/tencent.png);mask-image:url(/assets/home/tencent.png);width:116px;height:22px}
+.xp-logo-zam{-webkit-mask-image:url(/assets/home/zam.png);mask-image:url(/assets/home/zam.png);width:110px;height:24px}
+.xp-logo-deepl{-webkit-mask-image:url(/assets/home/deepl.svg);mask-image:url(/assets/home/deepl.svg);width:116px;height:30px}
+.xp-logo-cbs{display:block;width:122px;height:auto;object-fit:contain}
+.xp-proofs small{color:var(--muted);font:var(--t-small)}
+.ab-shift{grid-column:1/-1;display:grid;border-top:1px solid var(--line)}
+.ab-shift-row{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ab-shift-cell{display:grid;gap:4px;align-content:start}
+.ab-shift-lbl{color:var(--muted);font:var(--t-small);font-weight:var(--w-bold)}
+.ab-shift-cell p{color:var(--charcoal);font:var(--t-body)}
+.ab-shift-cell:last-child p{color:var(--ink)}
 .cta .u-close-note{max-width:34em;margin:16px auto 0;color:var(--charcoal)!important;font:var(--t-body)}
 @media (max-width:900px){
   .trk2,.ab-c{grid-template-columns:1fr}
   .trk2{row-gap:clamp(20px,2.4vw,32px)}.trk2>article,.trk2 .rt{grid-row:auto;grid-template-rows:none}
   .trk2 picture img{max-width:357px}
-  .trk2 picture.studio-stacked img{max-width:220px}
   .ab-c .portrait{max-width:320px}
-  .xp-logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px;padding:20px 0}
-  .xp-logos li{min-height:56px}.xp-logos img{height:24px}.xp-logos img.tall{height:36px}.xp-logos img.whale{height:40px}
+  .xp-proofs,.ab-shift-row{grid-template-columns:1fr}
+  .xp-proofs{padding:20px 0}
 }
 </style>
 <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
@@ -61,7 +68,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
 <meta property="og:title" content="About">
-<meta property="og:description" content="Communitygeeks is Carmelito Bauer’s advisory and workshop practice for game studios, universities and AI &amp; game-tech teams, backed by solo game development on Astroturfed.">
+<meta property="og:description" content="We build our own games with AI at Chubby Boys Studios, and partner with AI toolmakers, creation platforms, and game studios on builder ecosystem programmes, creator progression, and player communities.">
 <meta property="og:url" content="https://communitygeeks.ai/about/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/about-og.jpg">
@@ -70,7 +77,7 @@
 <meta property="og:image:alt" content="Two astronauts on grey benches: one plays a red handheld game beside a red chat bubble, the other holds a white software module with a blue connector.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About">
-<meta name="twitter:description" content="Communitygeeks is Carmelito Bauer’s advisory and workshop practice for game studios, universities and AI &amp; game-tech teams, backed by solo game development on Astroturfed.">
+<meta name="twitter:description" content="We build our own games with AI at Chubby Boys Studios, and partner with AI toolmakers, creation platforms, and game studios on builder ecosystem programmes, creator progression, and player communities.">
 <meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/about-og.jpg">
 <meta name="twitter:image:alt" content="Two astronauts on grey benches: one plays a red handheld game beside a red chat bubble, the other holds a white software module with a blue connector.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
@@ -87,29 +94,28 @@
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-trio"><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 800w, /assets/home/normalised/menu-uncopyable-2400.avif 1600w" sizes="320px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 800w, /assets/home/normalised/menu-uncopyable-2400.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Publishers &amp; game studios</strong><span class="d">First-player cohorts, recurring player panels and portfolio playbooks.</span></a><a class="cg-card" href="/services/programmes/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/research-player-contributions-800.avif 800w, /assets/home/normalised/research-player-contributions.avif 1600w" sizes="320px"><img src="/assets/home/normalised/research-player-contributions-800.webp" srcset="/assets/home/normalised/research-player-contributions-800.webp 800w, /assets/home/normalised/research-player-contributions.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Universities, accelerators &amp; events</strong><span class="d">Hands-on workshops and cohort programmes fitted to your calendar.</span></a><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 800w, /assets/home/normalised/menu-builder-programmes-2400.avif 1600w" sizes="320px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 800w, /assets/home/normalised/menu-builder-programmes-2400.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>AI &amp; game-tech teams</strong><span class="d">Live-build field checks, games industry adoption reviews and production partnerships.</span></a></div>
-          <div class="cg-alls">
-            <a class="cg-all" href="/services/player-makers/"><b>Player Makers</b><span>Mods, guides, tools &amp; AI remixes around live games.</span></a>
-            <a class="cg-all" href="/services/"><b>All services</b><span>Overview and how we scope work</span></a>
-          </div>
+          <div class="cg-tri"><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-ai-tools-800.webp" srcset="/assets/home/normalised/menu-ai-tools-800.webp 800w, /assets/home/normalised/menu-ai-tools.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For AI tools &amp; models</strong><span class="d">Live production pipeline pilots and Builder Ecosystem Programmes for developers and creators.</span></a><a class="cg-card" href="/services/player-makers/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-platforms-800.webp" srcset="/assets/home/normalised/menu-platforms-800.webp 800w, /assets/home/normalised/menu-platforms.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game creation platforms</strong><span class="d">Help promising creators publish their games, find players and keep building.</span></a><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-studios-800.avif 800w, /assets/home/normalised/menu-studios.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-studios-800.webp" srcset="/assets/home/normalised/menu-studios-800.webp 800w, /assets/home/normalised/menu-studios.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game studios &amp; publishers</strong><span class="d">Build your first player community or run recurring player panels.</span></a></div>
+          <a class="cg-all" href="/services/"><b>All services</b><span>Compare all three areas and how we work together</span></a>
         </div>
       </div>
     </div>
     <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/studio/">Studio</a>
+    <a href="/arcade/">Arcade</a>
     <a href="/research/articles/">Research</a>
     <a class="cg-nojs" href="/events/">Events</a><button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-events">Events<span aria-hidden="true"></span></button>
     <div class="cg-mega cg-mega-sm" id="cg-m-events" hidden>
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-pair"><a class="cg-card" href="/events/#taipei-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/taipei-events-870.avif"><img src="/assets/home/normalised/taipei-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: Taipei, January 2027</strong><span class="d">Taipei Game Show · 21–24 Jan 2027 · Attending</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan 2027 · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
           <a class="cg-all" href="/events/"><b>All events</b></a>
         </div>
       </div>
     </div>
     <a href="/about/" aria-current="page">About</a>
     
-    <a class="cg-btn" href="#contact">Let’s talk</a>
+    <a class="cg-btn" href="/contact/">Let’s talk</a>
   </nav>
 </div></header>
 <main id="main">
@@ -117,10 +123,10 @@
   <div class="wrap">
     <div class="phero-copy">
       <nav class="crumb" aria-label="Breadcrumb"><span aria-current="page">About</span></nav>
-      <h1 class="h1" id="h1">Built from the inside of game and developer communities.</h1>
-      <p class="lede">Communitygeeks is Carmelito Bauer’s advisory and programme practice, backed by AAA gaming and enterprise AI experience plus active solo game development at Chubby Boys Studios.</p>
+      <h1 class="h1" id="h1">Building and leading builder and player programmes in AI and gaming.</h1>
+      <p class="lede">We build games with AI at Chubby Boys Studios and design and run builder and player programmes across global gaming, enterprise AI, and independent game production.</p>
       
-      <div class="acts"><a class="btn btn-fill" href="https://cal.com/communitygeeks/30min">Book a conversation</a><a class="tl" href="#tracks">How we work</a></div>
+      <div class="acts"><a class="btn btn-fill" href="/contact/">Start a conversation</a><a class="tl" href="/studio/">Explore our games</a></div>
     </div>
     
   </div>
@@ -128,22 +134,33 @@
 
 <section class="band light" id="founder" aria-labelledby="c-t">
   <div class="wrap ab-c">
-    <figure class="portrait"><picture><source type="image/avif" srcset="/assets/home/normalised/devgamm-carmelito-portrait-4x5.avif"><img src="/assets/home/normalised/devgamm-carmelito-portrait-4x5.webp" width="683" height="854" alt="Carmelito Bauer, founder of Communitygeeks, at DevGAMM Lisbon 2026." loading="lazy" decoding="async"></picture><figcaption>Photo: DevGAMM Lisbon 2026</figcaption></figure>
+    <figure class="portrait"><picture><source type="image/avif" srcset="/assets/home/normalised/devgamm-carmelito-portrait-4x5.avif"><img src="/assets/home/normalised/devgamm-carmelito-portrait-4x5.webp" width="683" height="854" alt="Carmelito Bauer, founder of Communitygeeks and Chubby Boys Studios." loading="lazy" decoding="async"></picture><figcaption>Carmelito Bauer · Communitygeeks &amp; Chubby Boys Studios</figcaption></figure>
     <div class="tx">
       <h2 id="c-t">Carmelito Bauer</h2>
       <p class="role">Founder, Communitygeeks &amp; Chubby Boys Studios</p>
-      <p>Before founding Communitygeeks, Carmelito ran player communities on Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) through ZAM, helped launch DeepL Bridges and hosted enterprise AI community sessions at DeepL, and built education communities for the European Commission’s EU Academy.</p>
-      <p>Alongside advisory and workshops, he develops Astroturfed solo in Godot and Blender under Chubby Boys Studios. Mentor at DevGAMM Lisbon and Lisboa Games Week 2026; speaker at Lisbon Community Week 2026 and GameDev Summit 2025.</p>
-      <div class="links"><a class="tl" href="https://www.linkedin.com/in/carmelitob/">LinkedIn</a><a class="tl" href="mailto:carmelito@communitygeeks.de">Email Carmelito</a></div>
+      <p>Carmelito led player communities at global scale across Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) via ZAM and helped establish and run DeepL Bridges around emerging enterprise AI. Today he also builds and publishes AI-assisted games firsthand at Chubby Boys Studios.</p>
+      <p>That combination gives AI toolmakers, creation platforms, and game studios a senior partner who can design and run builder and player programmes, from scratch or inside an established community alongside internal DevRel teams, grounded in live production. Big Indie Pitch judge at Pocket Gamer Connects London (18 to 19 Jan 2027).</p>
+      <div class="links"><a class="tl" href="/studio/">Explore our games</a><a class="tl" href="/contact/">Start a conversation</a><a class="tl" href="https://www.linkedin.com/in/carmelitob/">LinkedIn</a><a class="tl" href="mailto:carmelito@communitygeeks.de">Email Carmelito</a></div>
     </div>
-    <ul class="xp-logos" aria-label="Selected experience">
-      <li><img src="/assets/home/deepl.svg" width="93" height="24" alt="DeepL"><small>Enterprise AI community</small></li>
-      <li><img class="tall" src="/assets/home/european-commission.svg" width="291" height="72" alt="European Commission, EU Academy"><small>Learning communities</small></li>
-      <li><img src="/assets/home/tencent.png" width="285" height="54" alt="Tencent"><small>PUBG Mobile, Tower of Fantasy, Tarisland</small></li>
-      <li><img src="/assets/home/zam.png" width="1350" height="300" alt="ZAM"><small>Tencent gaming titles</small></li>
-      <li><img class="whale" src="/assets/home/space-whale-white.svg" width="112" height="120" alt="Space Whale"><small>Wisdom Watcher community</small></li>
-      <li><img src="/assets/home/billbee.png" width="205" height="42" alt="Billbee"><small>SaaS user community</small></li>
+    <ul class="xp-proofs" aria-label="Three pillars of experience">
+      <li><div class="xp-logos"><span class="xp-logo-mask xp-logo-tencent" role="img" aria-label="Tencent"></span><span class="xp-logo-mask xp-logo-zam" role="img" aria-label="ZAM"></span></div><small>Working with players at global scale across Tencent titles via ZAM (PUBG Mobile, Tower of Fantasy, Tarisland)</small></li>
+      <li><div class="xp-logos"><span class="xp-logo-mask xp-logo-deepl" role="img" aria-label="DeepL"></span></div><small>Establishing and running a new initiative around emerging enterprise AI (DeepL Bridges)</small></li>
+      <li><div class="xp-logos"><picture><source type="image/avif" srcset="/assets/home/normalised/chubby-boys-horizontal-480.avif 1x, /assets/home/normalised/chubby-boys-horizontal-960.avif 2x"><img class="xp-logo-cbs" src="/assets/home/normalised/chubby-boys-horizontal-480.webp" srcset="/assets/home/normalised/chubby-boys-horizontal-480.webp 1x, /assets/home/normalised/chubby-boys-horizontal-960.webp 2x" width="480" height="232" alt="Chubby Boys Studios" loading="lazy" decoding="async"></picture></div><small>Firsthand production across the new generation of AI-assisted games</small></li>
     </ul>
+    <div class="ab-shift" aria-label="Previously and today">
+      <div class="ab-shift-row">
+        <div class="ab-shift-cell"><span class="ab-shift-lbl">Previously</span><p>Leading gaming communities at global scale.</p></div>
+        <div class="ab-shift-cell"><span class="ab-shift-lbl">Today</span><p>Also making and publishing live AI-assisted games at Chubby Boys Studios.</p></div>
+      </div>
+      <div class="ab-shift-row">
+        <div class="ab-shift-cell"><span class="ab-shift-lbl">Previously</span><p>Establishing and running an enterprise AI initiative around DeepL Bridges.</p></div>
+        <div class="ab-shift-cell"><span class="ab-shift-lbl">Today</span><p>Also using AI daily across real 2D, 2.5D, and 3D creative production.</p></div>
+      </div>
+      <div class="ab-shift-row">
+        <div class="ab-shift-cell"><span class="ab-shift-lbl">Previously</span><p>Working alongside practitioners, creators, and players.</p></div>
+        <div class="ab-shift-cell"><span class="ab-shift-lbl">Today</span><p>Facing those same production, onboarding, and audience hurdles firsthand.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 <section class="band paper" id="tracks" aria-labelledby="t-t">
@@ -153,35 +170,35 @@
       <article id="eco" aria-labelledby="ai-t">
         <picture><source type="image/avif" srcset="/assets/home/ink/about-ai-builders.avif"><img src="/assets/home/ink/about-ai-builders.webp" width="1024" height="1024" alt="" loading="lazy"></picture>
         <h3 id="ai-t">Communitygeeks</h3>
-        <p class="q">Advisory, workshops and player programmes.</p>
-        <p class="why">We work with publishers, game studios, universities, accelerators and AI &amp; game-tech teams to turn early players and developers into lasting communities.</p>
-        <div class="rt"><div><h4>Publishers, studios &amp; universities</h4><p>First-player cohorts, recurring player panels and hands-on workshops tailored to game milestones and cohorts.</p><a class="tl" href="/services/">Explore all services</a></div><div><h4>AI, game-tech &amp; Player Makers</h4><p>Live-Build Field Checks, Games Industry Adoption Reviews, production partnerships and Player Makers.</p><a class="tl" href="/services/game-tech/">Explore AI &amp; game-tech work</a></div></div>
+        <p class="q">Builder ecosystem programmes, creator progression, and player communities.</p>
+        <p class="why">We partner with AI toolmakers, game creation platforms, and game studios to turn developers, emerging creators, and early players into lasting, active communities.</p>
+        <div class="rt"><div><h4>AI tools &amp; game creation platforms</h4><p>Live Production Pipeline Pilots, Builder Ecosystem Programmes alongside existing communities and DevRel teams, and 0-to-1 creator progression programmes.</p><a class="tl" href="/services/game-tech/">For AI toolmakers</a></div><div><h4>Game studios &amp; publishers</h4><p>First-player communities for independent studios and recurring player panels for AA and AAA publishers.</p><a class="tl" href="/services/">Compare all services</a></div></div>
       </article>
       <article id="studio" aria-labelledby="st-t">
-        <picture class="studio-stacked"><source type="image/avif" srcset="/assets/home/normalised/chubby-boys-stacked-440.avif 1x, /assets/home/normalised/chubby-boys-stacked-880.avif 2x"><img src="/assets/home/normalised/chubby-boys-stacked-440.webp" srcset="/assets/home/normalised/chubby-boys-stacked-440.webp 1x, /assets/home/normalised/chubby-boys-stacked-880.webp 2x" width="440" height="692" alt="Chubby Boys Studios" loading="lazy"></picture>
+        <picture><source type="image/avif" srcset="/assets/home/ink/about-studio-lab.avif"><img src="/assets/home/ink/about-studio-lab.webp" width="1024" height="1024" alt="" loading="lazy"></picture>
         <h3 id="st-t">Chubby Boys Studios</h3>
-        <p class="q">Solo game lab working in active production.</p>
-        <p class="why">Astroturfed is Carmelito’s solo 2.5D co-op brawler in Godot and Blender using AI-assisted workflows. Active production gives us a real build to test playtest methods and evaluate developer tools.</p>
-        <div class="rt"><div><h4>Live-build field checks &amp; partnerships</h4><p>We test gaming SDKs, workflows and milestone integrations directly on Astroturfed and report where real friction hits.</p><a class="tl" href="/services/game-tech/#check">See Live-Build Field Check</a></div><div><h4>Field notes &amp; research</h4><p>Open observations from working with game studios, developer platforms and our own build.</p><a class="tl" href="/research/articles/">Read the research</a></div></div>
+        <p class="q">Communitygeeks’ internal game production lab.</p>
+        <p class="why">Chubby Boys Studios builds and ships live WebGPU, Godot 4, and 3D games so every tool evaluation, creator workflow review, and player community recommendation comes from real production.</p>
+        <div class="rt"><div><h4>Internal game production lab</h4><p>Inspect live gameplay reels, interactive blockout-to-paint geometry checks, and our full studio cast.</p><a class="tl" href="/studio/">Explore our games</a></div><div><h4>Live pilots &amp; research teardowns</h4><p>We put models, SDKs, and creation platforms through active production and publish what holds up.</p><a class="tl" href="/contact/">Start a conversation</a></div></div>
       </article>
     </div>
   </div>
 </section>
 <section class="cta" id="contact" aria-labelledby="ct-t">
   <div class="wrap">
-    <h2 class="h2" id="ct-t">Bring us the decision you face.</h2>
-    <p class="u-close-note">Tell us what you are weighing up and when you need to decide.</p>
-    <div class="acts"><a class="btn btn-fill" href="https://cal.com/communitygeeks/30min" target="_blank" rel="noopener">Book a conversation</a><a class="tl" href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <h2 class="h2" id="ct-t">Tell us what you are building.</h2>
+    <p class="u-close-note">Share the tool, platform, or game you are putting in front of people and where adoption or retention is stuck.</p>
+    <div class="acts"><a class="btn btn-fill" href="/contact/">Start a conversation</a><a class="tl" href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
   </div>
 </section>
 </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Player retention for games, hands-on workshops and developer adoption for AI &amp; game tech.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/studios/">Publishers &amp; game studios</a></li><li><a href="/services/programmes/">Universities, accelerators &amp; events</a></li><li><a href="/services/game-tech/">AI &amp; game-tech teams</a></li><li><a href="/services/player-makers/">Player Makers</a></li><li><a href="/services/">All services</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Games built with AI, builder ecosystem programmes, and player communities, backed by Chubby Boys Studios.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">For AI tools &amp; models</a></li><li><a href="/services/player-makers/">For game creation platforms</a></li><li><a href="/services/studios/">For game studios &amp; publishers</a></li><li><a href="/services/">All services</a></li><li><a href="/services/programmes/">Academic &amp; cohort workshops</a></li></ul></nav>
     <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
-    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>Taipei&nbsp;·&nbsp;<span class="cg-nw">21–24 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
-    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/about/">About</a></li><li><a href="https://cal.com/communitygeeks/30min">Book a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
+    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
+    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
   </div>
   <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
 </div></footer>

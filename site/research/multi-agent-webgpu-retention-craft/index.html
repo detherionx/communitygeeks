@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/">
+<title>What shipping a multi-agent WebGPU game taught us about retention and craft · Research · Communitygeeks</title>
+<meta name="description" content="What an early week across 32 players on Spawn, 111 Blender-registered boss frames, and Godot 4 geometry checks taught us about building games with AI.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=9f69cfec">
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=b843bd3d">
+<link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9"><style>.art-plain img{border-radius:14px;-webkit-mask-image:none!important;mask-image:none!important}.art-plain{margin:0}.fn-figure,.reading .pt-figure{margin:2em 0}.fn-figure img,.reading .pt-figure img{width:100%;height:auto;border-radius:10px}.fn-dark-frame{background:var(--ink);border-radius:12px;padding:16px}.fn-dark-frame img{display:block;width:100%;height:auto;border-radius:0}</style>
+<link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Communitygeeks">
+<meta property="og:title" content="What shipping a multi-agent WebGPU game taught us about retention and craft">
+<meta property="og:description" content="What an early week across 32 players on Spawn, 111 Blender-registered boss frames, and Godot 4 geometry checks taught us about building games with AI.">
+<meta property="og:url" content="https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/research-obs-010-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An astronaut inspects a game cartridge and a cracked stone block beside twin monitors showing a pixel fighter and a retention curve.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What shipping a multi-agent WebGPU game taught us about retention and craft">
+<meta name="twitter:description" content="What an early week across 32 players on Spawn, 111 Blender-registered boss frames, and Godot 4 geometry checks taught us about building games with AI.">
+<meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/research-obs-010-og.jpg">
+<meta name="twitter:image:alt" content="An astronaut inspects a game cartridge and a cracked stone block beside twin monitors showing a pixel fighter and a retention curve.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
+<script defer src="/assets/cg/analytics.js"></script>
+</head>
+<body>
+<a class="cg-skip" href="#main">Skip to content</a>
+<header class="cg-hdr"><div class="cg-w">
+  <a class="cg-brand" href="/"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</a>
+  <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav" data-menu="Menu" data-close="Close">Menu</button>
+  <nav class="cg-nav" id="cg-nav" aria-label="Primary">
+    <button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-services">Services<span aria-hidden="true"></span></button>
+    <div class="cg-mega cg-mega-md" id="cg-m-services" hidden>
+      <button class="cg-x" type="button">Close ×</button>
+      <div class="cg-mgrid">
+        <div class="cg-mlinks">
+          <div class="cg-tri"><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-ai-tools-800.webp" srcset="/assets/home/normalised/menu-ai-tools-800.webp 800w, /assets/home/normalised/menu-ai-tools.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For AI tools &amp; models</strong><span class="d">Live production pipeline pilots and Builder Ecosystem Programmes for developers and creators.</span></a><a class="cg-card" href="/services/player-makers/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-platforms-800.webp" srcset="/assets/home/normalised/menu-platforms-800.webp 800w, /assets/home/normalised/menu-platforms.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game creation platforms</strong><span class="d">Help promising creators publish their games, find players and keep building.</span></a><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-studios-800.avif 800w, /assets/home/normalised/menu-studios.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-studios-800.webp" srcset="/assets/home/normalised/menu-studios-800.webp 800w, /assets/home/normalised/menu-studios.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game studios &amp; publishers</strong><span class="d">Build your first player community or run recurring player panels.</span></a></div>
+          <a class="cg-all" href="/services/"><b>All services</b><span>Compare all three areas and how we work together</span></a>
+        </div>
+      </div>
+    </div>
+    <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/studio/">Studio</a>
+    <a href="/arcade/">Arcade</a>
+    <a href="/research/articles/" aria-current="page">Research</a>
+    <a class="cg-nojs" href="/events/">Events</a><button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-events">Events<span aria-hidden="true"></span></button>
+    <div class="cg-mega cg-mega-sm" id="cg-m-events" hidden>
+      <button class="cg-x" type="button">Close ×</button>
+      <div class="cg-mgrid">
+        <div class="cg-mlinks">
+          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan 2027 · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <a class="cg-all" href="/events/"><b>All events</b></a>
+        </div>
+      </div>
+    </div>
+    <a href="/about/">About</a>
+    
+    <a class="cg-btn" href="/contact/">Let’s talk</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="phero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="phero-copy">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/research/articles/">Research</a><span aria-hidden="true">›</span><span aria-current="page">Multi-agent WebGPU retention and craft</span></nav>
+      <h1 class="h1" id="h1">What shipping a multi-agent WebGPU game taught us about retention and craft</h1>
+      <p class="lede">What an early week across 32 players on Spawn, 111 Blender-registered boss frames, and Godot 4 geometry checks taught us about building games with AI.</p>
+      <p class="meta">Field note · 19 Dec 2026 · Carmelito Bauer</p>
+      
+    </div>
+    <figure class="phero-art art-plain"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-obs-010-800.avif 800w, /assets/home/normalised/research-obs-010.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/home/normalised/research-obs-010-800.webp" srcset="/assets/home/normalised/research-obs-010-800.webp 800w, /assets/home/normalised/research-obs-010.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="An astronaut inspects a game cartridge and a cracked stone block beside twin monitors showing a pixel fighter and a retention curve." fetchpriority="high" decoding="async"></picture></figure>
+  </div>
+</section>
+
+<div class="reading-wrap"><article class="reading">
+<div class="reading-body">
+  <p>Most debates about AI in game development still revolve around short demos. We build and ship games in public through Chubby Boys Studios, Communitygeeks’ internal game production lab, so we can test AI workflows against live players. Our lab runs two active builds side by side: <em>Soi 8: World Brawl</em>, a browser-native WebGPU street brawler live on <a href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">Spawn</a>, and <em>Astroturfed</em>, a 2.5D co-op brawler in Godot 4 and Blender.</p>
+  <p>Across our 2D and 3D lab builds, we combine Blender and Baku for clay-to-HD sprite pipelines, Fal (Tripo H3.5 3D) and Mesh2Motion for 3D character workflows, ElevenLabs for speech and SFX, and multi-agent build pipelines for code, tooling and QA. Shipping through that stack taught us two lessons quickly. Generating a playable build takes days. Keeping real players past minute three takes strict craft gates and live observation.</p>
+
+  <h2>What an early week on Spawn showed (32 players)</h2>
+  <p>Opening <em>Soi 8: World Brawl</em> on Spawn gave us a direct look at how early players arrive and what they click first. Across 32 early players during a first week on Spawn, 63% played on desktop, 33% on phones, and 5% on tablets (38% phone and tablet share of early players).</p>
+  <p>In that same 32-player week, 26% of early players tried co-op. Watching live play alongside those numbers surfaced two qualitative UX issues: phone and tablet players hit cramped touch layouts and unfinished stage menus before reaching combat, and co-op players could enter empty rooms when nobody else was online.</p>
+  <p>We responded with three direct product fixes: we removed unfinished stages from the public menu, sent players straight into Bangkok on click one, and added an instant AI co-op partner so nobody waits in an empty room. Because these observations come from 32 early players in an opening week and we have not yet run a controlled before-and-after cohort test, measuring repeat return rates over larger player groups is our next live check.</p>
+
+  <h2>Human craft gates beat unchecked generation</h2>
+  <p>Multi-agent build pipelines fail in a predictable way when left unguarded: individual outputs look finished while breaking spatial logic across a scene. On <em>Astroturfed</em>, unguarded agent paint passes shifted stairs and doorways off the walkable floor because separate calls had no shared spatial contract.</p>
+  <figure class="fn-figure">
+    <picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/astroturfed-before-after-800.avif 800w, /assets/home/normalised/astroturfed-before-after.avif 1600w" sizes="(max-width: 760px) 100vw, 620px"><img src="/assets/home/normalised/astroturfed-before-after-800.webp" srcset="/assets/home/normalised/astroturfed-before-after-800.webp 800w, /assets/home/normalised/astroturfed-before-after.webp 1600w" sizes="(max-width: 760px) 100vw, 620px" width="1600" height="900" alt="Before and after comparison from Astroturfed showing an unpainted prototype staircase beside the finished painted wood and steel landing." loading="lazy" decoding="async"></picture>
+    <figcaption>Blockout-to-paint geometry check on Astroturfed: the 20-degree orthographic 3D grey blockout (left) beside the finished painted room, checked against the original stairs, doors, and walkable surfaces (right).</figcaption>
+  </figure>
+  <p>Painting strictly over a locked 20-degree orthographic 3D grey blockout and verifying walkable footprints before sign-off kept stairs, door frames, and room collision aligned across the level. See our dedicated <a href="/research/blockout-to-paint-godot-spatial-contract/">Godot 4 spatial contract teardown</a> for the full step-by-step workflow.</p>
+  <p>We applied the same standard on <em>Soi 8: World Brawl</em> when rebuilding boss character Madame Orchid. Replacing mixed prototype sprites with 111 Blender-registered HD frames and zero legacy low-res fallbacks delivered consistent scale, grounding, hit readability, and zero WebGPU errors across desktop and mobile.</p>
+  <figure class="pt-figure">
+    <div class="fn-dark-frame"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/cast-lab-banner-800.avif 800w, /assets/home/normalised/cast-lab-banner.avif 1600w" sizes="(max-width: 760px) 100vw, 620px"><img src="/assets/home/normalised/cast-lab-banner-800.webp" srcset="/assets/home/normalised/cast-lab-banner-800.webp 800w, /assets/home/normalised/cast-lab-banner.webp 1600w" sizes="(max-width: 760px) 100vw, 620px" width="1600" height="900" alt="Studio cast lineup from Chubby Boys Studios showing Mali, Madame Orchid, Savate AL4, Alley Striker TH2, CI and The Warden standing together on one baseline." loading="lazy" decoding="async"></picture></div>
+    <figcaption>Cohesive character roster across <em>Soi 8: World Brawl</em> and <em>Astroturfed</em> (Mali, Madame Orchid, Savate AL4, Alley Striker TH2, CI and The Warden), built through Blender clay rigs, locked palette checks and registered HD frames.</figcaption>
+  </figure>
+
+  <h2>What this changes for AI tool teams and game platforms</h2>
+  <p>For teams building AI creation tools, game engines and browser platforms, the bottleneck has moved. Generating a playable prototype fast is solved. Lasting value now depends on repeatable visual discipline, mobile-ready WebGPU performance and first-three-minute player retention that turns quick clicks into return sessions.</p>
+  <p>Teams adopting new SDKs, asset pipelines or distribution platforms ask grounded questions. Can this workflow hold one camera and lighting contract across a hundred assets? Does the build hold frame rate for phone and tablet players? Does the platform help small studios turn a first session into a second visit?</p>
+  <p>Building live games keeps our production pilots, platform reviews, and published teardowns grounded in those exact questions. Every recommendation we make on developer adoption, tool onboarding and player retention gets tested first in active studio production.</p>
+</div>
+<footer class="art-end" aria-label="About this article">
+<p class="art-end-q">When any small team can ship a playable build in days, which craft gates and player loops earn a second session?</p>
+<p class="art-end-ctx">Part of our ongoing field research from live game production inside Chubby Boys Studios, Communitygeeks’ internal game production lab.</p>
+<ul class="pt-related-list"><li>Related work: <a href="/services/game-tech/">For AI tools &amp; models</a></li><li>Related work: <a href="/services/player-makers/">For game creation platforms</a></li><li>Work with us: <a href="/contact/">Start a conversation</a></li><li>Live build: <a href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">Play Soi 8: World Brawl on Spawn</a></li></ul>
+<p class="art-end-invite">See it differently? <a href="#contact">We’d like to hear it</a></p>
+<div class="art-end-author"><img src="/assets/home/founder.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><p class="art-end-name">Carmelito Bauer</p><p class="art-end-role">Founder, Communitygeeks &amp; Chubby Boys Studios</p><p class="art-end-bio">Player communities on Tencent titles via ZAM, enterprise AI launches at DeepL, and live games built with AI at Chubby Boys Studios.</p><p class="art-end-links"><a href="/studio/">Explore our games</a> · <a href="/contact/">Start a conversation</a> · <a href="https://www.linkedin.com/in/carmelitob/">LinkedIn</a> · <a href="/research/articles/">More research</a></p></div></div>
+</footer>
+</article></div>
+<section class="cta" id="contact" aria-labelledby="ct-t">
+  <div class="wrap">
+    <h2 class="h2" id="ct-t">Tell us what you are building.</h2><p class="muted" style="max-width:56ch;margin:14px auto 0">Tell us what you are building and where builder ecosystems, creator retention, or player community is stuck.</p>
+    <div class="acts"><a class="btn btn-fill" href="/contact/">Start a conversation</a><a class="tl" href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+  </div>
+</section>
+</main>
+<footer class="cg-foot"><div class="cg-w">
+  <div class="cg-fgrid">
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Games built with AI, builder ecosystem programmes, and player communities, backed by Chubby Boys Studios.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">For AI tools &amp; models</a></li><li><a href="/services/player-makers/">For game creation platforms</a></li><li><a href="/services/studios/">For game studios &amp; publishers</a></li><li><a href="/services/">All services</a></li><li><a href="/services/programmes/">Academic &amp; cohort workshops</a></li></ul></nav>
+    <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
+    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
+    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
+  </div>
+  <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
+</div></footer>
+<script src="/assets/cg/site.js?v=24eab4ad" defer></script>
+</body>
+</html>

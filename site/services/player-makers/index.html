@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/services/player-makers/">
-<title>Player Makers · Programmes for players who make things around your game · Communitygeeks</title>
-<meta name="description" content="Mods, maps, guides, tools and AI remixes. We find the players who already make things around your game or platform, draft clear rules and run the first creator cycle.">
+<title>For game creation platforms · Communitygeeks</title>
+<meta name="description" content="Live Build & Creator Friction Reviews and 0-to-1 Creator Progression Programmes for game creation platforms.">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/cg/tokens.css?v=8d52a2ce">
-<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/player-makers-hero-800.avif 800w, /assets/home/normalised/player-makers-hero.avif 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
-<link rel="stylesheet" href="/assets/cg/chrome.css?v=f16ade10">
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=9f69cfec">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=b843bd3d">
 <link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9"><style>
 .u-page{--u-deep:var(--ink);--u-deep-2:var(--ink-2);--u-line-deep:var(--line-on-ink);--u-muted-deep:var(--muted-on-ink);--u-accent:var(--ink);--u-accent-soft:color-mix(in srgb,var(--u-accent) 6%,transparent)}
 .u-band{padding:clamp(56px,6vw,84px) 0}
@@ -162,18 +162,10 @@
 .bp-steps .art img{display:block;width:100%;height:100%;object-fit:contain}
 .bp-steps h3{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
 .bp-out{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
-#options .opts .offer{display:flex;flex-direction:column;gap:12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+#options .opts .offer{display:flex;flex-direction:column;gap:14px}
 #options .opts .offer .btn{margin-top:auto;align-self:flex-start}
-@media (min-width:981px){#options .opts .offer{min-height:424px}}
 .bp-marks{color:var(--ink);font:var(--t-small);font-weight:var(--w-bold)}
-.bp-inc{border-top:1px solid var(--line)}
-.bp-inc summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;cursor:pointer;list-style:none;color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-inc summary::-webkit-details-marker{display:none}
-.bp-inc summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
-.bp-inc[open] summary::after{background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
-.bp-inc summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-.bp-inc>*:not(summary){margin-top:12px}
 .gate{display:grid;gap:4px;padding:12px 0 0;border-top:1px solid var(--line);color:var(--muted);font:var(--t-body)}
 .gate b{color:var(--ink)}
 .offer .note{padding:12px 0 0;border-top:1px solid var(--line);background:none;border-radius:0;color:var(--muted);font:var(--t-small)}
@@ -197,6 +189,11 @@
 .bp-cases a{justify-self:end;color:var(--link);font:var(--t-body);text-decoration:underline 1px;text-underline-offset:3px}
 .gt-compat{margin-top:20px;max-width:52ch;color:var(--muted);font:var(--t-body)}
 .gt-deliv,.offer .gt-deliv b{color:var(--ink);font:var(--t-body)}
+.gt-cast-proof{margin:36px 0 40px;padding:clamp(16px,2.5vw,28px);border-radius:16px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
+.gt-cast-proof img{display:block;width:100%;height:auto}
+.gt-cast-proof figcaption{margin-top:14px;color:var(--muted-on-ink);font:var(--t-small)}
+.bp-ev-h{margin:36px 0 8px;color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
+.bp-ev-sub{margin-bottom:16px;color:var(--muted-on-ink);font:var(--t-small);max-width:62ch}
 .bp-ev-acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:36px}
 @media (max-width:980px){.opts,.bp-track{grid-template-columns:1fr}}
 @media (max-width:900px){
@@ -235,6 +232,7 @@
 .pp-two .offer .btn{align-self:flex-start;margin-top:auto}
 .pp-make{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:32px}
 .pp-make li{display:grid;gap:14px;align-content:start;padding:24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
+.u-white .pp-make li{background:var(--paper)}
 .pp-make .u-ic{display:block;width:64px;height:64px}
 .pp-make .u-ic img{display:block;width:100%;height:100%}
 @media (max-width:1100px){.pp-make{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -247,19 +245,19 @@
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
-<meta property="og:title" content="Player Makers · Programmes for players who make things around your game">
-<meta property="og:description" content="Mods, maps, guides, tools and AI remixes. We find the players who already make things around your game or platform, draft clear rules and run the first creator cycle.">
+<meta property="og:title" content="For game creation platforms">
+<meta property="og:description" content="Live Build & Creator Friction Reviews and 0-to-1 Creator Progression Programmes for game creation platforms.">
 <meta property="og:url" content="https://communitygeeks.ai/services/player-makers/">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/player-makers-og.jpg">
+<meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/platforms-hero-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Three astronauts build a red arch together on a grey bench, one holding a sketch and one a wrench.">
+<meta property="og:image:alt" content="Three astronauts run a player-creation platform with modular level blocks, a glowing portal arch for game cartridges and an arcade cabinet.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Player Makers · Programmes for players who make things around your game">
-<meta name="twitter:description" content="Mods, maps, guides, tools and AI remixes. We find the players who already make things around your game or platform, draft clear rules and run the first creator cycle.">
-<meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/player-makers-og.jpg">
-<meta name="twitter:image:alt" content="Three astronauts build a red arch together on a grey bench, one holding a sketch and one a wrench.">
+<meta name="twitter:title" content="For game creation platforms">
+<meta name="twitter:description" content="Live Build & Creator Friction Reviews and 0-to-1 Creator Progression Programmes for game creation platforms.">
+<meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/platforms-hero-og.jpg">
+<meta name="twitter:image:alt" content="Three astronauts run a player-creation platform with modular level blocks, a glowing portal arch for game cartridges and an arcade cabinet.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
 <script defer src="/assets/cg/analytics.js"></script>
 </head>
@@ -274,29 +272,28 @@
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-trio"><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-uncopyable-1200.avif 800w, /assets/home/normalised/menu-uncopyable-2400.avif 1600w" sizes="320px"><img src="/assets/home/normalised/menu-uncopyable-1200.webp" srcset="/assets/home/normalised/menu-uncopyable-1200.webp 800w, /assets/home/normalised/menu-uncopyable-2400.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Publishers &amp; game studios</strong><span class="d">First-player cohorts, recurring player panels and portfolio playbooks.</span></a><a class="cg-card" href="/services/programmes/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/research-player-contributions-800.avif 800w, /assets/home/normalised/research-player-contributions.avif 1600w" sizes="320px"><img src="/assets/home/normalised/research-player-contributions-800.webp" srcset="/assets/home/normalised/research-player-contributions-800.webp 800w, /assets/home/normalised/research-player-contributions.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>Universities, accelerators &amp; events</strong><span class="d">Hands-on workshops and cohort programmes fitted to your calendar.</span></a><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-builder-programmes-1200.avif 800w, /assets/home/normalised/menu-builder-programmes-2400.avif 1600w" sizes="320px"><img src="/assets/home/normalised/menu-builder-programmes-1200.webp" srcset="/assets/home/normalised/menu-builder-programmes-1200.webp 800w, /assets/home/normalised/menu-builder-programmes-2400.webp 1600w" sizes="320px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>AI &amp; game-tech teams</strong><span class="d">Live-build field checks, games industry adoption reviews and production partnerships.</span></a></div>
-          <div class="cg-alls">
-            <a class="cg-all" href="/services/player-makers/"><b>Player Makers</b><span>Mods, guides, tools &amp; AI remixes around live games.</span></a>
-            <a class="cg-all" href="/services/"><b>All services</b><span>Overview and how we scope work</span></a>
-          </div>
+          <div class="cg-tri"><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-ai-tools-800.webp" srcset="/assets/home/normalised/menu-ai-tools-800.webp 800w, /assets/home/normalised/menu-ai-tools.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For AI tools &amp; models</strong><span class="d">Live production pipeline pilots and Builder Ecosystem Programmes for developers and creators.</span></a><a class="cg-card" href="/services/player-makers/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-platforms-800.webp" srcset="/assets/home/normalised/menu-platforms-800.webp 800w, /assets/home/normalised/menu-platforms.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game creation platforms</strong><span class="d">Help promising creators publish their games, find players and keep building.</span></a><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-studios-800.avif 800w, /assets/home/normalised/menu-studios.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-studios-800.webp" srcset="/assets/home/normalised/menu-studios-800.webp 800w, /assets/home/normalised/menu-studios.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game studios &amp; publishers</strong><span class="d">Build your first player community or run recurring player panels.</span></a></div>
+          <a class="cg-all" href="/services/"><b>All services</b><span>Compare all three areas and how we work together</span></a>
         </div>
       </div>
     </div>
     <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/studio/">Studio</a>
+    <a href="/arcade/">Arcade</a>
     <a href="/research/articles/">Research</a>
     <a class="cg-nojs" href="/events/">Events</a><button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-events">Events<span aria-hidden="true"></span></button>
     <div class="cg-mega cg-mega-sm" id="cg-m-events" hidden>
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-pair"><a class="cg-card" href="/events/#taipei-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/taipei-events-870.avif"><img src="/assets/home/normalised/taipei-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: Taipei, January 2027</strong><span class="d">Taipei Game Show · 21–24 Jan 2027 · Attending</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan 2027 · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
           <a class="cg-all" href="/events/"><b>All events</b></a>
         </div>
       </div>
     </div>
     <a href="/about/">About</a>
     
-    <a class="cg-btn" href="#contact">Let’s talk</a>
+    <a class="cg-btn" href="/contact/">Let’s talk</a>
   </nav>
 </div></header>
 <main id="main">
@@ -304,81 +301,82 @@
 <section class="phero" aria-labelledby="h1">
   <div class="wrap">
     <div class="phero-copy">
-      <nav class="crumb" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true">›</span><span aria-current="page">Player Makers</span></nav>
-      <h1 class="h1" id="h1">Your players are already making things around your game.</h1>
-      <p class="lede">Mods, maps, guides, tools, and now AI remixes. We help live studios, publishers and UGC platforms decide what to support, set clear rules and run the first cycle with the players who make them.</p>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true">›</span><span aria-current="page">For game creation platforms</span></nav>
+      <h1 class="h1" id="h1">Turn first prototypes into returning builders with real players.</h1>
+      <p class="lede">We build and publish games on your platform, spot where creators stall after their first prototype, and help turn weekend experiments into repeat builders with real players.</p>
       
-      <div class="acts"><a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=player-makers">Book a conversation</a><a class="btn btn-line" href="#formats">See the two formats</a></div>
+      <div class="acts"><a class="btn btn-fill" href="/contact/">Start a conversation</a><a class="btn btn-line" href="#formats">See how we work</a></div>
     </div>
-    <figure class="phero-art sc-hero"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/player-makers-hero-800.avif 800w, /assets/home/normalised/player-makers-hero.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/home/normalised/player-makers-hero-800.webp" srcset="/assets/home/normalised/player-makers-hero-800.webp 800w, /assets/home/normalised/player-makers-hero.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="Three astronauts build a red arch together on a grey bench, one holding a sketch and one a wrench." fetchpriority="high" decoding="async"></picture></figure>
+    <figure class="phero-art sc-hero"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/home/normalised/menu-platforms-800.webp" srcset="/assets/home/normalised/menu-platforms-800.webp 800w, /assets/home/normalised/menu-platforms.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="Savate AL4 steps forward in combat guard through a modular crimson and cobalt portal arch." fetchpriority="high" decoding="async"></picture></figure>
   </div>
 </section>
 
-<section class="u-band u-paper" aria-labelledby="mk-t">
+<section class="u-band u-white" aria-labelledby="mk-t">
   <div class="wrap">
-    <div class="u-sh"><h2 id="mk-t">What players make.</h2></div>
-    <ul class="pp-make"><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/player-makers-icon-mods.avif"><img src="/assets/home/ink/player-makers-icon-mods.webp" width="256" height="256" alt="" loading="lazy"></picture><span>Mods</span></li><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/player-makers-icon-maps.avif"><img src="/assets/home/ink/player-makers-icon-maps.webp" width="256" height="256" alt="" loading="lazy"></picture><span>Maps and levels</span></li><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/player-makers-icon-guides.avif"><img src="/assets/home/ink/player-makers-icon-guides.webp" width="256" height="256" alt="" loading="lazy"></picture><span>Guides and wikis</span></li><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/player-makers-icon-tools.avif"><img src="/assets/home/ink/player-makers-icon-tools.webp" width="256" height="256" alt="" loading="lazy"></picture><span>Tools and overlays</span></li><li><picture class="u-ic"><source type="image/avif" srcset="/assets/home/ink/player-makers-icon-ai.avif"><img src="/assets/home/ink/player-makers-icon-ai.webp" width="256" height="256" alt="" loading="lazy"></picture><span>AI remixes and ports</span></li></ul>
-    <div class="pp-two-col" style="margin-top:48px">
-      <div class="u-sh"><h2 id="q-t">The question every studio and platform hits.</h2><p class="intro">When something players made takes off, who owns the next step: community, product, partnerships or legal? Often nobody. Good work stalls, rules arrive late or teams default to takedowns. Player Makers gives that work an owner, clear rules and a first cycle.</p></div>
-      <div class="u-sh"><h2 id="who-t">Who it’s for.</h2><p class="intro">Live studios, publishers and UGC or gaming-tech platforms where players already make mods, overlays, levels or AI remixes, or plan to open creation support.</p></div>
-    </div>
+    <div class="u-sh"><h2 id="mk-t">Live platform proof from our own builds.</h2><p class="intro">We evaluate game creation platforms by shipping real games onto them and studying how early players actually respond.</p></div>
+    <ul class="u-who"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="2.5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5"/></svg><span><b>Astroturfed (Flagship · Godot 4 &amp; Blender):</b> Our flagship 2.5D co-op brawler painting over locked 20-degree orthographic 3D blockouts and checking stairs, doors, and walkable surfaces against the original geometry.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M25 11a10 10 0 0 0-17.5-2.5M7 21a10 10 0 0 0 17.5 2.5"/><path d="M7.5 4v4.5H12M24.5 28v-4.5H20"/></svg><span><b>Soi 8: World Brawl Bangkok demo on Spawn:</b> Across 32 early players in an early week on Spawn, 38% played on phones and tablets and 26% tried co-op. Separate live play observations surfaced mobile touch and menu friction plus co-op players entering empty rooms, leading us to simplify mobile entry and add an instant AI partner.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="25" height="17" rx="2.5"/><path d="M13.5 11.5v7l6-3.5z"/><path d="M11 28h10"/></svg><span><b>Three.js painterly 3D prototype:</b> Painterly 3D browser prototype running at 77 to 88 FPS in desktop Chrome at 1080p, with under $4 in 3D mesh generation API spend (excluding other tools and production time).</span></li></ul>
+    <p class="pp-line"><a class="tl" href="/studio/">Inspect Chubby Boys Studios</a></p>
   </div>
 </section>
 
-<section class="u-band u-white" id="formats" aria-labelledby="fm-t">
+<section class="u-band u-paper" id="formats" aria-labelledby="fm-t">
   <div class="wrap">
-    <div class="u-sh"><h2 id="fm-t">Two formats.</h2><p class="intro">Scoped to your game or platform scale after an initial call.</p></div>
-    <div class="pp-two">
-      <article class="offer" id="scan"><h3 class="h3">Maker Scan</h3><p class="facts"><span>2 weeks</span></p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Up to 20 active makers already creating around your game or platform (requires an existing public community or creator base): what they make, who uses it and what breaks.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>One recommended track to support first, with what your team needs to own.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>A 60-minute walkthrough with your product, community and partner leads.</span></li></ul>
-        <a class="btn btn-line" href="https://cal.com/communitygeeks/30min?metadata[source]=player-makers">Book a Maker Scan</a></article>
-      <article class="offer feature" id="programme"><h3 class="h3">Player Makers programme</h3><p class="facts"><span>13 weeks</span><span>Stop gate after week 4</span></p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>One track chosen with your team: mods, maps, guides, tools or AI remixes.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Rules for credit, review and sharing drafted for your legal team to approve.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>First cycle with 15 to 25 active makers and a clear place where players find and use what shipped.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Handover to your internal owner in week 13, plus a count 90 days later of who is still creating.</span></li></ul>
-        <p class="gate"><b>Stop gate after week 4</b>At the end of week 4 you can stop and keep the scan and draft rules, or approve the 9-week launch cycle.</p>
-        <a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=player-makers">Book a conversation</a></article>
+    <div class="u-sh"><h2 id="fm-t">Two ways we work with game creation platforms.</h2><p class="intro">Scoped around one clear platform or creator milestone after a 30-minute conversation.</p></div>
+    <div class="u-prices">
+      <article class="u-price" id="scan"><h3>Live Build &amp; Creator Friction Review</h3><p class="facts"><span>End-to-end game build</span><span>Chubby Boys Studios</span></p>
+        <p>Build and publish an original game on your platform to surface real onboarding, mobile, publishing, and creator-trust friction.</p>
+        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Original playable game built and published end-to-end on your platform by Chubby Boys Studios.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Concrete log of creator onboarding, CLI, asset-limit, publishing, mobile/co-op bottlenecks, and where experienced builders hesitate to commit real IP.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Prioritised fixes walked through directly with your product and community leads.</span></li></ul>
+        <a class="btn btn-line" href="/contact/">Start a conversation</a></article>
+      <article class="u-price top" id="programme"><h3>0-to-1 Creator Progression Programme</h3><p class="facts"><span>Hands-on creator cohorts</span><span>Repeat builders</span></p>
+        <p>Design and run hands-on creator cohorts that help promising makers move past weekend prototypes to finished games with real players.</p>
+        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Hands-on creator cohorts and jam formats that help promising makers move past weekend prototypes.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Clear craft bars, onboarding loops, and practical sharing rules tailored to your platform.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Clean operational playbook handed over to your internal team for ongoing cycles.</span></li></ul>
+        <a class="btn btn-fill" href="/contact/">Start a conversation</a></article>
     </div>
-    <p class="bp-terms">Every engagement is scoped individually by platform count, creator volume and team structure; mutual NDA available on request. <a class="tl" href="/services/player-makers/terms/">Scope, responsibilities and exclusions</a></p>
+    <p class="bp-terms">Clear deliverables and written scope before kickoff; mutual NDA ready. <a class="tl" href="/services/player-makers/terms/">Scope, responsibilities and exclusions</a></p>
   </div>
 </section>
 
 <section class="u-band u-deep" aria-labelledby="ev-t">
   <div class="wrap">
-    <div class="u-sh"><h2 id="ev-t">Why now.</h2></div>
-    <div class="pp-ev" style="--n:3">
-      <div class="pp-hyp"><p class="f">Xbox announced Xbox Labs in October 2026 to “learn from what people do”; success means more people “playing and creating”.</p><p class="src">Source: <a href="https://news.xbox.com/en-us/2026/10/13/introducing-xbox-labs/" rel="noopener">Xbox Wire, 13 Oct 2026</a></p></div>
-      <div class="pp-hyp"><p class="f">On mod.io, BMX Streets’ share of paying users went from 5% to 15% after its Xbox marketplace opened (company-reported).</p><p class="src">Source: <a href="https://mod.io/blog/2026-half-year-update-marketplace-going-live" rel="noopener">mod.io, 10 Aug 2026</a></p></div>
-      <div class="pp-hyp"><p class="f">Overwolf reported projected in-game creator payouts of about $300 million in 2025.</p><p class="src">Source: <a href="https://www.forbes.com/sites/mattgardner1/2025/11/06/overwolfs-in-game-creator-payouts-jump-to-300-million-in-2025/" rel="noopener">Forbes, 6 Nov 2025</a></p></div>
-    </div>
+    <div class="u-sh"><h2 id="ev-t">What shipping on live platforms reveals.</h2><p class="intro">Direct numbers from our own live browser builds at Chubby Boys Studios.</p></div>
+    <ul class="proof-ledger">
+      <li><strong>38%</strong><span>Phone and tablet share of early players across 32 early players in an early week on Spawn.</span></li>
+      <li><strong>26%</strong><span>Early players who tried co-op across those same 32 early players on Spawn.</span></li>
+      <li><strong>77 to 88 FPS</strong><span>Desktop Chrome at 1080p on our Three.js painterly 3D prototype (under $4 in 3D mesh generation API spend, excluding other tools and production time).</span></li>
+    </ul>
+    <p class="u-note" style="margin-top:20px;max-width:64ch">Separately from those device and co-op shares, observing live play revealed mobile menu clutter and co-op players entering empty rooms before AI partner support, which guided our single-stage mobile entry and instant AI co-op partner updates.</p>
+    <div class="bp-ev-acts"><a class="btn btn-line" href="/studio/">Inspect Chubby Boys Studios</a><a class="tl" href="/research/multi-agent-webgpu-retention-craft/">Read Field Note 010</a></div>
   </div>
 </section>
 
 <section class="u-band u-white" aria-labelledby="faq-t">
   <div class="wrap">
     <h2 class="sr" id="faq-t">Questions</h2>
-    <div class="u-faq"><details name="pm-faq"><summary>Do you build mod tools?</summary><p>No. Creation tools stay with your engineers or platforms like mod.io and Overwolf. We work on the people side: who makes what, the rules and the first creator cycle.</p></details><details name="pm-faq"><summary>What about rights and revenue share?</summary><p>We draft operational sharing, credit and review rules with your team. Your legal team decides.</p></details><details name="pm-faq"><summary>What about AI remixes and ports?</summary><p>They are already happening around live games. The Maker Scan maps what exists so your team can decide what to support, allow or stop.</p></details><details name="pm-faq"><summary>Still before launch or building early players?</summary><p>Start on <a href="/services/studios/">Game studios</a>.</p></details><details name="pm-faq"><summary>Is this research or a service?</summary><p>A service backed by <a href="/research/articles/">our research on players and makers</a>.</p></details></div>
+    <div class="u-faq"><details name="pm-faq"><summary>How does a Live Build & Creator Friction Review work?</summary><p>Chubby Boys Studios builds and publishes an original playable game end-to-end on your platform. We document every onboarding, CLI, asset-limit, publishing, mobile, and co-op bottleneck encountered, then walk your product and community leads through prioritised fixes.</p></details><details name="pm-faq"><summary>What happens in a 0-to-1 Creator Progression Programme?</summary><p>We design and run hands-on creator cohorts and jam formats with clear craft bars, onboarding loops, and practical sharing rules so promising makers move past weekend prototypes to finished games with real players.</p></details><details name="pm-faq"><summary>Do you build core platform engine features?</summary><p>Core platform engineering stays with your internal engineers. We supply original live builds, reproducible friction notes, reference templates, and creator cohort programmes.</p></details><details name="pm-faq"><summary>How are platform engagements scoped?</summary><p>Every review or creator progression programme is scoped around one clear milestone after a 30-minute conversation. Mutual NDA is ready before reviewing unreleased tools or roadmaps.</p></details><details name="pm-faq"><summary>Looking for AI tool testing or studio player communities?</summary><p>AI toolmakers belong on <a href="/services/game-tech/">For AI tools &amp; models</a>; studios and publishers belong on <a href="/services/studios/">For game studios &amp; publishers</a>.</p></details></div>
   </div>
 </section>
 
 <section class="u-band u-deep u-final" id="contact" aria-labelledby="ct-t">
   <div class="wrap u-fgrid">
     <div class="u-fmain">
-    <h2 id="ct-t">Give your creator programme a clear owner.</h2>
-    <div class="acts"><a class="btn btn-fill bp-book-btn" href="https://cal.com/communitygeeks/30min?metadata[source]=player-makers">Book a conversation</a></div>
+    <h2 id="ct-t">Turn weekend experiments into returning builders with real players.</h2>
+    <p class="bp-book-lead">Tell us what you are building and where builder ecosystems, creator retention, or player community is stuck.</p>
+    <div class="acts"><a class="btn btn-fill bp-book-btn" href="/contact/">Start a conversation</a><a class="tl" href="https://cal.com/communitygeeks/30min?metadata[source]=player-makers" target="_blank" rel="noopener">Book a 30-minute call</a></div>
     <p class="bp-book-mail">Prefer email? <a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></p>
     </div>
-    <picture class="u-fart"><source type="image/avif" srcset="/assets/home/normalised/player-makers-closing-800.avif 800w, /assets/home/normalised/player-makers-closing.avif 1600w" sizes="(max-width: 900px) 280px, 40vw"><img src="/assets/home/normalised/player-makers-closing-800.webp" srcset="/assets/home/normalised/player-makers-closing-800.webp 800w, /assets/home/normalised/player-makers-closing.webp 1600w" sizes="(max-width: 900px) 280px, 40vw" width="1600" height="1000" alt="Three astronauts sit on a grey bench while one plays a game on a console that shows the red arch they made." loading="lazy" decoding="async"></picture>
-    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks. Former community lead on Tencent titles (via ZAM), DeepL and EU Academy; solo developer of Astroturfed at Chubby Boys Studios.</p></div></div>
+    <picture class="u-fart"><source type="image/avif" srcset="/assets/home/normalised/ensemble-closing-gantry-800.avif 800w, /assets/home/normalised/ensemble-closing-gantry.avif 1600w" sizes="(max-width: 900px) 280px, 40vw"><img src="/assets/home/normalised/ensemble-closing-gantry-800.webp" srcset="/assets/home/normalised/ensemble-closing-gantry-800.webp 800w, /assets/home/normalised/ensemble-closing-gantry.webp 1600w" sizes="(max-width: 900px) 280px, 40vw" width="1600" height="1000" alt="Mali, the Communitygeeks astronaut and the Clockwork Bulldog stand beside a rocket ready on its launch pad." loading="lazy" decoding="async"></picture>
+    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks and Chubby Boys Studios. Led player communities on Tencent titles via ZAM, helped establish and run DeepL Bridges, and builds live games with AI at Chubby Boys Studios.</p></div></div>
   </div>
 </section>
 </div>
  </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Player retention for games, hands-on workshops and developer adoption for AI &amp; game tech.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/studios/">Publishers &amp; game studios</a></li><li><a href="/services/programmes/">Universities, accelerators &amp; events</a></li><li><a href="/services/game-tech/">AI &amp; game-tech teams</a></li><li><a href="/services/player-makers/">Player Makers</a></li><li><a href="/services/">All services</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Games built with AI, builder ecosystem programmes, and player communities, backed by Chubby Boys Studios.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">For AI tools &amp; models</a></li><li><a href="/services/player-makers/">For game creation platforms</a></li><li><a href="/services/studios/">For game studios &amp; publishers</a></li><li><a href="/services/">All services</a></li><li><a href="/services/programmes/">Academic &amp; cohort workshops</a></li></ul></nav>
     <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
-    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>Taipei&nbsp;·&nbsp;<span class="cg-nw">21–24 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
-    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/about/">About</a></li><li><a href="https://cal.com/communitygeeks/30min">Book a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
+    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
+    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
   </div>
   <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
 </div></footer>

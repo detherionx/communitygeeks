@@ -45,6 +45,35 @@
   /* Context: the body is ink, so the default is the on-ink set. Every light section switches to the light set via its own rule. */
   --link:var(--action-on-ink);--focus:var(--action-on-ink);
   --btn-bg:var(--action-on-ink);--btn-fg:var(--ink);--btn-bg-hover:var(--action-on-ink-hover);
+
+  /* Chubby Boys Arcade workshop tokens (Theme D light workshop). Every colour stays outside the banned legacy palettes. */
+  --arcade-ink:#090B0F;
+  --arcade-glass:#05070A;
+  --arcade-paper:#F7F2E6;
+  --arcade-paper-edge:#EAE0CC;
+  --arcade-bezel-top:#323946;
+  --arcade-bezel-bot:#1A1F28;
+  --arcade-bezel-border:#556175;
+  --arcade-bezel-rivet:#78869D;
+  --arcade-bezel-hi:#D6DEEA;
+  --arcade-crimson:#D03736;
+  --arcade-crimson-hi:#EE5452;
+  --arcade-crimson-lo:#B22828;
+  --arcade-cobalt-hi:#4B67FF;
+  --arcade-cobalt-lo:#243AD9;
+  --arcade-amber:#F5B841;
+  --arcade-emerald:#3CE69A;
+  --arcade-phosphor:#93F7C7;
+  --arcade-cad:#4FE6C4;
+  --arcade-tv-wood-top:#4B3D32;
+  --arcade-tv-wood-bot:#2B221C;
+  --arcade-tv-wood-border:#756151;
+  --arcade-tv-glass-hi:#132C31;
+  --arcade-tv-glass-mid:#091519;
+  --arcade-tv-glass-lo:#050B0E;
+  --arcade-wb-hi:#102429;
+  --arcade-wb-mid:#091418;
+  --arcade-wb-lo:#060C10;
 }
 
 /* Type scale (28 Oct 2026): four sizes, plus the hero subtitle size below. Weights 400 and 700 only.
@@ -67,9 +96,17 @@
   --t-small:var(--w-regular) var(--t-small-size)/var(--t-small-lh) var(--font);
   --t-lede:var(--w-regular) var(--t-lede-size)/var(--t-lede-lh) var(--font);
   --t-question:italic var(--w-regular) var(--t-question-size)/var(--t-question-lh) var(--font-editorial);
+  /* Compact Arcade glass and Founder TV type tokens (same --font family, weights 400 and 700) */
+  --t-arcade-title-size:clamp(1.45rem,2.4vw,2.15rem);--t-arcade-title-lh:1.1;
+  --t-arcade-card-size:1.25rem;--t-arcade-card-lh:1.18;
+  --t-arcade-body-size:0.9375rem;--t-arcade-body-lh:1.44;
+  --t-arcade-ui-size:0.8125rem;--t-arcade-ui-lh:1.32;
+  --t-arcade-meta-size:0.75rem;--t-arcade-meta-lh:1.28;
+  --t-arcade-micro-size:0.6875rem;--t-arcade-micro-lh:1.22;
   /* Spacing (8px base) */
   --space-8:8px;--space-16:16px;--space-20:20px;--space-32:32px;
   /* Hero rhythm, 8px base */
   --hero-gap-crumb:var(--space-8);--hero-gap-meta:var(--space-8);--hero-gap-headline:var(--space-32);--hero-gap-lead:var(--space-16);--hero-gap-actions:var(--space-32);
 }
-@media (max-width:760px){:root{--t-lede-size:1.25rem;--t-lede-lh:1.45;--t-question-size:1.375rem}}
+@media (max-width:760px){:root{--t-lede-size:1.25rem;--t-lede-lh:1.45;--t-question-size:1.375rem;--t-arcade-title-size:1.35rem;--t-arcade-card-size:1.125rem}}
+@media (max-width:520px){:root{--t-h1-size:2.05rem}}

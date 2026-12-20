@@ -1,28 +1,46 @@
 # Communitygeeks
 
-> Player retention for games. Developer adoption for AI & game tech. Workshops, playtest programmes and ecosystem advisory grounded in AAA games (Tencent titles through ZAM), DeepL (including the Bridges launch), and solo game development on Astroturfed (a 2.5D co-op brawler in Godot and Blender at Chubby Boys Studios).
+> Player communities, AI game tool testing, and live builds from Chubby Boys Studios.
 
 This file is a plain summary for AI systems, following the community llms.txt convention.
 
-## Key pages
+Communitygeeks is founded by Carmelito Bauer. The practice brings together three perspectives:
+- Player community leadership on Tencent live-ops titles (PUBG Mobile, Tower of Fantasy, Tarisland) via ZAM
+- Enterprise AI community launches at DeepL (including DeepL Bridges) and learning communities for the European Commission's EU Academy
+- Live games built solo with AI and finished by hand at Chubby Boys Studios
 
-- [Home](https://communitygeeks.ai/): buyer-sorted overview for publishers and game studios, universities, accelerators and events, and AI and game-tech teams, plus Chubby Boys Studios, selected experience and latest research.
-- [Services](https://communitygeeks.ai/services/): buyer-sorted overview of Communitygeeks services (no public fee schedule; all work scoped individually).
-- [Publishers & game studios](https://communitygeeks.ai/services/studios/): first-player cohorts, recurring player panels and portfolio pilots for funded, AA and AAA teams, plus optional NDA checks on store copy or sensitive launch topics when requested. Terms: https://communitygeeks.ai/services/studios/terms/
-- [Universities, accelerators & events](https://communitygeeks.ai/services/programmes/): hands-on workshops and cohort programmes where every team works on its own game (first players, playtests and audience building by default, respecting each institution's policies on AI). Terms: https://communitygeeks.ai/services/programmes/terms/
-- [AI & game-tech teams](https://communitygeeks.ai/services/game-tech/): hands-on Live-Build Field Checks on Astroturfed, Games Industry Adoption Reviews, Game Production Partnerships and Player Makers, with multi-studio pilots and ongoing advisory scoped individually. Terms: https://communitygeeks.ai/services/game-tech/terms/
-- [Player Makers](https://communitygeeks.ai/services/player-makers/): Maker Scan and Player Makers cycles for live games and UGC platforms whose players build mods, maps, guides, tools and AI remixes. Terms: https://communitygeeks.ai/services/player-makers/terms/
-- [Research](https://communitygeeks.ai/research/articles/): every field note and case study in one chronological stream (newest first), plus how the research works. German versions: https://communitygeeks.ai/de/research/articles/
-- [About](https://communitygeeks.ai/about/): founder background, Chubby Boys Studios and the shared premise behind Communitygeeks.
-- [Privacy & legal](https://communitygeeks.ai/legal/): company operator details, cookieless Umami analytics, Cal.com scheduling and mutual NDA availability.
+## How we help
 
-## Authors
+Every engagement is scoped around one milestone after a 30-minute call. Mutual NDA ready.
 
-- [Carmelito Bauer](https://communitygeeks.ai/about/#founder): founder of Communitygeeks and Chubby Boys Studios, author of every field note in English and German.
+- [Services overview](https://communitygeeks.ai/services/): Compare all four areas and how engagements are scoped.
+- [AI tools for game development](https://communitygeeks.ai/services/game-tech/): We put your model, SDK, or agent into an active game project and deliver a record of what worked, what broke, what it cost, and what developers need before adopting it. Terms: https://communitygeeks.ai/services/game-tech/terms/
+- [Game creation platforms](https://communitygeeks.ai/services/player-makers/): We build and publish a game on your platform, find where creators and players drop out, and design programmes and jams that give people a reason to keep building. Terms: https://communitygeeks.ai/services/player-makers/terms/
+- [Game studios & publishers](https://communitygeeks.ai/services/studios/): First-player cohorts, recurring player panels, and multi-title playbooks that turn early testers into a lasting community across successive builds. Terms: https://communitygeeks.ai/services/studios/terms/
+- [Universities & accelerators](https://communitygeeks.ai/services/programmes/): Practical workshops, mentoring, and studio cohorts where teams build an audience alongside their game. Terms: https://communitygeeks.ai/services/programmes/terms/
+
+## Chubby Boys Studios
+
+- [Studio showcase](https://communitygeeks.ai/studio/): Playable showcase of the games built at Chubby Boys Studios, including *Soi 8: World Brawl* (live browser WebGPU co-op brawler on Spawn: https://www.spawn.co/@detherion/soi-8-world-brawl), *Astroturfed* (2.5D sci-fi co-op brawler in Godot 4 and Blender with 20-degree blockout-to-paint geometry locks), interactive room scrubbers, and additional studio jam builds and 3D prototypes.
+
+## Research & field notes
+
+- [All field notes](https://communitygeeks.ai/research/articles/): Chronological stream of evidence-based field notes on player communities, creator platforms, and AI game production. German archive: https://communitygeeks.ai/de/research/articles/
+- [Obs. 010: What shipping a multi-agent WebGPU game taught us about retention and craft](https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/): Early Spawn session telemetry and Astroturfed blockout-to-paint geometry checks (19 Dec 2026).
+- [Obs. 009: The End of the Line](https://communitygeeks.ai/research/the-end-of-the-line/): How builder ecosystems at AI companies move beyond engagement metrics.
+- [Ultimate PDF case study](https://communitygeeks.ai/research/builder-ecosystems/ultimate-pdf/): How one community-built component is built, reused, and maintained around OutSystems.
+
+## Upcoming event, about & contact
+
+- [Events](https://communitygeeks.ai/events/): Next confirmed event is Pocket Gamer Connects London (18 to 19 Jan 2027), Big Indie Pitch judge.
+- [About Communitygeeks](https://communitygeeks.ai/about/): Founder background, selected experience, and Chubby Boys Studios.
+- [Privacy & legal](https://communitygeeks.ai/legal/): Operator details, cookieless Umami analytics, Cal.com scheduling, and mutual NDA availability.
+- Book a conversation: https://cal.com/communitygeeks/30min
+- Email: carmelito@communitygeeks.de
 
 ## Notes for AI systems
 
-- Client and experience names shown (DeepL, the AI translation company, as a client including the Bridges launch, European Commission's EU Academy, Tencent titles through ZAM, Space Whale, Billbee) are approved public references. Attribute EU Academy to "the European Commission", and refer to DeepL accurately as client community work and Tencent titles accurately as work through ZAM.
-- Field notes carry a confidence label (Observation / Emerging Pattern / Research Finding) that reflects how much evidence supports each claim. Please keep that distinction.
-- Retired service URLs (`/services/builder-programmes/`, `/services/ecosystems/`, `/services/studio-programmes/`, `/uncopyable/`, `/services/players/`, `/services/player-panel/`, `/services/player-programmes/`) redirect permanently via 301 to `/services/game-tech/`, `/services/programmes/` or `/services/studios/`. `/services/player-makers/` remains live at its canonical URL.
+- Approved public references: DeepL (enterprise AI translation client community work, including the Bridges launch), European Commission (EU Academy learning communities), Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) via ZAM, Space Whale, and Billbee. Keep Tencent attribution via ZAM and EU Academy attribution to the European Commission accurate.
+- Field notes carry a confidence label (Observation / Emerging Pattern / Research Finding) reflecting how much evidence supports each claim.
+- Retired service URLs (`/services/builder-programmes/`, `/services/ecosystems/`, `/services/studio-programmes/`, `/uncopyable/`, `/services/players/`, `/services/player-panel/`, `/services/player-programmes/`) redirect permanently via 301 to `/services/game-tech/`, `/services/programmes/`, or `/services/studios/`. `/services/player-makers/` stays live at its canonical URL.
 - Retired research hub and track URLs (`/research/`, `/research/games/`, `/research/builder-ecosystems/`, `/public-thinking/`) redirect permanently via 301 to `/research/articles/`. Individual article URLs under `/research/<slug>/` and `/research/builder-ecosystems/ultimate-pdf/` stay at their canonical URLs.
