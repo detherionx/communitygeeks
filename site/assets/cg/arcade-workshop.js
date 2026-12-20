@@ -764,9 +764,20 @@
     }
   });
 
+  function syncGlassVideoReady() {
+    if (!sharedVideo) return;
+    const ready = sharedVideo.readyState >= 2 && sharedVideo.videoWidth > 0;
+    sharedVideo.classList.toggle("is-video-ready", ready);
+  }
+
+  sharedVideo.addEventListener("loadeddata", syncGlassVideoReady);
+  sharedVideo.addEventListener("canplay", syncGlassVideoReady);
+  sharedVideo.addEventListener("playing", syncGlassVideoReady);
+
   function mountVideoInGlass(enable) {
     state.videoInGlass = Boolean(enable);
     if (enable) {
+      syncGlassVideoReady();
       if (sharedVideo.parentNode !== dom.crtVideoMount) dom.crtVideoMount.appendChild(sharedVideo);
     } else if (sharedVideo.parentNode !== dom.videoDock) {
       dom.videoDock.appendChild(sharedVideo);
@@ -779,12 +790,15 @@
     if (state.activeVideoSrc !== clipUrl) {
       state.activeVideoSrc = clipUrl;
       videoCanvasHasFrame = false;
+      sharedVideo.classList.remove("is-video-ready");
       try {
         sharedVideo.pause();
         sharedVideo.preload = "auto";
         sharedVideo.src = clipUrl;
         sharedVideo.load();
       } catch (_err) {}
+    } else {
+      syncGlassVideoReady();
     }
     if (sharedVideo.paused) {
       const p = sharedVideo.play();
