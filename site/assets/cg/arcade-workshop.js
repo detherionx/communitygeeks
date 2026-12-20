@@ -2828,6 +2828,7 @@
       }
     }
 
+    let keyMoving = false;
     if (state.focusState === "overview") {
       let mx = 0; let my = 0;
       if (state.keysDown["KeyA"] || state.keysDown["ArrowLeft"]) mx -= 1;
@@ -2841,10 +2842,11 @@
         state.ci.x = next.x; state.ci.y = next.y; state.ci.targetX = next.x; state.ci.targetY = next.y;
         if (mx !== 0) state.ci.facing = mx > 0 ? 1 : -1;
         state.ci.walking = true;
+        keyMoving = true;
       }
     }
 
-    if (state.ci.walking) {
+    if (!keyMoving && state.ci.walking) {
       const dx = state.ci.targetX - state.ci.x;
       const dy = state.ci.targetY - state.ci.y;
       const dist = Math.hypot(dx, dy);
