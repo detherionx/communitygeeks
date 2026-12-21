@@ -1,280 +1,444 @@
 <!doctype html>
-<html lang="en" class="arcade-page" data-theme="d">
+<html lang="en" class="ac-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/arcade/">
+  <link rel="icon" href="data:,">
   <title>Chubby Boys Arcade · Curated indie browser games</title>
-  <meta name="description" content="Play curated indie browser games directly in your desktop browser inside the Chubby Boys Arcade workshop. Issue 01 opens with Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
+  <meta name="description" content="Play curated indie browser games inside the Chubby Boys Arcade workshop. Issue 01 features Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chubby Boys Arcade">
   <meta property="og:title" content="Chubby Boys Arcade · Curated indie browser games">
-  <meta property="og:description" content="Play curated indie browser games directly in your desktop browser inside the Chubby Boys Arcade workshop. Issue 01 opens with Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
+  <meta property="og:description" content="Play curated indie browser games inside the Chubby Boys Arcade workshop. Issue 01 features Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
   <meta property="og:url" content="https://communitygeeks.ai/arcade/">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://communitygeeks.ai/arcade/social/og-arcade.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Chubby Boys Arcade Theme D workshop cabinet with Betrayal Was Necessary on CRT 01, Talagaris: Thirteen Roads on CRT 02, and Coming soon on CRTs 03 to 05.">
+  <meta property="og:image:alt" content="Chubby Boys Arcade workshop cabinet with Betrayal Was Necessary on CRT 01, Talagaris: Thirteen Roads on CRT 02, and Coming soon on CRTs 03 to 05.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chubby Boys Arcade · Curated indie browser games">
-  <meta name="twitter:description" content="Play curated indie browser games directly in your desktop browser inside the Chubby Boys Arcade workshop. Issue 01 opens with Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
+  <meta name="twitter:description" content="Play curated indie browser games inside the Chubby Boys Arcade workshop. Issue 01 features Betrayal Was Necessary by @Interprex and Talagaris: Thirteen Roads by Drake McTine.">
   <meta name="twitter:image" content="https://communitygeeks.ai/arcade/social/og-arcade.jpg">
-  <meta name="twitter:image:alt" content="Chubby Boys Arcade Theme D workshop cabinet with Betrayal Was Necessary on CRT 01, Talagaris: Thirteen Roads on CRT 02, and Coming soon on CRTs 03 to 05.">
-  <script>
-    (function () {
-      var bg = window.innerWidth <= 760
-        ? 'url("/arcade/assets/themes/room-mobile-d.webp")'
-        : 'url("/arcade/assets/themes/room-d.webp")';
-      document.documentElement.style.setProperty("--v3-room-bg", bg);
-    })();
-  </script>
-  <link rel="preload" as="image" href="/arcade/assets/themes/room-mobile-d.webp" media="(max-width: 760px)">
-  <link rel="preload" as="image" href="/arcade/assets/themes/room-d.webp" media="(min-width: 761px)">
-  <link rel="stylesheet" href="/assets/cg/tokens.css?v=9f69cfec">
-  <link rel="stylesheet" href="/assets/cg/arcade-workshop.css?v=53b3675c">
+  <meta name="twitter:image:alt" content="Chubby Boys Arcade workshop cabinet with Betrayal Was Necessary on CRT 01, Talagaris: Thirteen Roads on CRT 02, and Coming soon on CRTs 03 to 05.">
+  <link rel="preload" as="image" href="/arcade/assets/close/A-Close.png">
+  <link rel="preload" as="image" href="/arcade/media/betrayal-poster.webp">
+  <link rel="preload" as="image" href="/arcade/media/talagaris-poster.webp">
+  <link rel="stylesheet" href="/assets/cg/tokens.css?v=669da62f">
+  <link rel="stylesheet" href="/assets/cg/arcade-close.css?v=ac0b1403">
 <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
-<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
-<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
 <script defer src="/assets/cg/analytics.js"></script>
 </head>
-<body class="arcade-body">
-  <a class="v3-skip" href="#v3-hotspots">Skip to arcade stations</a>
+<body class="ac-body">
+  <a class="ac-skip" href="#ac-hit-crt-0">Skip to arcade cabinet</a>
 
-  <main class="v3-viewport" id="v3-app" data-theme="d" data-issue="issue-01" data-mode="desktop" data-focus="overview">
-    <div class="v3-stage" id="v3-stage" role="application" aria-label="Chubby Boys Arcade interactive workshop">
-      <div class="v3-canvas-host" id="v3-pixi-host" aria-hidden="true"></div>
+  <header class="ac-topbar" id="ac-topbar" aria-label="Workshop utility bar">
+    <nav class="ac-topbar-nav" aria-label="Back to Communitygeeks">
+      <a class="ac-top-link" href="/studio/">
+        <svg class="ac-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12L4 4M4 10V4h6"/></svg>
+        <span>Chubby Boys Studios</span>
+      </a>
+      <span class="ac-top-sep" aria-hidden="true"></span>
+      <a class="ac-top-link" href="/">Communitygeeks</a>
+    </nav>
+    <button type="button" class="ac-sound-btn" id="ac-sound-btn" data-sound-toggle aria-pressed="false">
+      <span class="ac-sound-dot" aria-hidden="true"></span>
+      <span data-sound-label>Sound off</span>
+    </button>
+  </header>
 
-      <nav class="v3-hotspots" id="v3-hotspots" aria-label="Arcade screens, controls, Founder TV, workbench, and workshop cast"></nav>
+  <main class="ac-stage" id="ac-stage" data-view="workshop">
+    <div class="ac-cabinet" id="ac-cabinet" aria-label="Chubby Boys Arcade workshop cabinet">
+      <img class="ac-art" id="ac-art" src="/arcade/assets/close/A-Close.png" alt="Chubby Boys Arcade workshop cabinet with five CRT monitors, control deck, Founder TV, Marley, Nell, CI, and the Furnace Mastiff" width="1672" height="941" draggable="false">
 
-      <div class="v3-video-dock" id="v3-video-dock" aria-hidden="true">
-        <video id="v3-shared-video" muted loop playsinline preload="none"></video>
+      <svg class="ac-defs" viewBox="0 0 1672 941" aria-hidden="true">
+        <defs>
+          <linearGradient id="top" x2="0" y2="1">
+            <stop class="ac-stop-top-0"/>
+            <stop offset=".045" class="ac-stop-top-1"/>
+            <stop offset=".12" class="ac-stop-clear"/>
+            <stop offset=".88" class="ac-stop-clear"/>
+            <stop offset=".97" class="ac-stop-top-2"/>
+            <stop offset="1" class="ac-stop-top-3"/>
+          </linearGradient>
+          <linearGradient id="side">
+            <stop class="ac-stop-side-0"/>
+            <stop offset=".04" class="ac-stop-side-1"/>
+            <stop offset=".09" class="ac-stop-clear"/>
+            <stop offset=".91" class="ac-stop-clear"/>
+            <stop offset=".97" class="ac-stop-side-2"/>
+            <stop offset="1" class="ac-stop-side-3"/>
+          </linearGradient>
+          <radialGradient id="light">
+            <stop class="ac-stop-light-0"/>
+            <stop offset="1" class="ac-stop-light-1"/>
+          </radialGradient>
+          <filter id="soft" x="-60%" y="-80%" width="220%" height="260%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+          <clipPath id="cut0"><path d="M320 180 Q541 165 765 180 C794 182 800 188 805 207 Q817 310 807 395 C805 418 799 424 777 427 Q551 442 312 426 C291 424 287 414 285 399 Q277 313 296 209 C299 191 305 183 320 180Z"/></clipPath>
+          <clipPath id="cut1"><path d="M897 181 Q1115 165 1345 180 C1364 181 1371 192 1376 208 Q1397 311 1387 397 C1385 417 1378 424 1357 426 Q1126 442 900 427 C880 425 872 419 870 398 Q857 303 871 206 C874 190 880 183 897 181Z"/></clipPath>
+          <clipPath id="cut2"><path d="M295 486 Q434 474 574 485 C598 487 605 493 609 517 Q618 614 603 721 C601 741 594 747 575 749 Q436 760 296 749 L292 744 Q279 731 258 720 Q253 714 252 702 Q241 610 267 516 C272 496 278 489 295 486Z"/></clipPath>
+          <clipPath id="cut3"><path d="M695 486 Q837 474 977 486 C1002 488 1007 497 1011 518 Q1024 620 1012 719 C1010 740 1002 747 982 749 Q837 759 691 749 C670 747 663 742 661 718 Q649 613 663 516 C666 496 674 488 695 486Z"/></clipPath>
+          <clipPath id="cut4"><path d="M1094 485 Q1236 474 1377 486 C1396 488 1402 495 1407 517 Q1430 614 1420 711 Q1419 719 1412 725 Q1398 739 1394 746 Q1370 754 1248 754 Q1167 754 1098 749 C1078 747 1071 741 1069 719 Q1053 613 1063 518 C1066 494 1072 487 1094 485Z"/></clipPath>
+        </defs>
+      </svg>
+
+      <div class="ac-screen is-live" id="ac-screen-0" data-slot-index="0" data-game-id="betrayal-was-necessary" style="clip-path: url(#cut0);">
+        <div class="ac-pane" style="left: 278px; top: 171px; width: 538px; height: 266px;">
+          <img class="ac-poster" src="/arcade/media/betrayal-poster.webp" alt="Betrayal Was Necessary gameplay" width="1280" height="720" fetchpriority="high" style="object-position: 48% 50%;">
+          <video class="ac-video" muted loop playsinline preload="none" data-src="/arcade/media/betrayal-cabinet-12s.mp4" aria-hidden="true" style="object-position: 48% 50%;"></video>
+          <div class="ac-crt-caption" aria-hidden="true">
+            <span class="ac-crt-title">Betrayal Was Necessary</span>
+            <span class="ac-crt-creator">@Interprex</span>
+          </div>
+        </div>
+        <svg class="ac-glass" viewBox="0 0 1672 941" aria-hidden="true">
+          <path d="M320 180 Q541 165 765 180 C794 182 800 188 805 207 Q817 310 807 395 C805 418 799 424 777 427 Q551 442 312 426 C291 424 287 414 285 399 Q277 313 296 209 C299 191 305 183 320 180Z" fill="url(#top)"/>
+          <path class="ac-glass-rim" d="M320 180 Q541 165 765 180 C794 182 800 188 805 207 Q817 310 807 395 C805 418 799 424 777 427 Q551 442 312 426 C291 424 287 414 285 399 Q277 313 296 209 C299 191 305 183 320 180Z" fill="url(#side)"/>
+          <ellipse cx="311" cy="197" rx="76" ry="48" fill="url(#light)"/>
+          <ellipse cx="782" cy="200" rx="67" ry="45" fill="url(#light)"/>
+          <g class="ac-glints" fill="none" stroke-linecap="round">
+            <path d="M303 212 Q305 190 333 190 M742 187 Q786 188 793 197 M292 394 Q294 415 311 416" filter="url(#soft)" stroke-width="7" opacity=".58"/>
+            <path d="M303 212 Q305 190 333 190 M742 187 Q786 188 793 197 M292 394 Q294 415 311 416" stroke-width="2.4" opacity=".86"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ac-screen is-live" id="ac-screen-1" data-slot-index="1" data-game-id="talagaris-thirteen-roads" style="clip-path: url(#cut1);">
+        <div class="ac-pane" style="left: 861px; top: 171px; width: 535px; height: 266px;">
+          <img class="ac-poster" src="/arcade/media/talagaris-poster.webp" alt="Talagaris: Thirteen Roads gameplay" width="1280" height="720" fetchpriority="high" style="object-position: 50% 50%;">
+          <video class="ac-video" muted loop playsinline preload="none" data-src="/arcade/media/talagaris-cabinet-12s.mp4" aria-hidden="true" style="object-position: 50% 50%;"></video>
+          <div class="ac-crt-caption" aria-hidden="true">
+            <span class="ac-crt-title">Talagaris: Thirteen Roads</span>
+            <span class="ac-crt-creator">Drake McTine</span>
+          </div>
+        </div>
+        <svg class="ac-glass" viewBox="0 0 1672 941" aria-hidden="true">
+          <path d="M897 181 Q1115 165 1345 180 C1364 181 1371 192 1376 208 Q1397 311 1387 397 C1385 417 1378 424 1357 426 Q1126 442 900 427 C880 425 872 419 870 398 Q857 303 871 206 C874 190 880 183 897 181Z" fill="url(#top)"/>
+          <path class="ac-glass-rim" d="M897 181 Q1115 165 1345 180 C1364 181 1371 192 1376 208 Q1397 311 1387 397 C1385 417 1378 424 1357 426 Q1126 442 900 427 C880 425 872 419 870 398 Q857 303 871 206 C874 190 880 183 897 181Z" fill="url(#side)"/>
+          <ellipse cx="894" cy="197" rx="76" ry="48" fill="url(#light)"/>
+          <ellipse cx="1362" cy="200" rx="67" ry="45" fill="url(#light)"/>
+          <g class="ac-glints" fill="none" stroke-linecap="round">
+            <path d="M878 212 Q880 190 909 190 M1314 186 Q1357 187 1365 198 M1379 392 Q1377 413 1362 417" filter="url(#soft)" stroke-width="7" opacity=".58"/>
+            <path d="M878 212 Q880 190 909 190 M1314 186 Q1357 187 1365 198 M1379 392 Q1377 413 1362 417" stroke-width="2.4" opacity=".86"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ac-screen is-reserved" id="ac-screen-2" data-slot-index="2" aria-disabled="true" aria-label="Slot 03 coming soon" style="clip-path: url(#cut2);">
+        <div class="ac-standby" style="left: 244px; top: 478px; width: 374px; height: 281px;">
+          <span class="ac-standby-slot" aria-hidden="true">Slot 03</span>
+          <span class="ac-standby-label">Coming soon</span>
+        </div>
+        <svg class="ac-glass" viewBox="0 0 1672 941" aria-hidden="true">
+          <path d="M295 486 Q434 474 574 485 C598 487 605 493 609 517 Q618 614 603 721 C601 741 594 747 575 749 Q436 760 296 749 L292 744 Q279 731 258 720 Q253 714 252 702 Q241 610 267 516 C272 496 278 489 295 486Z" fill="url(#top)"/>
+          <path class="ac-glass-rim" d="M295 486 Q434 474 574 485 C598 487 605 493 609 517 Q618 614 603 721 C601 741 594 747 575 749 Q436 760 296 749 L292 744 Q279 731 258 720 Q253 714 252 702 Q241 610 267 516 C272 496 278 489 295 486Z" fill="url(#side)"/>
+          <ellipse cx="277" cy="504" rx="76" ry="48" fill="url(#light)"/>
+          <ellipse cx="584" cy="507" rx="67" ry="45" fill="url(#light)"/>
+          <g class="ac-glints" fill="none" stroke-linecap="round">
+            <path d="M277 517 Q281 496 302 495 M556 491 Q587 493 594 503 M592 720 Q588 740 568 741" filter="url(#soft)" stroke-width="7" opacity=".58"/>
+            <path d="M277 517 Q281 496 302 495 M556 491 Q587 493 594 503 M592 720 Q588 740 568 741" stroke-width="2.4" opacity=".86"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ac-screen is-reserved" id="ac-screen-3" data-slot-index="3" aria-disabled="true" aria-label="Slot 04 coming soon" style="clip-path: url(#cut3);">
+        <div class="ac-standby" style="left: 650px; top: 478px; width: 373px; height: 281px;">
+          <span class="ac-standby-slot" aria-hidden="true">Slot 04</span>
+          <span class="ac-standby-label">Coming soon</span>
+        </div>
+        <svg class="ac-glass" viewBox="0 0 1672 941" aria-hidden="true">
+          <path d="M695 486 Q837 474 977 486 C1002 488 1007 497 1011 518 Q1024 620 1012 719 C1010 740 1002 747 982 749 Q837 759 691 749 C670 747 663 742 661 718 Q649 613 663 516 C666 496 674 488 695 486Z" fill="url(#top)"/>
+          <path class="ac-glass-rim" d="M695 486 Q837 474 977 486 C1002 488 1007 497 1011 518 Q1024 620 1012 719 C1010 740 1002 747 982 749 Q837 759 691 749 C670 747 663 742 661 718 Q649 613 663 516 C666 496 674 488 695 486Z" fill="url(#side)"/>
+          <ellipse cx="683" cy="504" rx="76" ry="48" fill="url(#light)"/>
+          <ellipse cx="989" cy="507" rx="67" ry="45" fill="url(#light)"/>
+          <g class="ac-glints" fill="none" stroke-linecap="round">
+            <path d="M671 516 Q675 495 697 495 M960 491 Q992 493 998 503 M669 715 Q670 734 688 738 M1002 721 Q998 739 981 741" filter="url(#soft)" stroke-width="7" opacity=".58"/>
+            <path d="M671 516 Q675 495 697 495 M960 491 Q992 493 998 503 M669 715 Q670 734 688 738 M1002 721 Q998 739 981 741" stroke-width="2.4" opacity=".86"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ac-screen is-reserved" id="ac-screen-4" data-slot-index="4" aria-disabled="true" aria-label="Slot 05 coming soon" style="clip-path: url(#cut4);">
+        <div class="ac-standby" style="left: 1055px; top: 478px; width: 373px; height: 281px;">
+          <span class="ac-standby-slot" aria-hidden="true">Slot 05</span>
+          <span class="ac-standby-label">Coming soon</span>
+        </div>
+        <svg class="ac-glass" viewBox="0 0 1672 941" aria-hidden="true">
+          <path d="M1094 485 Q1236 474 1377 486 C1396 488 1402 495 1407 517 Q1430 614 1420 711 Q1419 719 1412 725 Q1398 739 1394 746 Q1370 754 1248 754 Q1167 754 1098 749 C1078 747 1071 741 1069 719 Q1053 613 1063 518 C1066 494 1072 487 1094 485Z" fill="url(#top)"/>
+          <path class="ac-glass-rim" d="M1094 485 Q1236 474 1377 486 C1396 488 1402 495 1407 517 Q1430 614 1420 711 Q1419 719 1412 725 Q1398 739 1394 746 Q1370 754 1248 754 Q1167 754 1098 749 C1078 747 1071 741 1069 719 Q1053 613 1063 518 C1066 494 1072 487 1094 485Z" fill="url(#side)"/>
+          <ellipse cx="1088" cy="504" rx="76" ry="48" fill="url(#light)"/>
+          <ellipse cx="1394" cy="507" rx="67" ry="45" fill="url(#light)"/>
+          <g class="ac-glints" fill="none" stroke-linecap="round">
+            <path d="M1072 517 Q1074 494 1099 495 M1353 492 Q1385 493 1393 503 M1079 718 Q1083 740 1101 741" filter="url(#soft)" stroke-width="7" opacity=".58"/>
+            <path d="M1072 517 Q1074 494 1099 495 M1353 492 Q1385 493 1393 503 M1079 718 Q1083 740 1101 741" stroke-width="2.4" opacity=".86"/>
+          </g>
+        </svg>
       </div>
 
-      <nav class="v3-site-nav" aria-label="Back to Communitygeeks">
-        <a class="v3-corner-link" href="/studio/">Chubby Boys Studios</a>
-        <a class="v3-corner-link" href="/">Communitygeeks</a>
-      </nav>
+      <svg class="ac-highlight-layer" viewBox="0 0 1672 941" aria-hidden="true">
+        <path class="ac-highlight-path" id="ac-hl-0" d="M320 180 Q541 165 765 180 C794 182 800 188 805 207 Q817 310 807 395 C805 418 799 424 777 427 Q551 442 312 426 C291 424 287 414 285 399 Q277 313 296 209 C299 191 305 183 320 180Z"/>
+        <path class="ac-highlight-path" id="ac-hl-1" d="M897 181 Q1115 165 1345 180 C1364 181 1371 192 1376 208 Q1397 311 1387 397 C1385 417 1378 424 1357 426 Q1126 442 900 427 C880 425 872 419 870 398 Q857 303 871 206 C874 190 880 183 897 181Z"/>
+        <path class="ac-highlight-path" id="ac-hl-2" d="M295 486 Q434 474 574 485 C598 487 605 493 609 517 Q618 614 603 721 C601 741 594 747 575 749 Q436 760 296 749 L292 744 Q279 731 258 720 Q253 714 252 702 Q241 610 267 516 C272 496 278 489 295 486Z"/>
+        <path class="ac-highlight-path" id="ac-hl-3" d="M695 486 Q837 474 977 486 C1002 488 1007 497 1011 518 Q1024 620 1012 719 C1010 740 1002 747 982 749 Q837 759 691 749 C670 747 663 742 661 718 Q649 613 663 516 C666 496 674 488 695 486Z"/>
+        <path class="ac-highlight-path" id="ac-hl-4" d="M1094 485 Q1236 474 1377 486 C1396 488 1402 495 1407 517 Q1430 614 1420 711 Q1419 719 1412 725 Q1398 739 1394 746 Q1370 754 1248 754 Q1167 754 1098 749 C1078 747 1071 741 1069 719 Q1053 613 1063 518 C1066 494 1072 487 1094 485Z"/>
+      </svg>
 
-      <button type="button" class="v3-sfx-btn" id="v3-sfx-toggle" aria-pressed="false" title="Toggle workshop sound effects">
-        <span class="v3-sfx-dot" aria-hidden="true"></span>
-        <span id="v3-sfx-label">SFX</span>
-      </button>
-
-      <div class="v3-hover-tag" id="v3-hover-tag" aria-hidden="true" hidden></div>
-      <div class="v3-toast" id="v3-toast" role="status" aria-live="polite" hidden></div>
-
-      <div class="v3-share-fallback" id="v3-share-fallback" role="dialog" aria-label="Copy link manually" hidden>
-        <div class="v3-share-fallback-head">
-          <span class="v3-share-fallback-hint">Press Ctrl+C to copy</span>
-          <button type="button" class="v3-share-fallback-close" id="v3-share-fallback-close" aria-label="Close copy prompt">×</button>
-        </div>
-        <input type="text" class="v3-share-fallback-input" id="v3-share-fallback-input" readonly aria-label="Link to copy">
+      <div class="ac-hits" id="ac-hits">
+        <button type="button" class="ac-hit ac-hit-crt" id="ac-hit-crt-0" data-hit="crt-0" data-slot-index="0" data-open-game="betrayal-was-necessary" aria-label="Open Betrayal Was Necessary by @Interprex">
+          <span class="ac-sr">Betrayal Was Necessary</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-crt" id="ac-hit-crt-1" data-hit="crt-1" data-slot-index="1" data-open-game="talagaris-thirteen-roads" aria-label="Open Talagaris: Thirteen Roads by Drake McTine">
+          <span class="ac-sr">Talagaris: Thirteen Roads</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-crt" id="ac-hit-crt-2" data-hit="crt-2" data-slot-index="2" disabled aria-disabled="true" tabindex="-1" aria-label="Slot 03 coming soon">
+          <span class="ac-sr">Slot 03 coming soon</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-crt" id="ac-hit-crt-3" data-hit="crt-3" data-slot-index="3" disabled aria-disabled="true" tabindex="-1" aria-label="Slot 04 coming soon">
+          <span class="ac-sr">Slot 04 coming soon</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-crt" id="ac-hit-crt-4" data-hit="crt-4" data-slot-index="4" disabled aria-disabled="true" tabindex="-1" aria-label="Slot 05 coming soon">
+          <span class="ac-sr">Slot 05 coming soon</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-deck" id="ac-hit-prev" data-hit="prev" aria-label="Previous live game">
+          <span class="ac-sr">Previous live game</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-deck" id="ac-hit-stick" data-hit="stick" aria-label="Joystick: cycle highlighted game">
+          <span class="ac-sr">Cycle highlighted game</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-deck" id="ac-hit-spin" data-hit="spin" aria-label="Spin: pick an available game">
+          <span class="ac-sr">Spin pick</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-deck" id="ac-hit-next" data-hit="next" aria-label="Next live game">
+          <span class="ac-sr">Next live game</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-prop" id="ac-hit-tv" data-hit="tv" aria-label="Open Founder TV creator interviews">
+          <span class="ac-sr">Founder TV</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-prop" id="ac-hit-marley" data-hit="marley" aria-label="Ask Marley for her game recommendation">
+          <span class="ac-sr">Marley recommendation</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-prop" id="ac-hit-nell" data-hit="nell" aria-label="Open Nell's workbench craft spotlight">
+          <span class="ac-sr">Nell craft spotlight</span>
+        </button>
+        <button type="button" class="ac-hit ac-hit-prop" id="ac-hit-mastiff" data-hit="mastiff" aria-label="Pet the Furnace Mastiff">
+          <span class="ac-sr">Pet Furnace Mastiff</span>
+        </button>
       </div>
-
-      <button type="button" class="v3-mali-whisper" id="v3-mali-whisper" hidden aria-label="Mali next game suggestion">
-        <span class="v3-whisper-tail" aria-hidden="true"></span>
-        <span class="v3-whisper-speaker">Mali</span>
-        <span class="v3-whisper-copy" id="v3-whisper-copy"></span>
-      </button>
-
-      <section class="v3-crt-glass-stage" id="v3-crt-glass-stage" aria-label="Focused arcade game screen" hidden>
-        <div class="v3-crt-bezel" id="v3-crt-bezel">
-          <div class="v3-crt-rivets" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div class="v3-crt-glass" id="v3-crt-glass">
-            <img class="v3-crt-poster-fallback" id="v3-crt-poster" alt="" aria-hidden="true">
-            <div class="v3-crt-video-mount" id="v3-crt-video-mount"></div>
-
-            <button type="button" class="v3-glass-exit" id="v3-crt-exit" aria-label="Back to workshop (Escape)">
-              <kbd>Esc</kbd>
-              <span>Back to workshop</span>
-            </button>
-
-            <button type="button" class="v3-glass-share" id="v3-crt-share" aria-label="Copy share link for this game">
-              <span>Share</span>
-            </button>
-
-            <button type="button" class="v3-glass-nav is-prev" id="v3-crt-prev" title="Previous game (Left Arrow)" aria-label="Previous game">◀</button>
-            <button type="button" class="v3-glass-nav is-next" id="v3-crt-next" title="Next game (Right Arrow)" aria-label="Next game">▶</button>
-
-            <div class="v3-glass-scrim">
-              <div class="v3-glass-copy">
-                <h1 class="v3-glass-title" id="v3-crt-title">Betrayal Was Necessary</h1>
-                <p class="v3-glass-credit" id="v3-crt-credit">@Interprex · OpenGame</p>
-                <p class="v3-glass-verdict" id="v3-crt-verdict">Heaven and hell are at war. You&#x27;re Cain. If either side wins, you lose.</p>
-                <div class="v3-creator-row" id="v3-crt-creator-row" hidden>
-                  <span class="v3-discord-chip" id="v3-crt-discord-chip" hidden>
-                    <span>Discord:</span>
-                    <span class="v3-discord-handle" id="v3-crt-discord-handle"></span>
-                  </span>
-                  <button type="button" class="v3-inline-action" id="v3-crt-discord-copy" hidden>Copy Discord</button>
-                  <a class="v3-inline-action" id="v3-crt-discord-invite" href="#" target="_blank" rel="noopener" data-arcade-no-generic-outbound="1" hidden></a>
-                </div>
-              </div>
-              <div class="v3-glass-actions">
-                <a class="v3-play-btn" id="v3-crt-play" href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener" data-arcade-play="1">
-                  <span class="v3-play-tri" aria-hidden="true">▶</span>
-                  <span>Play</span>
-                </a>
-                <div class="v3-glass-subactions">
-                  <span class="v3-desktop-badge" id="v3-crt-desktop-badge" hidden>Desktop required</span>
-                  <button type="button" class="v3-inline-action" id="v3-crt-copy-url" hidden>Copy game link</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="v3-tv-stage" id="v3-tv-stage" aria-label="Founder TV Creator Notes" hidden>
-        <div class="v3-tv-cabinet">
-          <div class="v3-tv-glass" id="v3-tv-glass">
-            <div class="v3-tv-scanlines" aria-hidden="true"></div>
-            <div class="v3-tv-inner">
-              <header class="v3-tv-topbar">
-                <div class="v3-tv-onair">
-                  <span class="v3-onair-dot" aria-hidden="true"></span>
-                  <span>Founder TV</span>
-                  <span class="v3-tv-ch-badge" id="v3-tv-ch-badge">CH 01</span>
-                </div>
-                <button type="button" class="v3-glass-exit v3-glass-exit-inline" id="v3-tv-exit" aria-label="Back to workshop (Escape)">
-                  <kbd>Esc</kbd>
-                  <span>Back to workshop</span>
-                </button>
-              </header>
-
-              <div class="v3-tv-body">
-                <div class="v3-tv-guest">
-                  <div class="v3-tv-portrait-frame">
-                    <img class="v3-tv-portrait" id="v3-tv-portrait" src="/arcade/media/interprex-avatar.png" alt="Featured creator avatar">
-                  </div>
-                  <div class="v3-tv-guest-meta">
-                    <h2 class="v3-tv-game" id="v3-tv-title">Betrayal Was Necessary</h2>
-                    <p class="v3-tv-creator" id="v3-tv-creator">@Interprex · OpenGame</p>
-                    <p class="v3-tv-prompt" id="v3-tv-prompt">From a physical children&#x27;s puzzle to keeping heaven and hell in stalemate.</p>
-                    <div class="v3-creator-row" id="v3-tv-creator-row" hidden>
-                      <span class="v3-discord-chip" id="v3-tv-discord-chip" hidden>
-                        <span>Discord:</span>
-                        <span class="v3-discord-handle" id="v3-tv-discord-handle"></span>
-                      </span>
-                      <button type="button" class="v3-inline-action" id="v3-tv-discord-copy" hidden>Copy Discord</button>
-                      <a class="v3-inline-action" id="v3-tv-discord-invite" href="#" target="_blank" rel="noopener" data-arcade-no-generic-outbound="1" hidden></a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="v3-tv-beat-wrap">
-                  <div class="v3-tv-beat-card" id="v3-tv-beat-card">
-                    <div class="v3-tv-beat-meta">
-                      <span class="v3-tv-beat-counter" id="v3-tv-beat-counter">Q1 / 3</span>
-                      <span class="v3-tv-beat-done" id="v3-tv-beat-done" hidden>Story complete</span>
-                    </div>
-                    <p class="v3-tv-q" id="v3-tv-beat-q"></p>
-                    <p class="v3-tv-a" id="v3-tv-beat-a"></p>
-                  </div>
-
-                  <div class="v3-tv-beat-stepper" aria-label="Story question navigation">
-                    <button type="button" class="v3-beat-btn" id="v3-tv-beat-prev" aria-label="Previous question">◀ Prev Q</button>
-                    <div class="v3-beat-dots" id="v3-tv-beat-dots" role="tablist" aria-label="Story beats">
-                      <button type="button" class="v3-beat-dot is-active" data-beat="0" aria-label="Question 1">1</button>
-                      <button type="button" class="v3-beat-dot" data-beat="1" aria-label="Question 2">2</button>
-                      <button type="button" class="v3-beat-dot" data-beat="2" aria-label="Question 3">3</button>
-                    </div>
-                    <button type="button" class="v3-beat-btn is-next" id="v3-tv-beat-next" aria-label="Next question">Next Q ▶</button>
-                  </div>
-                </div>
-              </div>
-
-              <footer class="v3-tv-controls">
-                <div class="v3-tv-channels" id="v3-tv-channels" role="tablist" aria-label="Founder TV channels"></div>
-                <div class="v3-tv-actions">
-                  <span class="v3-desktop-badge" id="v3-tv-desktop-badge" hidden>Desktop required</span>
-                  <button type="button" class="v3-inline-action" id="v3-tv-copy-url" hidden>Copy game link</button>
-                  <button type="button" class="v3-tv-share-btn" id="v3-tv-share" aria-label="Copy share link for this game">Share</button>
-                  <button type="button" class="v3-tv-jump-btn" id="v3-tv-jump">Jump to CRT 01</button>
-                  <a class="v3-play-btn v3-play-btn-sm" id="v3-tv-play" href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener" data-arcade-play="1">
-                    <span class="v3-play-tri" aria-hidden="true">▶</span>
-                    <span>Play</span>
-                  </a>
-                </div>
-              </footer>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="v3-comic-bubble v3-mali-bubble" id="v3-mali-bubble" aria-label="Mali game recommendation" hidden>
-        <div class="v3-comic-tail" aria-hidden="true"></div>
-        <header class="v3-comic-head">
-          <div class="v3-comic-who">
-            <span class="v3-comic-stamp">Mali</span>
-            <span class="v3-comic-sub" id="v3-mali-sub">Combat and feel pick</span>
-          </div>
-          <button type="button" class="v3-comic-exit" id="v3-mali-exit" aria-label="Back to workshop (Escape)">
-            <kbd>Esc</kbd>
-            <span>Back</span>
-          </button>
-        </header>
-        <p class="v3-comic-text" id="v3-mali-text"></p>
-        <div class="v3-comic-actions">
-          <button type="button" class="v3-comic-btn is-primary" id="v3-mali-go-crt">Open CRT 01</button>
-          <button type="button" class="v3-comic-btn" id="v3-mali-go-tv">Open Founder TV</button>
-        </div>
-      </section>
-
-      <section class="v3-workbench-stage" id="v3-workbench-stage" aria-label="Nell Workbench and Craft Spotlight" hidden>
-        <div class="v3-wb-monitor" id="v3-wb-monitor">
-          <header class="v3-wb-head">
-            <div class="v3-wb-head-left">
-              <span class="v3-wb-led" aria-hidden="true"></span>
-              <span class="v3-wb-kicker" id="v3-wb-kicker">Workbench · Craft spotlight</span>
-            </div>
-            <button type="button" class="v3-glass-exit v3-glass-exit-inline" id="v3-wb-exit" aria-label="Back to workshop (Escape)">
-              <kbd>Esc</kbd>
-              <span>Back to workshop</span>
-            </button>
-          </header>
-
-          <div class="v3-wb-craft-grid">
-            <div class="v3-wb-craft-copy">
-              <h2 class="v3-wb-craft-title" id="v3-wb-craft-title"></h2>
-              <p class="v3-wb-craft-desc" id="v3-wb-craft-desc"></p>
-            </div>
-          </div>
-        </div>
-
-        <div class="v3-comic-bubble v3-nell-bubble" id="v3-nell-bubble">
-          <div class="v3-comic-tail is-right" aria-hidden="true"></div>
-          <div class="v3-comic-head">
-            <div class="v3-comic-who">
-              <span class="v3-comic-stamp is-cobalt">Nell</span>
-              <span class="v3-comic-sub" id="v3-nell-sub">Craft pick</span>
-            </div>
-          </div>
-          <p class="v3-comic-text v3-comic-text-sm" id="v3-nell-text"></p>
-          <div class="v3-comic-actions">
-            <button type="button" class="v3-comic-btn is-primary" id="v3-nell-go-crt">Inspect CRT 02</button>
-          </div>
-        </div>
-      </section>
-
-      <noscript>
-        <div class="v3-noscript-list">
-          <p>Chubby Boys Arcade requires JavaScript for the interactive workshop. Play Issue 01 directly:</p>
-          <ul><li><a href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener">Betrayal Was Necessary</a> by @Interprex (OpenGame)</li><li><a href="https://drakemctine.itch.io/talagaris-thirteen-roads-demo" target="_blank" rel="noopener">Talagaris: Thirteen Roads</a> by Drake McTine (itch.io)</li></ul>
-          <p><a href="/studio/">Chubby Boys Studios</a> · <a href="/">Communitygeeks</a></p>
-        </div>
-      </noscript>
     </div>
   </main>
 
-  <script defer src="/arcade/vendor/pixi.min.js"></script>
+  <section class="ac-mobile-rail" id="ac-mobile-rail" aria-label="Issue 01 games and workshop stations">
+    <div class="ac-mobile-heading">
+      <h2 class="ac-mobile-title">Issue 01</h2>
+      <span class="ac-mobile-sub">2 playable games</span>
+    </div>
+    <div class="ac-mobile-cards" id="ac-mobile-cards">
+        <button type="button" class="ac-mcard" data-open-game="betrayal-was-necessary" aria-label="Open Betrayal Was Necessary by @Interprex">
+          <img class="ac-mcard-thumb" src="/arcade/media/betrayal-poster.webp" alt="" width="112" height="63">
+          <span class="ac-mcard-body">
+            <span class="ac-mcard-kicker">CRT 01 · @Interprex · OpenGame</span>
+            <span class="ac-mcard-title">Betrayal Was Necessary</span>
+            <span class="ac-mcard-verdict">Heaven and hell are at war. You&#x27;re Cain. If either side wins, you lose.</span>
+          </span>
+        </button>
+        <button type="button" class="ac-mcard" data-open-game="talagaris-thirteen-roads" aria-label="Open Talagaris: Thirteen Roads by Drake McTine">
+          <img class="ac-mcard-thumb" src="/arcade/media/talagaris-poster.webp" alt="" width="112" height="63">
+          <span class="ac-mcard-body">
+            <span class="ac-mcard-kicker">CRT 02 · Drake McTine · itch.io</span>
+            <span class="ac-mcard-title">Talagaris: Thirteen Roads</span>
+            <span class="ac-mcard-verdict">The Cinder Hoof Tavern was where Drake&#x27;s tabletop party gathered. You can visit it in the demo and meet Gildarius, the first character Drake ever played.</span>
+          </span>
+        </button>
+    </div>
+    <div class="ac-mobile-actions" role="group" aria-label="Workshop controls">
+      <button type="button" class="ac-maction is-spin" id="ac-m-spin">Spin a game</button>
+      <button type="button" class="ac-maction" id="ac-m-tv">Founder TV</button>
+      <button type="button" class="ac-maction" id="ac-m-marley">Ask Marley</button>
+      <button type="button" class="ac-maction" id="ac-m-nell">Nell's bench</button>
+      <button type="button" class="ac-maction" id="ac-m-mastiff">Pet Mastiff</button>
+    </div>
+    <p class="ac-mobile-reserved" id="ac-mobile-reserved" aria-disabled="true">Slots 03–05 · Coming soon</p>
+  </section>
+
+  <noscript>
+    <div class="ac-noscript-list">
+      <p>Chubby Boys Arcade requires JavaScript for the interactive workshop. Play Issue 01 directly:</p>
+      <ul><li><a href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener">Betrayal Was Necessary</a> by @Interprex (OpenGame)</li><li><a href="https://drakemctine.itch.io/talagaris-thirteen-roads-demo" target="_blank" rel="noopener">Talagaris: Thirteen Roads</a> by Drake McTine (itch.io)</li></ul>
+      <p><a href="/studio/">Chubby Boys Studios</a> · <a href="/">Communitygeeks</a></p>
+    </div>
+  </noscript>
+
+  <div class="ac-toast" id="ac-toast" role="status" aria-live="polite" hidden></div>
+
+  <div class="ac-copy-fallback" id="ac-copy-fallback" role="dialog" aria-label="Copy manually" hidden>
+    <div class="ac-copy-fallback-head">
+      <span class="ac-copy-fallback-hint" id="ac-copy-fallback-hint">Press Ctrl+C to copy</span>
+      <button type="button" class="ac-copy-fallback-close" id="ac-copy-fallback-close" aria-label="Close copy prompt">×</button>
+    </div>
+    <input type="text" class="ac-copy-fallback-input" id="ac-copy-fallback-input" readonly aria-label="Text to copy">
+  </div>
+
+  <section class="ac-char-overlay" id="ac-char-overlay" aria-label="Workshop note" hidden>
+    <div class="ac-char-card" id="ac-char-card" role="dialog" aria-modal="true" aria-labelledby="ac-char-who">
+      <header class="ac-char-head">
+        <div class="ac-char-title-group">
+          <span class="ac-char-badge" id="ac-char-who">Marley</span>
+          <span class="ac-char-sub" id="ac-char-sub">Combat and feel pick</span>
+        </div>
+        <button type="button" class="ac-char-close" id="ac-char-close" aria-label="Close note">Close</button>
+      </header>
+      <p class="ac-char-line" id="ac-char-line"></p>
+      <div class="ac-char-craft" id="ac-char-craft" hidden>
+        <strong class="ac-char-craft-title" id="ac-char-craft-title"></strong>
+        <p class="ac-char-craft-desc" id="ac-char-craft-desc"></p>
+      </div>
+      <div class="ac-char-actions">
+        <button type="button" class="ac-char-btn is-primary" id="ac-char-open-game">Open CRT 01</button>
+        <button type="button" class="ac-char-btn" id="ac-char-open-tv">Open Founder TV</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-modal-stage ac-game-stage" id="ac-game-stage" role="dialog" aria-modal="true" aria-labelledby="ac-game-title" hidden>
+    <div class="ac-game-shell" id="ac-game-shell">
+      <header class="ac-modal-head">
+        <button type="button" class="ac-head-btn" id="ac-game-back">
+          <svg class="ac-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 3 5 8 10 13"/></svg>
+          <span>Back to workshop</span>
+        </button>
+        <button type="button" class="ac-head-btn" id="ac-game-share">Share</button>
+      </header>
+
+      <div class="ac-game-body">
+        <div class="ac-game-media-col">
+          <div class="ac-game-bezel">
+            <div class="ac-game-glass">
+              <img class="ac-game-poster" id="ac-game-poster" src="/arcade/media/betrayal-poster.webp" alt="Gameplay preview" width="1280" height="720">
+              <video class="ac-game-video" id="ac-game-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+        </div>
+
+        <div class="ac-game-info-col">
+          <h1 class="ac-game-title" id="ac-game-title">Betrayal Was Necessary</h1>
+          <p class="ac-game-credit" id="ac-game-credit">@Interprex · OpenGame</p>
+          <p class="ac-game-verdict" id="ac-game-verdict">Heaven and hell are at war. You&#x27;re Cain. If either side wins, you lose.</p>
+
+          <div class="ac-cta-stack">
+            <a class="ac-play-btn" id="ac-game-play-btn" href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener" data-arcade-play="1">
+              <svg class="ac-ico" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><polygon points="4,2 14,8 4,14"/></svg>
+              <span>Play</span>
+            </a>
+            <div class="ac-subactions" id="ac-game-subactions" hidden>
+              <span class="ac-desktop-badge" id="ac-game-desktop-badge" hidden>Desktop required</span>
+              <button type="button" class="ac-quiet-btn" id="ac-game-copy-url" hidden>Copy game link</button>
+            </div>
+          </div>
+
+          <div class="ac-contact-row" id="ac-game-contact-row" hidden>
+            <span class="ac-discord-pill" id="ac-game-discord-pill" hidden>
+              <span>Discord:</span>
+              <span class="ac-discord-handle" id="ac-game-discord-handle"></span>
+            </span>
+            <button type="button" class="ac-quiet-btn" id="ac-game-discord-copy" hidden>Copy Discord</button>
+            <a class="ac-quiet-btn" id="ac-game-discord-invite" href="#" target="_blank" rel="noopener" data-arcade-no-generic-outbound="1" hidden></a>
+          </div>
+
+          <button type="button" class="ac-tv-entry" id="ac-game-tv-entry" aria-label="Open Founder TV story for this creator">
+            <img class="ac-tv-entry-avatar" id="ac-game-tv-avatar" src="/arcade/media/interprex-avatar.png" alt="" width="54" height="54">
+            <span class="ac-tv-entry-copy">
+              <span class="ac-tv-entry-kicker" id="ac-game-tv-kicker">Founder TV · @Interprex</span>
+              <span class="ac-tv-entry-hook" id="ac-game-tv-hook">From a physical children&#x27;s puzzle to keeping heaven and hell in stalemate.</span>
+            </span>
+            <svg class="ac-ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 3 11 8 6 13"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <footer class="ac-modal-foot">
+        <span class="ac-counter" id="ac-game-counter">01 / 02</span>
+        <div class="ac-foot-nav">
+          <button type="button" class="ac-foot-btn" id="ac-game-prev">
+            <svg class="ac-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 3 5 8 10 13"/></svg>
+            <span>Previous</span>
+          </button>
+          <button type="button" class="ac-foot-btn" id="ac-game-next">
+            <span>Next game</span>
+            <svg class="ac-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 3 11 8 6 13"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <section class="ac-modal-stage ac-tv-stage" id="ac-tv-stage" role="dialog" aria-modal="true" aria-labelledby="ac-tv-creator-name" hidden>
+    <div class="ac-tv-shell" id="ac-tv-shell">
+      <header class="ac-modal-head ac-tv-head">
+        <button type="button" class="ac-head-btn" id="ac-tv-back">
+          <svg class="ac-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 3 5 8 10 13"/></svg>
+          <span>Back to workshop</span>
+        </button>
+        <div class="ac-tv-channels" id="ac-tv-channels" role="tablist" aria-label="Founder TV channels"></div>
+        <button type="button" class="ac-head-btn" id="ac-tv-share">Share</button>
+      </header>
+
+      <div class="ac-tv-screen" id="ac-tv-screen">
+        <div class="ac-tv-scan" aria-hidden="true"></div>
+        <div class="ac-tv-content">
+          <div class="ac-tv-guest-row">
+            <img class="ac-tv-avatar" id="ac-tv-avatar" src="/arcade/media/interprex-avatar.png" alt="Creator avatar" width="88" height="88">
+            <div class="ac-tv-guest-info">
+              <div class="ac-tv-guest-meta">
+                <span class="ac-tv-ch" id="ac-tv-ch">CH 01</span>
+                <span class="ac-tv-game-name" id="ac-tv-game-name">Betrayal Was Necessary</span>
+              </div>
+              <h2 class="ac-tv-creator-name" id="ac-tv-creator-name">@Interprex</h2>
+              <p class="ac-tv-prompt" id="ac-tv-prompt">From a physical children&#x27;s puzzle to keeping heaven and hell in stalemate.</p>
+              <div class="ac-contact-row" id="ac-tv-contact-row" hidden>
+                <span class="ac-discord-pill" id="ac-tv-discord-pill" hidden>
+                  <span>Discord:</span>
+                  <span class="ac-discord-handle" id="ac-tv-discord-handle"></span>
+                </span>
+                <button type="button" class="ac-quiet-btn" id="ac-tv-discord-copy" hidden>Copy Discord</button>
+                <a class="ac-quiet-btn" id="ac-tv-discord-invite" href="#" target="_blank" rel="noopener" data-arcade-no-generic-outbound="1" hidden></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ac-tv-qa">
+            <h3 class="ac-tv-q" id="ac-tv-q"></h3>
+            <p class="ac-tv-a" id="ac-tv-a"></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ac-modal-foot ac-tv-foot">
+        <div class="ac-tv-q-nav">
+          <button type="button" class="ac-foot-btn" id="ac-tv-prev-q">
+            <svg class="ac-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 3 5 8 10 13"/></svg>
+            <span>Prev Q</span>
+          </button>
+          <span class="ac-counter" id="ac-tv-q-counter">1 / 3</span>
+          <button type="button" class="ac-foot-btn" id="ac-tv-next-q">
+            <span>Next Q</span>
+            <svg class="ac-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 3 11 8 6 13"/></svg>
+          </button>
+        </div>
+        <div class="ac-foot-nav">
+          <span class="ac-desktop-badge" id="ac-tv-desktop-badge" hidden>Desktop required</span>
+          <button type="button" class="ac-quiet-btn" id="ac-tv-copy-url" hidden>Copy game link</button>
+          <button type="button" class="ac-foot-btn" id="ac-tv-view-game">View game</button>
+          <a class="ac-play-btn is-compact" id="ac-tv-play-btn" href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener" data-arcade-play="1">
+            <svg class="ac-ico" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><polygon points="4,2 14,8 4,14"/></svg>
+            <span>Play</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
   <script defer src="/assets/cg/arcade-analytics.js?v=7cef41af"></script>
-  <script defer src="/assets/cg/arcade-workshop.js?v=856be6ca"></script>
+  <script defer src="/assets/cg/arcade-close.js?v=39bc0f68"></script>
 </body>
 </html>

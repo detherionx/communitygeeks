@@ -74,6 +74,16 @@
   --arcade-wb-hi:#102429;
   --arcade-wb-mid:#091418;
   --arcade-wb-lo:#060C10;
+  /* A-Close desktop & portrait cabinet optics tokens */
+  --ac-stage-bg:#0A0C12;
+  --ac-top-hi:#000212;
+  --ac-top-mid:#120F12;
+  --ac-side-hi:#050512;
+  --ac-rim-ink:#0A090F;
+  --ac-glint:#FFFFFF;
+  --ac-standby-hi:#141A24;
+  --ac-standby-lo:#080B10;
+  --ac-standby-line:#1E2634;
 }
 
 /* Type scale (28 Oct 2026): four sizes, plus the hero subtitle size below. Weights 400 and 700 only.
@@ -103,6 +113,12 @@
   --t-arcade-ui-size:0.8125rem;--t-arcade-ui-lh:1.32;
   --t-arcade-meta-size:0.75rem;--t-arcade-meta-lh:1.28;
   --t-arcade-micro-size:0.6875rem;--t-arcade-micro-lh:1.22;
+  /* A-Close fixed-canvas CRT typography tokens (1672x941 coordinate space) */
+  --t-ac-crt-title-size:1.1875rem;--t-ac-crt-title-lh:1.2;
+  --t-ac-crt-creator-size:0.875rem;--t-ac-crt-creator-lh:1.2;
+  --t-ac-standby-slot-size:0.8125rem;--t-ac-standby-slot-lh:1.2;
+  --t-ac-standby-label-size:1.25rem;--t-ac-standby-label-lh:1.2;
+  --t-ac-toast-lh:1;
   /* Spacing (8px base) */
   --space-8:8px;--space-16:16px;--space-20:20px;--space-32:32px;
   /* Hero rhythm, 8px base */
