@@ -1,0 +1,16 @@
+{
+  "name": "ci",
+  "originX": 0,
+  "originY": 110,
+  "frameW": 260,
+  "frameH": 310,
+  "sheet": "/arcade/assets/v2/ci-sheet.webp",
+  "frames": [
+    "idle_rest",
+    "look_crt",
+    "look_left_tilt",
+    "tv_react_perk",
+    "look_down_tv",
+    "perk_mid"
+  ]
+}

@@ -1,0 +1,3600 @@
+/* Chubby Boys Arcade V2 — Custom Hardware-UI, Broadcast Studio & Responsive Stylesheet
+ * 100% token-driven via /assets/cg/tokens.css:
+ * - Zero literal hex, rgb, hsl, or named colour keywords anywhere
+ * - Single brand font var(--font), weights var(--w-regular) and var(--w-bold) only
+ * - Every font-size, font-weight, line-height from --t-* / --w-* tokens
+ * - Every text color declaration from TEXT_TOKENS only
+ * - Zero uppercase transforms, zero non-zero letter-spacing
+ * - Bespoke Chubby Boys Arcade industrial steel plates, comic ink outlines, and 3D arcade push-buttons
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html.v2-page,
+body.v2-body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  background: var(--ac-stage-bg);
+  color: var(--paper);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+body.v2-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.v2-skip {
+  position: absolute;
+  left: -9999px;
+  top: 4px;
+  z-index: 900;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 2px solid var(--arcade-ink);
+  background: var(--arcade-paper);
+  color: var(--ink);
+  font-size: var(--t-arcade-ui-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-ui-lh);
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--arcade-ink);
+}
+
+.v2-skip:focus {
+  left: 10px;
+}
+
+.v2-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.v2-ico {
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================================
+   1. PORTRAIT-ONLY ILLUMINATED EXIT & RECESSED ROCKER HARDWARE BAR
+   Retired on desktop/landscape so the workshop stage owns 100dvh;
+   desktop/landscape uses invisible hit areas directly over the painted
+   Study A emerald EXIT sign and recessed dark-steel cabinet rocker switch.
+   ========================================================================= */
+.v2-topbar {
+  display: none;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: env(safe-area-inset-top) 10px 0;
+  background:
+    linear-gradient(180deg, var(--arcade-bezel-bot) 0%, var(--arcade-ink) 100%);
+  border-bottom: 2px solid var(--arcade-ink);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--arcade-bezel-hi) 22%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--arcade-bezel-border) 42%, transparent);
+  z-index: 40;
+}
+
+.v2-topbar-nav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.v2-top-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 5px;
+  border: 2px solid var(--arcade-bezel-border);
+  background: linear-gradient(180deg, var(--arcade-exit-hi) 0%, var(--arcade-exit-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--arcade-emerald) 55%, transparent),
+    0 0 12px color-mix(in srgb, var(--arcade-emerald) 28%, transparent),
+    0 2px 0 var(--arcade-ink);
+  color: var(--surface);
+  font-size: var(--t-arcade-ui-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-ui-lh);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 150ms ease, box-shadow 150ms ease;
+}
+
+.v2-top-exit:hover,
+.v2-top-exit:focus-visible {
+  color: var(--surface);
+  filter: brightness(1.14);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--arcade-phosphor) 75%, transparent),
+    0 0 18px color-mix(in srgb, var(--arcade-emerald) 54%, transparent),
+    0 2px 0 var(--arcade-ink);
+  outline: none;
+}
+
+.v2-top-exit:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--arcade-emerald),
+    0 0 18px color-mix(in srgb, var(--arcade-emerald) 56%, transparent);
+}
+
+.v2-top-exit-label {
+  font-size: var(--t-arcade-ui-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-ui-lh);
+  color: var(--surface);
+}
+
+.v2-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid color-mix(in srgb, var(--arcade-bezel-border) 62%, var(--arcade-ink));
+  border-radius: 5px;
+  background: linear-gradient(180deg, var(--arcade-glass) 0%, var(--arcade-bezel-bot) 100%);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--arcade-ink) 88%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--arcade-bezel-hi) 18%, transparent);
+  color: var(--paper);
+  font-family: var(--font);
+  font-size: var(--t-arcade-meta-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-meta-lh);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms ease, border-color 120ms ease, filter 120ms ease;
+}
+
+.v2-sound-btn:hover,
+.v2-sound-btn:focus-visible {
+  color: var(--surface);
+  border-color: var(--arcade-emerald);
+  filter: brightness(1.08);
+  outline: none;
+}
+
+.v2-sound-btn:focus-visible {
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--arcade-ink) 88%, transparent),
+    0 0 0 2px var(--arcade-emerald);
+}
+
+.v2-sound-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--arcade-ink);
+  background: var(--arcade-bezel-bot);
+  box-shadow: inset 0 1px 2px var(--arcade-ink);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.v2-sound-btn[aria-pressed="true"] {
+  color: var(--surface);
+  border-color: color-mix(in srgb, var(--arcade-emerald) 65%, var(--arcade-bezel-border));
+}
+
+.v2-sound-btn[aria-pressed="true"] .v2-sound-dot {
+  background: var(--arcade-emerald);
+  box-shadow: 0 0 9px var(--arcade-emerald);
+}
+
+/* =========================================================================
+   2. UNIFIED 1672x941 PHYSICAL CAMERA STAGE & SEAMLESS TV VIGNETTE BLEED
+   ========================================================================= */
+.v2-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: clip;
+  background: var(--ac-stage-bg);
+}
+
+.v2-cabinet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1672px;
+  height: 941px;
+  transform-origin: top left;
+  will-change: transform;
+  isolation: isolate;
+  user-select: none;
+}
+
+/* Soft seamless left-edge workshop wall vignette shown ONLY while zoomed onto Founder TV */
+.v2-left-wall-bleed {
+  position: absolute;
+  left: -620px;
+  top: 0;
+  width: 626px;
+  height: 941px;
+  pointer-events: none;
+  opacity: var(--v2-tv-bleed-active, 0);
+  transition: opacity 240ms ease;
+  background:
+    radial-gradient(
+      ellipse 120% 56% at 100% 34%,
+      color-mix(in srgb, var(--arcade-tv-wood-bot) 52%, var(--ac-stage-bg)) 0%,
+      color-mix(in srgb, var(--arcade-bezel-bot) 68%, var(--ac-stage-bg)) 42%,
+      var(--ac-stage-bg) 82%
+    ),
+    linear-gradient(
+      90deg,
+      var(--ac-stage-bg) 0%,
+      color-mix(in srgb, var(--ac-stage-bg) 82%, var(--arcade-bezel-bot)) 56%,
+      color-mix(in srgb, var(--arcade-bezel-bot) 66%, var(--arcade-bezel-top)) 96%,
+      color-mix(in srgb, var(--arcade-ink) 78%, transparent) 100%
+    );
+}
+
+.v2-stage[data-view="tv"] .v2-left-wall-bleed {
+  opacity: 1;
+}
+
+.v2-art,
+.v2-defs,
+.v2-screen,
+.v2-tv-preview-wrap,
+.v2-glass,
+.v2-highlight-layer,
+.v2-coin-lamps,
+.v2-steam-canvas,
+.v2-hits {
+  position: absolute;
+  inset: 0;
+  width: 1672px;
+  height: 941px;
+}
+
+.v2-art {
+  display: block;
+  pointer-events: none;
+}
+
+.v2-defs,
+.v2-screen,
+.v2-tv-preview-wrap,
+.v2-glass,
+.v2-highlight-layer,
+.v2-coin-lamps,
+.v2-steam-canvas {
+  pointer-events: none;
+}
+
+/* Exact SVG glass optics stops & strokes driven by tokens.css */
+.v2-stop-top-0 { stop-color: var(--ac-top-hi); stop-opacity: 0.68; }
+.v2-stop-top-1 { stop-color: var(--ac-top-mid); stop-opacity: 0.15; }
+.v2-stop-top-2 { stop-color: var(--ac-top-hi); stop-opacity: 0.17; }
+.v2-stop-top-3 { stop-color: var(--ac-top-hi); stop-opacity: 0.7; }
+.v2-stop-side-0 { stop-color: var(--ac-side-hi); stop-opacity: 0.62; }
+.v2-stop-side-1 { stop-color: var(--ac-side-hi); stop-opacity: 0.08; }
+.v2-stop-side-2 { stop-color: var(--ac-side-hi); stop-opacity: 0.11; }
+.v2-stop-side-3 { stop-color: var(--ac-side-hi); stop-opacity: 0.58; }
+.v2-stop-clear { stop-color: var(--ac-top-hi); stop-opacity: 0; }
+.v2-stop-light-0 { stop-color: var(--ac-glint); stop-opacity: 0.34; }
+.v2-stop-light-1 { stop-color: var(--ac-glint); stop-opacity: 0; }
+.v2-glass-rim { stroke: var(--ac-rim-ink); stroke-opacity: 0.72; stroke-width: 4; }
+.v2-glints { stroke: var(--ac-glint); }
+
+/* =========================================================================
+   3. FIVE PHYSICAL CRT SCREENS (z-index: 3) & GLASS OPTICS (z-index: 4)
+   ========================================================================= */
+.v2-screen {
+  opacity: 1;
+  z-index: 3;
+}
+
+.v2-pane {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--arcade-glass);
+}
+
+.v2-poster,
+.v2-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.v2-poster {
+  z-index: 1;
+  opacity: 1;
+}
+
+.v2-video {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.v2-video.is-ready {
+  opacity: 1;
+}
+
+/* Restrained in-CRT hover/focus nameplate above .v2-glass (z-index: 6), clipped to #cut0..#cut4.
+   Hidden at rest (IDLE) and while zoomed; strictly <= 1 caption visible simultaneously. */
+.v2-crt-caption {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 4px;
+  text-align: left;
+  padding: 20px 50px 28px 52px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--arcade-ink) 92%, transparent) 0%,
+    color-mix(in srgb, var(--arcade-ink) 78%, transparent) 26%,
+    color-mix(in srgb, var(--arcade-ink) 38%, transparent) 48%,
+    transparent 68%
+  );
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Individual curved-CRT safe areas clearing glare, corners, perspective, and Mali/Nell overlap */
+#v2-screen-0 .v2-crt-caption {
+  padding: 20px 50px 28px 52px;
+}
+
+#v2-screen-1 .v2-crt-caption {
+  padding: 20px 52px 28px 50px;
+}
+
+#v2-screen-2 .v2-crt-caption {
+  padding: 20px 40px 34px 66px;
+}
+
+#v2-screen-3 .v2-crt-caption {
+  padding: 20px 42px 34px 42px;
+}
+
+#v2-screen-4 .v2-crt-caption {
+  padding: 20px 66px 34px 48px;
+}
+
+.v2-stage[data-view="workshop"] .v2-screen.is-caption-visible .v2-crt-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.v2-crt-title {
+  max-width: 100%;
+  font-size: var(--t-ac-crt-title-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-ac-crt-title-lh);
+  color: var(--paper);
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  text-shadow:
+    0 1px 2px var(--arcade-ink),
+    0 2px 10px color-mix(in srgb, var(--arcade-ink) 90%, transparent);
+}
+
+.v2-crt-creator {
+  max-width: 100%;
+  font-size: var(--t-ac-crt-creator-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-ac-crt-creator-lh);
+  color: var(--action-on-ink);
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-shadow:
+    0 1px 2px var(--arcade-ink),
+    0 2px 8px color-mix(in srgb, var(--arcade-ink) 90%, transparent);
+}
+
+#v2-screen-2 .v2-crt-title,
+#v2-screen-3 .v2-crt-title,
+#v2-screen-4 .v2-crt-title {
+  font-size: var(--t-ac-crt-lower-title-size);
+  line-height: var(--t-ac-crt-lower-title-lh);
+}
+
+#v2-screen-2 .v2-crt-creator,
+#v2-screen-3 .v2-crt-creator,
+#v2-screen-4 .v2-crt-creator {
+  font-size: var(--t-ac-crt-lower-creator-size);
+  line-height: var(--t-ac-crt-lower-creator-lh);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .v2-crt-caption {
+    display: none;
+  }
+}
+
+.v2-standby {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      color-mix(in srgb, var(--arcade-ink) 34%, transparent) 3px,
+      color-mix(in srgb, var(--arcade-ink) 34%, transparent) 4px
+    ),
+    radial-gradient(ellipse at 50% 42%, var(--ac-standby-hi) 0%, var(--ac-standby-lo) 76%);
+}
+
+.v2-standby-slot {
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--arcade-bezel-border) 38%, transparent);
+  background: color-mix(in srgb, var(--arcade-ink) 62%, transparent);
+  font-size: var(--t-ac-standby-slot-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-ac-standby-slot-lh);
+  color: var(--muted-on-ink);
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-standby-label {
+  font-size: var(--t-ac-standby-label-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-ac-standby-label-lh);
+  color: var(--muted-on-ink);
+  opacity: 0.86;
+}
+
+.v2-glass {
+  mix-blend-mode: normal;
+  z-index: 4;
+}
+
+/* =========================================================================
+   4. FIVE PHYSICAL COIN LAMPS MOUNTED ON STEEL BEZEL RIM (z-index: 5)
+   ========================================================================= */
+.v2-coin-lamps {
+  z-index: 5;
+}
+
+.v2-coin-lamp {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--arcade-ink);
+  background:
+    radial-gradient(
+      circle at 36% 32%,
+      color-mix(in srgb, var(--arcade-bezel-hi) 42%, var(--arcade-bezel-top)) 0%,
+      var(--arcade-bezel-bot) 58%,
+      var(--arcade-ink) 100%
+    );
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--arcade-bezel-border) 74%, var(--arcade-ink)),
+    0 2px 3px color-mix(in srgb, var(--arcade-ink) 88%, transparent),
+    inset 0 1px 2px color-mix(in srgb, var(--arcade-ink) 85%, transparent);
+  transition: background 240ms ease, box-shadow 240ms ease, transform 200ms ease;
+}
+
+.v2-coin-lamp::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 5px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 44%, transparent);
+  pointer-events: none;
+}
+
+.v2-coin-lamp.is-reserved {
+  opacity: 0.48;
+}
+
+.v2-coin-lamp.is-lit {
+  border-color: var(--arcade-ink);
+  background:
+    radial-gradient(
+      circle at 40% 34%,
+      var(--arcade-paper) 0%,
+      var(--arcade-amber) 48%,
+      var(--arcade-crimson-lo) 100%
+    );
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--arcade-amber) 64%, var(--arcade-ink)),
+    0 0 14px var(--arcade-amber),
+    0 0 26px color-mix(in srgb, var(--arcade-amber) 56%, transparent),
+    inset 0 -2px 3px color-mix(in srgb, var(--arcade-crimson-lo) 72%, transparent);
+}
+
+.v2-coin-lamp.is-shimmer {
+  animation: v2CoinLampShimmer 680ms ease-in-out 4 alternate;
+}
+
+@keyframes v2CoinLampShimmer {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow:
+      0 0 0 2px var(--arcade-amber),
+      0 0 14px var(--arcade-amber),
+      0 0 24px color-mix(in srgb, var(--arcade-amber) 60%, transparent);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.24);
+    box-shadow:
+      0 0 0 3px var(--arcade-paper),
+      0 0 22px var(--arcade-amber),
+      0 0 38px color-mix(in srgb, var(--arcade-amber) 85%, transparent);
+  }
+}
+
+/* =========================================================================
+   5. LIVE OVERVIEW FOUNDER TV BROADCAST MONITOR (STRICTLY INSIDE #cutTv)
+   Permanently opacity: 1 underneath .v2-tv-hud so pulling back never flashes static art!
+   ========================================================================= */
+.v2-tv-preview-wrap {
+  z-index: 4;
+  opacity: 1;
+}
+
+.v2-tv-live-preview {
+  position: absolute;
+  left: 38px;
+  top: 273px;
+  width: 137px;
+  height: 119px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px 9px 10px;
+  background: radial-gradient(ellipse at 50% 35%, var(--arcade-tv-glass-hi) 0%, var(--arcade-tv-glass-mid) 62%, var(--arcade-tv-glass-lo) 100%);
+  overflow: hidden;
+  transition: filter 120ms ease;
+}
+
+.v2-tv-live-preview.is-blinking {
+  filter: brightness(1.75) contrast(1.42);
+}
+
+.v2-tv-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+
+.v2-tv-preview-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.v2-onair-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--arcade-crimson-hi) 68%, var(--arcade-ink));
+  background: color-mix(in srgb, var(--arcade-ink) 82%, transparent);
+  color: var(--surface);
+  font-size: var(--t-arcade-micro-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-micro-lh);
+  white-space: nowrap;
+}
+
+.v2-onair-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--arcade-crimson-hi);
+  box-shadow: 0 0 8px var(--arcade-crimson-hi);
+  animation: v2OnAirPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes v2OnAirPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--arcade-crimson-hi); }
+  50% { opacity: 0.42; box-shadow: 0 0 2px var(--arcade-crimson); }
+}
+
+.v2-tv-preview-ch {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--arcade-ink) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--arcade-emerald) 38%, transparent);
+  font-size: var(--t-arcade-micro-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-micro-lh);
+  font-variant-numeric: tabular-nums;
+  color: var(--action-on-ink);
+}
+
+.v2-tv-preview-mid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.v2-tv-preview-avatar {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1.5px solid color-mix(in srgb, var(--arcade-emerald) 68%, var(--arcade-ink));
+  background: var(--arcade-ink);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--arcade-ink) 76%, transparent);
+}
+
+.v2-tv-preview-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--arcade-ink) 74%, transparent);
+  font-size: var(--t-arcade-micro-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-micro-lh);
+  color: var(--surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2-tv-tune-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translate(-50%, 6px);
+  z-index: 3;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--arcade-bezel-top) 0%, var(--arcade-ink) 100%);
+  border: 1.5px solid var(--arcade-emerald);
+  box-shadow: 0 2px 0 var(--arcade-ink), 0 0 12px color-mix(in srgb, var(--arcade-emerald) 55%, transparent);
+  color: var(--surface);
+  font-size: var(--t-arcade-micro-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-micro-lh);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.v2-tv-preview-wrap.is-hovered .v2-tv-tune-prompt {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================================
+   6. HIGHLIGHT OUTLINES (z-index: 5) & 4-CHARACTER CANVAS LAYERS (z-index: 6..8)
+   ========================================================================= */
+.v2-highlight-layer {
+  z-index: 5;
+}
+
+.v2-highlight-path {
+  fill: none;
+  stroke: var(--arcade-amber);
+  stroke-width: 3.5;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--arcade-amber) 48%, transparent));
+  transition: opacity 180ms ease;
+}
+
+.v2-highlight-path.is-active {
+  opacity: 0.82;
+}
+
+.v2-highlight-path.is-spin {
+  stroke: var(--arcade-emerald);
+  stroke-width: 6;
+  opacity: 1;
+}
+
+.v2-hl-tv {
+  stroke: var(--arcade-emerald);
+  stroke-width: 3.5;
+}
+
+.v2-char-layer {
+  position: absolute;
+  pointer-events: none;
+}
+
+.v2-char-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.v2-char-mastiff {
+  left: 1410px;
+  top: 160px;
+  width: 262px;
+  height: 300px;
+  z-index: 6;
+}
+
+.v2-char-mali {
+  left: 0;
+  top: 390px;
+  width: 420px;
+  height: 551px;
+  z-index: 7;
+}
+
+.v2-char-nell {
+  left: 1252px;
+  top: 390px;
+  width: 420px;
+  height: 551px;
+  z-index: 7;
+}
+
+.v2-char-ci {
+  left: 0;
+  top: 110px;
+  width: 260px;
+  height: 310px;
+  z-index: 7;
+}
+
+.v2-steam-canvas {
+  z-index: 8;
+  display: block;
+}
+
+/* =========================================================================
+   7. PIXEL-LOCKED HIT AREAS (z-index: 10) & TACTILE PHYSICAL DECK FEEDBACK
+   ========================================================================= */
+.v2-hits {
+  z-index: 10;
+  pointer-events: none;
+}
+
+.v2-stage:not([data-view="workshop"]):not([data-view="character"]) .v2-hits,
+.v2-stage:not([data-view="workshop"]):not([data-view="character"]) .v2-hit {
+  pointer-events: none;
+}
+
+.v2-hit {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: box-shadow 120ms ease, background-color 120ms ease, transform 90ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v2-hit[disabled],
+.v2-hit[aria-disabled="true"] {
+  display: none;
+  pointer-events: none;
+  cursor: default;
+}
+
+.v2-hit:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 3px var(--arcade-amber),
+    0 0 0 3px color-mix(in srgb, var(--arcade-ink) 84%, transparent);
+}
+
+/* Curved CRT keyboard focus uses the exact curved SVG .v2-highlight-path bezel + in-glass caption (100% parity with hover) */
+.v2-hit-crt:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.v2-hit-deck:hover {
+  background: color-mix(in srgb, var(--surface) 9%, transparent);
+  box-shadow:
+    inset 0 0 0 2.5px color-mix(in srgb, var(--arcade-amber) 76%, transparent),
+    0 0 16px color-mix(in srgb, var(--arcade-amber) 24%, transparent);
+}
+
+.v2-hit-deck.is-pressed {
+  transform: translateY(4px) scale(0.96);
+  background: color-mix(in srgb, var(--arcade-ink) 30%, transparent);
+  box-shadow:
+    inset 0 4px 10px color-mix(in srgb, var(--arcade-ink) 72%, transparent),
+    inset 0 0 0 3px var(--arcade-amber);
+}
+
+#v2-hit-stick {
+  transform-origin: 50% 82%;
+}
+
+#v2-hit-stick.is-tilted-left {
+  transform: rotate(-11deg) translateX(-5px);
+  background: color-mix(in srgb, var(--arcade-amber) 14%, transparent);
+  box-shadow: inset 0 0 0 2.5px var(--arcade-amber);
+}
+
+#v2-hit-stick.is-tilted-right {
+  transform: rotate(11deg) translateX(5px);
+  background: color-mix(in srgb, var(--arcade-amber) 14%, transparent);
+  box-shadow: inset 0 0 0 2.5px var(--arcade-amber);
+}
+
+#v2-hit-spin.is-spinning {
+  background: color-mix(in srgb, var(--arcade-cobalt-hi) 24%, transparent);
+  box-shadow:
+    inset 0 0 0 3px var(--arcade-emerald),
+    0 0 24px color-mix(in srgb, var(--arcade-cobalt-hi) 76%, transparent);
+  animation: v2SpinDeckPulse 220ms ease-in-out infinite alternate;
+}
+
+@keyframes v2SpinDeckPulse {
+  0% { transform: scale(0.98); }
+  100% { transform: scale(1.03); }
+}
+
+.v2-hit-prop:hover {
+  background: color-mix(in srgb, var(--surface) 5%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--arcade-bezel-hi) 32%, transparent);
+}
+
+/* Exact measured pixel coordinates on 1672x941 A-Close artwork */
+#v2-hit-crt-0 { left: 278px; top: 171px; width: 538px; height: 266px; border-radius: 22px; }
+#v2-hit-crt-1 { left: 861px; top: 171px; width: 535px; height: 266px; border-radius: 22px; }
+#v2-hit-crt-2 {
+  left: 244px;
+  top: 478px;
+  width: 374px;
+  height: 281px;
+  border-radius: 20px;
+  clip-path: polygon(4% 2%, 98% 2%, 98% 98%, 15% 98%, 5% 87%, 1% 76%);
+}
+#v2-hit-crt-3 { left: 650px; top: 478px; width: 373px; height: 281px; border-radius: 20px; }
+#v2-hit-crt-4 {
+  left: 1055px;
+  top: 478px;
+  width: 373px;
+  height: 281px;
+  border-radius: 20px;
+  clip-path: polygon(2% 2%, 96% 2%, 99% 78%, 94% 89%, 86% 98%, 2% 98%);
+}
+
+#v2-hit-prev { left: 246px; top: 826px; width: 154px; height: 96px; border-radius: 12px; }
+#v2-hit-stick { left: 592px; top: 762px; width: 118px; height: 160px; border-radius: 20px; }
+#v2-hit-spin { left: 938px; top: 808px; width: 160px; height: 114px; border-radius: 50%; }
+#v2-hit-next { left: 1286px; top: 826px; width: 154px; height: 96px; border-radius: 12px; }
+
+/* Strict disjoint prop & cast hits matching docs/integration-contract.md */
+#v2-hit-ci { left: 16px; top: 122px; width: 196px; height: 118px; border-radius: 14px; }
+#v2-hit-tv { left: 4px; top: 238px; width: 218px; height: 176px; border-radius: 12px; }
+#v2-hit-mali { left: 4px; top: 442px; width: 222px; height: 492px; border-radius: 14px; }
+#v2-hit-nell { left: 1444px; top: 446px; width: 224px; height: 488px; border-radius: 14px; }
+#v2-hit-mastiff { left: 1456px; top: 214px; width: 206px; height: 198px; border-radius: 14px; }
+
+/* =========================================================================
+   7B. STUDY A SPATIAL INVISIBLE HIT AREAS OVER PAINTED EXIT & ROCKER SWITCH
+   The illuminated green <- EXIT sign and permanent recessed dark-steel rocker
+   housing are painted directly into A-Close-all4-bg.png. These invisible
+   semantic controls provide accessibility, subtle fluorescent hover glow,
+   and 0.00px-registered ON mechanical rocker/LED state.
+   ========================================================================= */
+.v2-workshop-exits {
+  position: absolute;
+  inset: 0;
+  width: 1672px;
+  height: 941px;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.v2-exit-sign {
+  position: absolute;
+  left: 32px;
+  top: 6px;
+  width: 180px;
+  height: 120px;
+  display: block;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.v2-exit-glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.v2-exit-sign:hover .v2-exit-glow,
+.v2-exit-sign:focus-visible .v2-exit-glow {
+  opacity: 0.56;
+}
+
+.v2-exit-sign:focus-visible {
+  outline: 3px solid var(--arcade-emerald);
+  outline-offset: 2px;
+}
+
+/* Invisible semantic hit box over painted recessed fascia rocker (150x56 ON overlay at 1036,92) */
+.v2-cab-sound {
+  position: absolute;
+  left: 1036px;
+  top: 84px;
+  width: 174px;
+  height: 72px;
+  z-index: 12;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.v2-cab-sound:hover {
+  filter: brightness(1.1);
+}
+
+.v2-cab-sound:focus-visible {
+  outline: 3px solid var(--arcade-emerald);
+  outline-offset: 2px;
+}
+
+.v2-cab-sound-on {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 150px;
+  height: 56px;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 110ms ease;
+}
+
+.v2-cab-sound[aria-pressed="true"] .v2-cab-sound-on {
+  opacity: 1;
+}
+
+.v2-stage[data-view="crt"] .v2-workshop-exits,
+.v2-stage[data-view="tv"] .v2-workshop-exits,
+.v2-stage[data-view="crt"] .v2-cab-sound,
+.v2-stage[data-view="tv"] .v2-cab-sound {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================================
+   8. BESPOKE CHUBBY BOYS ARCADE HARDWARE CONTROLS (SHARED BY CRT & TV HUDS)
+   Industrial steel plates, comic ink outlines, specular bevels, 3D arcade buttons
+   ========================================================================= */
+.v2-hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.v2-backdrop-dismiss {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: zoom-out;
+  background: transparent;
+}
+
+.v2-hw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 5px;
+  border: 1.5px solid color-mix(in srgb, var(--arcade-bezel-hi) 28%, transparent);
+  background: color-mix(in srgb, var(--arcade-ink) 56%, transparent);
+  box-shadow: none;
+  color: var(--paper);
+  font-family: var(--font);
+  font-size: var(--t-hud-ctrl-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-hud-ctrl-lh);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 90ms ease, filter 120ms ease, background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.v2-hw-btn:hover,
+.v2-hw-btn:focus-visible {
+  background: color-mix(in srgb, var(--arcade-bezel-top) 82%, transparent);
+  border-color: var(--arcade-amber);
+  color: var(--surface);
+  outline: none;
+}
+
+.v2-hw-btn:active {
+  transform: translateY(1px);
+}
+
+.v2-hw-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+  transform: none;
+}
+
+.v2-hw-btn.is-tv {
+  padding-left: 9px;
+  border: 2px solid var(--arcade-ink);
+  background: linear-gradient(180deg, var(--arcade-tv-glass-hi) 0%, var(--arcade-tv-glass-mid) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--arcade-emerald) 38%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--arcade-emerald) 55%, transparent),
+    0 3px 0 var(--arcade-ink);
+  color: var(--surface);
+}
+
+.v2-hw-btn.is-tv:hover,
+.v2-hw-btn.is-tv:focus-visible {
+  filter: brightness(1.12);
+  border-color: var(--arcade-amber);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--arcade-emerald) 46%, transparent),
+    inset 0 0 0 1.5px var(--arcade-amber),
+    0 3px 0 var(--arcade-ink);
+}
+
+.v2-hw-btn.is-tv:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--arcade-ink) 64%, transparent),
+    0 1px 0 var(--arcade-ink);
+}
+
+.v2-hw-mini-avatar {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1.5px solid var(--arcade-ink);
+  background: var(--arcade-glass);
+}
+
+/* Tactile 3D crimson / cobalt arcade push-button matching the cabinet deck */
+.v2-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-width: clamp(188px, 13vw, 240px);
+  min-height: clamp(56px, 3.7vw, 72px);
+  padding: 12px 30px;
+  border-radius: 7px;
+  border: 3px solid var(--arcade-ink);
+  background: linear-gradient(180deg, var(--arcade-crimson-hi) 0%, var(--arcade-crimson) 48%, var(--arcade-crimson-lo) 100%);
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, var(--surface) 40%, transparent),
+    inset 0 -3px 0 color-mix(in srgb, var(--arcade-ink) 38%, transparent),
+    0 5px 0 var(--arcade-ink),
+    0 10px 26px color-mix(in srgb, var(--arcade-crimson) 52%, transparent);
+  color: var(--surface);
+  font-family: var(--font);
+  font-size: var(--t-hud-play-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-hud-play-lh);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 90ms ease, filter 120ms ease, box-shadow 120ms ease;
+}
+
+.v2-play-btn.is-cobalt {
+  background: linear-gradient(180deg, var(--arcade-cobalt-hi) 0%, var(--arcade-cobalt-lo) 100%);
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, var(--surface) 40%, transparent),
+    inset 0 -3px 0 color-mix(in srgb, var(--arcade-ink) 38%, transparent),
+    0 5px 0 var(--arcade-ink),
+    0 10px 26px color-mix(in srgb, var(--arcade-cobalt-hi) 52%, transparent);
+}
+
+.v2-play-btn.is-compact {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-width: 2px;
+  font-size: var(--t-tv-ctrl-size);
+  line-height: var(--t-tv-ctrl-lh);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 34%, transparent),
+    0 3px 0 var(--arcade-ink);
+}
+
+.v2-play-btn:hover,
+.v2-play-btn:focus-visible {
+  filter: brightness(1.1);
+  outline: 2.5px solid var(--arcade-amber);
+  outline-offset: 2px;
+}
+
+.v2-play-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--arcade-ink) 50%, transparent),
+    0 1px 0 var(--arcade-ink);
+}
+
+.v2-subactions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.v2-desktop-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--arcade-amber) 18%, var(--arcade-ink));
+  border: 1.5px solid color-mix(in srgb, var(--arcade-amber) 72%, var(--arcade-ink));
+  color: var(--paper);
+  font-size: var(--t-arcade-micro-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-micro-lh);
+  white-space: nowrap;
+}
+
+.v2-contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+/* De-boxed clean high-contrast creator contact telemetry (zero redundant box chrome) */
+.v2-discord-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted-on-ink);
+  font-size: var(--t-hud-ctrl-size);
+  line-height: var(--t-hud-ctrl-lh);
+  text-shadow: 0 1px 10px var(--arcade-ink);
+}
+
+.v2-discord-handle {
+  user-select: text;
+  font-weight: var(--w-bold);
+  color: var(--surface);
+}
+
+.v2-quiet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  margin-left: -10px;
+  border-radius: 5px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--action-on-ink);
+  font-family: var(--font);
+  font-size: var(--t-hud-ctrl-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-hud-ctrl-lh);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  text-shadow: 0 1px 10px var(--arcade-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 90ms ease;
+}
+
+.v2-subactions .v2-quiet-btn,
+.v2-tv-subactions .v2-quiet-btn {
+  margin-left: 0;
+}
+
+.v2-quiet-btn:hover,
+.v2-quiet-btn:focus-visible {
+  background: color-mix(in srgb, var(--arcade-bezel-top) 78%, transparent);
+  border-color: var(--arcade-amber);
+  color: var(--surface);
+  text-decoration: none;
+  outline: none;
+}
+
+.v2-quiet-btn:active {
+  transform: translateY(1px);
+}
+
+/* =========================================================================
+   9. 100% IN-CRT NATIVE-DPI GAME HUD (STRICTLY CLIPPED TO #cut0-hud..#cut4-hud)
+   Transparent on desktop so the single live cabinet <video> shines straight through!
+   ========================================================================= */
+.v2-crt-hud {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  pointer-events: auto;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.v2-crt-hud.is-visible {
+  opacity: 1;
+}
+
+/* Hidden on desktop so single live cabinet <video> renders with zero duplicate decoding */
+.v2-crt-hud-media {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.v2-crt-hud-poster,
+.v2-crt-hud-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+}
+
+.v2-crt-hud-poster { z-index: 1; opacity: 1; }
+.v2-crt-hud-video { z-index: 2; opacity: 0; transition: opacity 180ms ease; }
+.v2-crt-hud-video.is-ready { opacity: 1; }
+
+/* Compact top telemetry bar clearing curved CRT top rim — de-boxed, >=44px targets */
+.v2-crt-hud-top {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3.2% 6.4% 1.6%;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--arcade-ink) 88%, transparent) 0%,
+    color-mix(in srgb, var(--arcade-ink) 46%, transparent) 66%,
+    transparent 100%
+  );
+}
+
+.v2-crt-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--paper);
+  font-size: var(--t-hud-ctrl-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-hud-ctrl-lh);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px var(--arcade-ink);
+}
+
+.v2-crt-hud-top-actions,
+.v2-tv-hud-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Recessed industrial side pan brackets (< / >) */
+.v2-pan-btn {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 50px;
+  height: 70px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 2.5px solid var(--arcade-ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--arcade-bezel-top) 90%, transparent) 0%, color-mix(in srgb, var(--arcade-bezel-bot) 94%, transparent) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--arcade-bezel-hi) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--arcade-bezel-border) 56%, transparent),
+    0 3px 0 var(--arcade-ink);
+  color: var(--surface);
+  cursor: pointer;
+  transition: filter 120ms ease, box-shadow 120ms ease, transform 90ms ease;
+}
+
+.v2-pan-btn.is-prev { left: 4.2%; }
+.v2-pan-btn.is-next { right: 4.2%; }
+
+.v2-pan-btn:hover,
+.v2-pan-btn:focus-visible {
+  filter: brightness(1.16);
+  box-shadow:
+    inset 0 0 0 2px var(--arcade-amber),
+    0 3px 0 var(--arcade-ink);
+  outline: none;
+}
+
+.v2-pan-btn:active {
+  transform: translateY(calc(-50% + 2px));
+}
+
+/* Smooth AAA bottom gradient scrim (>=10:1 contrast) leaving upper ~55-62% open for gameplay */
+.v2-crt-hud-scrim {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 4.6% 6.4% 4.0%;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--arcade-glass) 97%, transparent) 0%,
+    color-mix(in srgb, var(--arcade-glass) 93%, transparent) 58%,
+    color-mix(in srgb, var(--arcade-glass) 76%, transparent) 78%,
+    color-mix(in srgb, var(--arcade-glass) 30%, transparent) 92%,
+    transparent 100%
+  );
+}
+
+/* Lower-row 4:3 CRTs (slots 03-05, 374x281) — enlarged legibility + Mali/Nell curved arm clearance */
+.v2-crt-hud[data-slot-index="2"] .v2-crt-hud-top,
+.v2-crt-hud[data-slot-index="3"] .v2-crt-hud-top,
+.v2-crt-hud[data-slot-index="4"] .v2-crt-hud-top {
+  padding: 4.2% 10.5% 1.4%;
+  gap: 8px;
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-hw-btn,
+.v2-crt-hud[data-slot-index="3"] .v2-hw-btn,
+.v2-crt-hud[data-slot-index="4"] .v2-hw-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-hw-btn.is-tv,
+.v2-crt-hud[data-slot-index="3"] .v2-hw-btn.is-tv,
+.v2-crt-hud[data-slot-index="4"] .v2-hw-btn.is-tv {
+  padding-left: 8px;
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-pan-btn,
+.v2-crt-hud[data-slot-index="3"] .v2-pan-btn,
+.v2-crt-hud[data-slot-index="4"] .v2-pan-btn {
+  width: 46px;
+  height: 62px;
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-crt-hud-scrim,
+.v2-crt-hud[data-slot-index="3"] .v2-crt-hud-scrim,
+.v2-crt-hud[data-slot-index="4"] .v2-crt-hud-scrim {
+  gap: 18px;
+  padding: 4.4% 7% 4.8%;
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-crt-hud-scrim {
+  padding-left: 13.5%;
+}
+
+.v2-crt-hud[data-slot-index="4"] .v2-crt-hud-scrim {
+  padding-right: 13.5%;
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-crt-hud-title,
+.v2-crt-hud[data-slot-index="3"] .v2-crt-hud-title,
+.v2-crt-hud[data-slot-index="4"] .v2-crt-hud-title {
+  font-size: var(--t-lower-hud-title-size);
+  line-height: var(--t-lower-hud-title-lh);
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-crt-hud-verdict,
+.v2-crt-hud[data-slot-index="3"] .v2-crt-hud-verdict,
+.v2-crt-hud[data-slot-index="4"] .v2-crt-hud-verdict {
+  font-size: var(--t-lower-hud-verdict-size);
+  line-height: var(--t-lower-hud-verdict-lh);
+}
+
+.v2-crt-hud[data-slot-index="2"] .v2-play-btn,
+.v2-crt-hud[data-slot-index="3"] .v2-play-btn,
+.v2-crt-hud[data-slot-index="4"] .v2-play-btn {
+  min-width: clamp(172px, 11.5vw, 224px);
+  min-height: clamp(54px, 3.55vw, 68px);
+  padding: 10px 24px;
+}
+
+.v2-crt-hud-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.v2-crt-hud-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.v2-crt-hud-title {
+  margin: 0;
+  font-size: var(--t-hud-title-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-hud-title-lh);
+  color: var(--surface);
+  text-shadow: 0 2px 16px var(--arcade-ink);
+}
+
+.v2-crt-hud-byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.v2-crt-hud-creator,
+.v2-crt-hud-credit {
+  font-size: var(--t-hud-creator-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-hud-creator-lh);
+  color: var(--action-on-ink);
+  text-shadow: 0 1px 10px var(--arcade-ink);
+}
+
+.v2-crt-hud-tech {
+  font-size: var(--t-hud-tech-size);
+  font-weight: var(--w-regular);
+  line-height: var(--t-hud-tech-lh);
+  color: var(--muted-on-ink);
+  text-shadow: 0 1px 10px var(--arcade-ink);
+}
+
+.v2-crt-hud-tech:not(:empty)::before {
+  content: "·";
+  margin-right: 12px;
+  opacity: 0.65;
+}
+
+.v2-crt-hud-verdict {
+  margin: 0;
+  max-width: 66ch;
+  display: block;
+  overflow: visible;
+  font-size: var(--t-hud-verdict-size);
+  line-height: var(--t-hud-verdict-lh);
+  color: var(--paper);
+  text-shadow: 0 2px 12px var(--arcade-ink);
+}
+
+.v2-crt-hud-cta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* =========================================================================
+   10. 100% IN-TV STUDIO BROADCAST HUD (STRICTLY INSIDE #cutTv-hud)
+   Safe percentage insets clear #cutTv's sloped top-right & bottom curves at all sizes!
+   ========================================================================= */
+.v2-tv-hud {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  pointer-events: auto;
+  background: radial-gradient(ellipse at 50% 28%, var(--arcade-tv-glass-hi) 0%, var(--arcade-tv-glass-mid) 56%, var(--arcade-tv-glass-lo) 100%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.v2-tv-hud.is-visible {
+  opacity: 1;
+}
+
+.v2-tv-hud-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    color-mix(in srgb, var(--arcade-ink) 22%, transparent) 3px,
+    color-mix(in srgb, var(--arcade-ink) 22%, transparent) 4px
+  );
+}
+
+.v2-tv-hud-static {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--surface) 56%, transparent) 0px,
+    color-mix(in srgb, var(--arcade-emerald) 38%, transparent) 2px,
+    color-mix(in srgb, var(--arcade-ink) 82%, transparent) 4px
+  );
+  transition: opacity 90ms ease;
+}
+
+.v2-tv-hud.is-tuning .v2-tv-hud-static {
+  opacity: 0.74;
+}
+
+.v2-tv-hud-top,
+.v2-tv-hud-foot {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+/* Clears #cutTv sloped top-right curve (y=281..296) cleanly with 3 channels (CH 01-03) + Share + Back */
+.v2-tv-hud-top {
+  padding: 5.2% 8.2% 0.8% 7.4%;
+  border-bottom: 1px solid color-mix(in srgb, var(--arcade-emerald) 20%, transparent);
+  background: color-mix(in srgb, var(--arcade-ink) 34%, transparent);
+}
+
+.v2-tv-hud-foot {
+  padding: 0.8% 7.4% 4.6%;
+  border-top: 1px solid color-mix(in srgb, var(--arcade-emerald) 20%, transparent);
+  background: color-mix(in srgb, var(--arcade-ink) 48%, transparent);
+}
+
+.v2-tv-hud .v2-hw-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: var(--t-tv-ctrl-size);
+  line-height: var(--t-tv-ctrl-lh);
+}
+
+.v2-tv-hud .v2-play-btn.is-compact {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: var(--t-tv-ctrl-size);
+  line-height: var(--t-tv-ctrl-lh);
+}
+
+.v2-tv-hud .v2-discord-plate,
+.v2-tv-hud .v2-quiet-btn {
+  min-height: 36px;
+  font-size: var(--t-tv-ctrl-size);
+  line-height: var(--t-tv-ctrl-lh);
+}
+
+.v2-tv-hud .v2-quiet-btn {
+  min-width: 44px;
+  padding: 0 8px;
+  margin-left: -8px;
+}
+
+/* Mechanical CH 01 / CH 02 / CH 03 broadcast switches */
+.v2-tv-channels {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.v2-tv-ch-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--arcade-bezel-hi) 24%, transparent);
+  background: color-mix(in srgb, var(--arcade-ink) 56%, transparent);
+  box-shadow: none;
+  color: var(--muted-on-ink);
+  font-family: var(--font);
+  font-size: var(--t-tv-ctrl-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-tv-ctrl-lh);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 110ms ease, background 110ms ease, color 110ms ease, border-color 110ms ease;
+}
+
+.v2-tv-ch-btn[aria-selected="true"] {
+  border: 2px solid var(--arcade-ink);
+  background: linear-gradient(180deg, var(--arcade-crimson-hi) 0%, var(--arcade-crimson-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 38%, transparent),
+    0 0 10px color-mix(in srgb, var(--arcade-crimson) 55%, transparent),
+    0 2px 0 var(--arcade-ink);
+  color: var(--surface);
+}
+
+.v2-tv-ch-btn:hover,
+.v2-tv-ch-btn:focus-visible {
+  color: var(--surface);
+  border-color: var(--arcade-amber);
+  outline: 2px solid var(--arcade-amber);
+  outline-offset: 1px;
+}
+
+.v2-tv-hud-body {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 8% 6px;
+}
+
+.v2-tv-guest-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.v2-tv-avatar {
+  flex: 0 0 clamp(52px, 3.6vw, 72px);
+  width: clamp(52px, 3.6vw, 72px);
+  height: clamp(52px, 3.6vw, 72px);
+  border-radius: 6px;
+  object-fit: cover;
+  border: 2px solid var(--arcade-ink);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--arcade-emerald) 64%, transparent),
+    0 4px 12px color-mix(in srgb, var(--arcade-ink) 74%, transparent);
+  background: var(--arcade-ink);
+}
+
+.v2-tv-guest-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.v2-tv-guest-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* De-boxed tabular channel label (no redundant micro-border box) */
+.v2-tv-ch {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--t-tv-game-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-tv-game-lh);
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+}
+
+.v2-tv-ch::after {
+  content: "·";
+  margin-left: 8px;
+  opacity: 0.55;
+}
+
+.v2-tv-game-name {
+  font-size: var(--t-tv-game-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-tv-game-lh);
+  color: var(--action-on-ink);
+}
+
+.v2-tv-creator-name {
+  margin: 0;
+  font-size: var(--t-tv-creator-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-tv-creator-lh);
+  color: var(--surface);
+}
+
+/* Portrait-focused studio tagline (hidden on desktop glass so all 9 Q&A beats stay 0px overflow) */
+.v2-tv-prompt {
+  display: none;
+  margin: 0;
+  padding: 7px 11px;
+  border-left: 3px solid var(--arcade-crimson-hi);
+  background: color-mix(in srgb, var(--surface) 6%, transparent);
+  border-radius: 0 4px 4px 0;
+  font-size: var(--t-arcade-ui-size);
+  line-height: var(--t-arcade-ui-lh);
+  color: var(--paper);
+}
+
+/* Clean de-boxed 3-beat Q&A teleprompter chamber (phosphor left accent rail only) */
+.v2-tv-qa {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 14px;
+  border-radius: 0 5px 5px 0;
+  background: color-mix(in srgb, var(--arcade-tv-glass-lo) 64%, transparent);
+  border: 0;
+  border-left: 3px solid var(--arcade-emerald);
+  box-shadow: none;
+}
+
+.v2-tv-beat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v2-tv-beat-done {
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--arcade-emerald) 55%, var(--arcade-ink));
+  background: color-mix(in srgb, var(--arcade-emerald) 18%, var(--arcade-ink));
+  font-size: var(--t-arcade-micro-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-micro-lh);
+  color: var(--surface);
+}
+
+.v2-tv-q {
+  margin: 0;
+  font-size: var(--t-tv-q-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-tv-q-lh);
+  color: var(--action-on-ink);
+}
+
+.v2-tv-a {
+  margin: 0;
+  font-size: var(--t-tv-a-size);
+  line-height: var(--t-tv-a-lh);
+  color: var(--paper);
+}
+
+/* Numbered 3-beat progress indicators (1 · 2 · 3) */
+.v2-tv-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.v2-tv-dot {
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--arcade-emerald) 38%, transparent);
+  background: color-mix(in srgb, var(--arcade-ink) 58%, transparent);
+  color: var(--muted-on-ink);
+  font-family: var(--font);
+  font-size: var(--t-tv-ctrl-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-tv-ctrl-lh);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.v2-tv-dot[aria-current="step"] {
+  background: var(--arcade-emerald);
+  border-color: var(--arcade-ink);
+  color: var(--ink);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--arcade-emerald) 55%, transparent);
+}
+
+.v2-tv-dot:hover,
+.v2-tv-dot:focus-visible {
+  border-color: var(--arcade-amber);
+  outline: none;
+}
+
+.v2-tv-q-nav,
+.v2-tv-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v2-tv-subactions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v2-counter {
+  font-size: var(--t-arcade-meta-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-meta-lh);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-on-ink);
+}
+
+/* Clickable wooden TV rotary knobs positioned dynamically over the zoomed illustration */
+.v2-tv-knob-hit {
+  position: absolute;
+  z-index: 12;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--arcade-amber) 34%, transparent);
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 90ms ease;
+}
+
+.v2-tv-knob-hit:hover,
+.v2-tv-knob-hit:focus-visible {
+  border-style: solid;
+  border-color: var(--arcade-amber);
+  background: color-mix(in srgb, var(--arcade-amber) 18%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--arcade-amber) 54%, transparent);
+  outline: none;
+}
+
+.v2-tv-knob-hit:active {
+  transform: scale(0.92) rotate(18deg);
+}
+
+/* =========================================================================
+   11. STUDY B — CHARACTER-BRANDED HAND-INKED COMIC SPEECH PLATES
+   Mali (crimson ribbon), Nell (riveted drafting + CAD), CI (ceramic visor HUD)
+   Zero full-screen dimmed modals; spring-from-tail comic motion; 100% token-driven
+   ========================================================================= */
+.v2-speech-balloon {
+  position: absolute;
+  z-index: 15;
+  width: min(516px, calc(100vw - 32px));
+  padding: 26px 32px 30px 76px;
+  border: 0;
+  border-radius: 0;
+  background: url("/arcade/assets/v2/dialog-frame-mali.webp") 0 0 / 100% 100% no-repeat;
+  color: var(--ink);
+  pointer-events: auto;
+  transform-origin: 4% 88%;
+  filter:
+    drop-shadow(5px 6px 0 var(--arcade-ink))
+    drop-shadow(0 16px 32px color-mix(in srgb, var(--arcade-ink) 56%, transparent));
+  animation: v2ComicSpringIn 200ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+.v2-speech-balloon.is-closing {
+  animation: v2ComicSpringOut 140ms ease-in both;
+  pointer-events: none;
+}
+
+.v2-speech-balloon.is-mali {
+  width: min(516px, calc(100vw - 32px));
+  padding: 26px 32px 30px 76px;
+  background-image: url("/arcade/assets/v2/dialog-frame-mali.webp");
+  transform-origin: 4% 88%;
+}
+
+.v2-speech-balloon.is-nell {
+  width: min(544px, calc(100vw - 32px));
+  padding: 26px 70px 32px 36px;
+  background-image: url("/arcade/assets/v2/dialog-frame-nell.webp");
+  transform-origin: 96% 88%;
+}
+
+.v2-speech-balloon.is-ci {
+  width: min(472px, calc(100vw - 32px));
+  padding: 5px 26px 26px 58px;
+  background-image: url("/arcade/assets/v2/dialog-frame-ci.webp");
+  transform-origin: 4% 12%;
+}
+
+@keyframes v2ComicSpringIn {
+  0% { opacity: 0; transform: scale(0.76); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes v2ComicSpringOut {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.84); }
+}
+
+/* Hand-inked curved/angled tails live inside dialog-frame-{mali,nell,ci}.webp */
+.v2-balloon-tail {
+  display: none;
+}
+
+/* Overlapping hand-inked Nano Banana emblem — consistent top-LEFT on all 3 cast */
+.v2-balloon-emblem {
+  position: absolute;
+  top: -22px;
+  left: 30px;
+  width: 70px;
+  height: 70px;
+  z-index: 4;
+  pointer-events: none;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url("/arcade/assets/v2/emblem-mali.webp");
+  filter: drop-shadow(3px 4px 0 var(--arcade-ink));
+}
+
+.v2-speech-balloon.is-nell .v2-balloon-emblem {
+  top: -22px;
+  left: 10px;
+  width: 72px;
+  height: 72px;
+  background-image: url("/arcade/assets/v2/emblem-nell.webp");
+}
+
+.v2-speech-balloon.is-ci .v2-balloon-emblem {
+  top: -18px;
+  left: 20px;
+  width: 66px;
+  height: 66px;
+  background-image: url("/arcade/assets/v2/emblem-ci.webp");
+}
+
+.v2-balloon-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-left: 34px;
+}
+
+.v2-speech-balloon.is-nell .v2-balloon-head {
+  padding-left: 54px;
+}
+
+.v2-speech-balloon.is-ci .v2-balloon-head {
+  min-height: 24px;
+  padding-left: 38px;
+  margin-bottom: 22px;
+}
+
+.v2-balloon-who-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.v2-balloon-badge {
+  flex: 0 0 auto;
+  padding: 3px 14px;
+  border-radius: 5px;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(180deg, var(--arcade-crimson-hi) 0%, var(--arcade-crimson-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 36%, transparent),
+    3px 3px 0 var(--ink);
+  color: var(--surface);
+  font-size: var(--t-dialog-name-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-dialog-name-lh);
+}
+
+.v2-speech-balloon.is-nell .v2-balloon-badge {
+  background: linear-gradient(180deg, var(--arcade-cobalt-hi) 0%, var(--arcade-cobalt-lo) 100%);
+}
+
+.v2-speech-balloon.is-ci .v2-balloon-badge {
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--t-dialog-cad-title-size);
+  line-height: var(--t-ac-toast-lh);
+  color: var(--surface);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--arcade-cad) 70%, transparent);
+}
+
+/* Remove tiny category subtitles completely — character nameplate owns the header */
+.v2-balloon-sub {
+  display: none !important;
+}
+
+/* Subtle cyan phosphor voice equalizer inside CI's glossy visor header bar */
+.v2-ci-voice-eq {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.v2-speech-balloon.is-ci .v2-ci-voice-eq {
+  display: inline-flex;
+}
+
+.v2-ci-voice-eq span {
+  width: 3px;
+  height: 45%;
+  border-radius: 1px;
+  background: var(--arcade-cad);
+  box-shadow: 0 0 6px var(--arcade-cad);
+  transform-origin: bottom center;
+  animation: v2CiEqIdle 1.2s ease-in-out infinite alternate;
+}
+
+.v2-ci-voice-eq span:nth-child(2) { height: 85%; animation-delay: 0.14s; }
+.v2-ci-voice-eq span:nth-child(3) { height: 100%; animation-delay: 0.28s; }
+.v2-ci-voice-eq span:nth-child(4) { height: 62%; animation-delay: 0.42s; }
+
+.v2-speech-balloon.is-ci.is-typing .v2-ci-voice-eq span {
+  animation-duration: 0.28s;
+}
+
+@keyframes v2CiEqIdle {
+  0% { transform: scaleY(0.28); opacity: 0.65; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+.v2-balloon-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 2.5px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-arcade-card-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-ac-toast-lh);
+  cursor: pointer;
+  transition: background-color 110ms ease, color 110ms ease, transform 90ms ease;
+}
+
+.v2-speech-balloon.is-ci .v2-balloon-close {
+  width: 26px;
+  height: 26px;
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--arcade-cad) 64%, var(--arcade-ink));
+  background: color-mix(in srgb, var(--arcade-ink) 88%, var(--arcade-bezel-top));
+  box-shadow: none;
+  color: var(--surface);
+  font-size: var(--t-arcade-body-size);
+}
+
+.v2-balloon-close:hover,
+.v2-balloon-close:focus-visible {
+  background: var(--ink);
+  color: var(--surface);
+  outline: 2px solid var(--arcade-amber);
+  outline-offset: 1px;
+}
+
+.v2-balloon-close:active {
+  transform: translateY(1px);
+}
+
+/* Punchy 21px dialogue voice copy + progressive typing caret */
+.v2-balloon-line {
+  margin: 0 0 15px;
+  min-height: 2.75em;
+  font-size: var(--t-dialog-body-size);
+  font-weight: var(--w-regular);
+  line-height: var(--t-dialog-body-lh);
+  color: var(--ink);
+}
+
+.v2-balloon-line.is-typing,
+.v2-speech-balloon.is-typing .v2-balloon-line {
+  cursor: pointer;
+}
+
+.v2-balloon-line.is-typing::after,
+.v2-speech-balloon.is-typing .v2-balloon-line::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.96em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: var(--ink);
+  animation: v2CaretBlink 520ms steps(2, start) infinite;
+}
+
+.v2-speech-balloon.is-ci .v2-balloon-line.is-typing::after,
+.v2-speech-balloon.is-ci.is-typing .v2-balloon-line::after {
+  background: var(--arcade-cobalt-lo);
+}
+
+@keyframes v2CaretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Nell's CAD Craft Bench technical phosphor monitor (softened 7% CAD grid + upscaled copy) */
+.v2-cad-bench {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 2.5px solid var(--ink);
+  background:
+    repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 21px,
+      color-mix(in srgb, var(--arcade-cad) 7%, transparent) 21px,
+      color-mix(in srgb, var(--arcade-cad) 7%, transparent) 22px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 21px,
+      color-mix(in srgb, var(--arcade-cad) 7%, transparent) 21px,
+      color-mix(in srgb, var(--arcade-cad) 7%, transparent) 22px
+    ),
+    radial-gradient(ellipse at 25% 20%, var(--arcade-wb-hi) 0%, var(--arcade-wb-mid) 68%, var(--arcade-wb-lo) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--arcade-cad) 44%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--arcade-cad) 8%, transparent);
+  color: var(--paper);
+}
+
+.v2-cad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--arcade-cad) 26%, transparent);
+}
+
+.v2-cad-label,
+.v2-cad-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--t-arcade-ui-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-ui-lh);
+  color: var(--paper);
+}
+
+.v2-cad-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--arcade-cad);
+  box-shadow: 0 0 9px var(--arcade-cad);
+}
+
+.v2-cad-slot {
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--arcade-cad) 46%, transparent);
+  background: color-mix(in srgb, var(--arcade-cad) 14%, var(--arcade-ink));
+  font-size: var(--t-arcade-meta-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-meta-lh);
+  font-variant-numeric: tabular-nums;
+  color: var(--surface);
+}
+
+.v2-cad-title {
+  display: block;
+  margin-bottom: 5px;
+  font-size: var(--t-dialog-cad-title-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-dialog-cad-title-lh);
+  color: var(--surface);
+}
+
+.v2-cad-desc {
+  margin: 0;
+  font-size: var(--t-dialog-cad-desc-size);
+  line-height: var(--t-dialog-cad-desc-lh);
+  color: var(--paper);
+}
+
+.v2-balloon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.v2-balloon-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 2.5px solid var(--ink);
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 44%, transparent),
+    0 3px 0 var(--ink);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-dialog-btn-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-dialog-btn-lh);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 90ms ease, filter 110ms ease, background-color 110ms ease, color 110ms ease, box-shadow 90ms ease;
+}
+
+.v2-balloon-btn.is-primary {
+  background: linear-gradient(180deg, var(--arcade-crimson-hi) 0%, var(--arcade-crimson-lo) 100%);
+  box-shadow:
+    inset 0 1.5px 0 color-mix(in srgb, var(--surface) 36%, transparent),
+    0 3px 0 var(--ink);
+  color: var(--surface);
+}
+
+.v2-speech-balloon.is-nell .v2-balloon-btn.is-primary {
+  background: linear-gradient(180deg, var(--arcade-cobalt-hi) 0%, var(--arcade-cobalt-lo) 100%);
+}
+
+.v2-speech-balloon.is-ci .v2-balloon-btn.is-primary {
+  background: linear-gradient(180deg, var(--arcade-cobalt-hi) 0%, var(--arcade-cobalt-lo) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--arcade-emerald) 60%, transparent),
+    0 3px 0 var(--ink);
+}
+
+.v2-balloon-btn:hover,
+.v2-balloon-btn:focus-visible {
+  filter: brightness(1.09);
+  outline: 2.5px solid var(--arcade-amber);
+  outline-offset: 2px;
+}
+
+.v2-balloon-btn:not(.is-primary):hover,
+.v2-balloon-btn:not(.is-primary):focus-visible {
+  background: var(--arcade-bezel-bot);
+  color: var(--surface);
+}
+
+.v2-balloon-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+/* =========================================================================
+   12. NON-BLOCKING MALI RETURN WHISPER (MATCHING HAND-INKED STUDY B LANGUAGE)
+   ========================================================================= */
+.v2-return-whisper {
+  position: absolute;
+  left: 24px;
+  bottom: auto;
+  z-index: 18;
+  width: min(404px, calc(100vw - 32px));
+  padding: 20px 26px 24px 62px;
+  border: 0;
+  border-radius: 0;
+  background: url("/arcade/assets/v2/dialog-frame-mali.webp") 0 0 / 100% 100% no-repeat;
+  color: var(--ink);
+  pointer-events: auto;
+  transform-origin: 4% 88%;
+  filter:
+    drop-shadow(4px 5px 0 var(--arcade-ink))
+    drop-shadow(0 14px 28px color-mix(in srgb, var(--arcade-ink) 56%, transparent));
+  animation: v2ComicSpringIn 200ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+.v2-return-whisper::after {
+  display: none;
+}
+
+.v2-whisper-emblem {
+  position: absolute;
+  top: -16px;
+  left: 22px;
+  width: 54px;
+  height: 54px;
+  z-index: 4;
+  pointer-events: none;
+  background: url("/arcade/assets/v2/emblem-mali.webp") center / contain no-repeat;
+  filter: drop-shadow(2px 3px 0 var(--arcade-ink));
+}
+
+.v2-whisper-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 26px;
+  margin-bottom: 8px;
+}
+
+.v2-whisper-head .v2-balloon-badge {
+  padding: 2px 11px;
+  font-size: var(--t-arcade-card-size);
+  line-height: var(--t-arcade-card-lh);
+}
+
+.v2-whisper-text {
+  margin: 0 0 12px;
+  font-size: var(--t-whisper-body-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-whisper-body-lh);
+  color: var(--ink);
+}
+
+.v2-return-whisper .v2-balloon-btn {
+  width: 100%;
+}
+
+/* =========================================================================
+   13. HARDWARE TOAST & MANUAL COPY FALLBACK
+   ========================================================================= */
+.v2-toast {
+  position: fixed;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  z-index: 240;
+  height: 28px;
+  max-width: min(48vw, 420px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border-radius: 3px;
+  background: var(--arcade-ink);
+  border: 1.5px solid var(--arcade-amber);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--arcade-ink) 78%, transparent);
+  color: var(--surface);
+  font-size: var(--t-arcade-meta-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-ac-toast-lh);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.v2-copy-fallback {
+  position: fixed;
+  top: 40px;
+  right: 16px;
+  z-index: 250;
+  width: min(360px, calc(100vw - 24px));
+  padding: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--arcade-bezel-top) 0%, var(--arcade-ink) 100%);
+  border: 2.5px solid var(--arcade-amber);
+  box-shadow: 5px 5px 0 var(--arcade-ink), 0 18px 42px color-mix(in srgb, var(--arcade-ink) 80%, transparent);
+  color: var(--paper);
+}
+
+.v2-copy-fallback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.v2-copy-fallback-hint {
+  font-size: var(--t-arcade-meta-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-meta-lh);
+  color: var(--paper);
+}
+
+.v2-copy-fallback-close {
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 4px;
+  border: 1.5px solid var(--arcade-bezel-border);
+  background: var(--arcade-bezel-bot);
+  color: var(--surface);
+  font-family: var(--font);
+  font-size: var(--t-arcade-body-size);
+  font-weight: var(--w-bold);
+  line-height: var(--t-arcade-ui-lh);
+  cursor: pointer;
+}
+
+.v2-copy-fallback-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1.5px solid var(--arcade-bezel-border);
+  background: var(--arcade-glass);
+  color: var(--surface);
+  font-family: var(--font);
+  font-size: var(--t-arcade-meta-size);
+  line-height: var(--t-arcade-meta-lh);
+  user-select: text;
+}
+
+.v2-noscript-list {
+  max-width: 680px;
+  margin: 24px auto;
+  padding: 18px 20px;
+  border-radius: 6px;
+  background: var(--arcade-bezel-bot);
+  border: 2px solid var(--arcade-bezel-border);
+  color: var(--paper);
+  font-size: var(--t-arcade-body-size);
+  line-height: var(--t-arcade-body-lh);
+}
+
+.v2-noscript-list a {
+  color: var(--action-on-ink);
+}
+
+/* =========================================================================
+   14. COMPACT DESKTOP / TABLET LANDSCAPE & MOBILE LANDSCAPE TUNING
+   (1366x768, 1280x720, 1024x768 & 844x390 — zero clipping, 0px TV overflow!)
+   ========================================================================= */
+@media (max-width: 1120px) and (min-aspect-ratio: 11/10) {
+  .v2-crt-hud-top {
+    padding: 3.4% 6.8% 1.2%;
+  }
+
+  .v2-crt-hud .v2-hw-btn,
+  .v2-crt-hud .v2-quiet-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 11px;
+  }
+
+  .v2-crt-hud .v2-quiet-btn {
+    margin-left: -11px;
+  }
+
+  .v2-hw-mini-avatar {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+  }
+
+  .v2-pan-btn {
+    width: 44px;
+    height: 58px;
+  }
+
+  .v2-crt-hud-scrim {
+    gap: 16px;
+    padding: 3.4% 6.8% 3.8%;
+  }
+
+  .v2-crt-hud-title {
+    font-size: var(--t-lower-hud-title-size);
+    line-height: var(--t-lower-hud-title-lh);
+  }
+
+  .v2-crt-hud-creator,
+  .v2-crt-hud-credit {
+    font-size: var(--t-arcade-card-size);
+    line-height: var(--t-arcade-card-lh);
+  }
+
+  .v2-crt-hud-tech {
+    font-size: var(--t-arcade-body-size);
+    line-height: var(--t-arcade-body-lh);
+  }
+
+  .v2-crt-hud-verdict {
+    font-size: var(--t-lower-hud-verdict-size);
+    line-height: var(--t-lower-hud-verdict-lh);
+  }
+
+  .v2-play-btn {
+    min-width: 164px;
+    min-height: 52px;
+    padding: 9px 22px;
+  }
+}
+
+/* 1366x768, 1024x768 & 1280x720 laptop heights — guarantees 0px overflow across all 9/9 Founder TV Q&A beats */
+@media (max-height: 780px) and (min-height: 521px) and (min-aspect-ratio: 11/10) {
+  .v2-tv-hud-top {
+    padding: 5.4% 8.2% 0.6% 7.4%;
+    gap: 5px;
+  }
+
+  .v2-tv-hud-body {
+    gap: 5px;
+    padding: 4px 7.6% 4px;
+  }
+
+  .v2-tv-hud-foot {
+    padding: 0.6% 7.4% 4.8%;
+    gap: 5px;
+  }
+
+  .v2-tv-hud .v2-hw-btn,
+  .v2-tv-ch-btn,
+  .v2-tv-hud .v2-play-btn.is-compact {
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: var(--t-tv-ctrl-compact-size);
+    line-height: var(--t-tv-ctrl-compact-lh);
+  }
+
+  .v2-tv-hud .v2-discord-plate,
+  .v2-tv-hud .v2-quiet-btn {
+    min-height: 28px;
+    font-size: var(--t-tv-ctrl-compact-size);
+    line-height: var(--t-tv-ctrl-compact-lh);
+  }
+
+  .v2-tv-avatar {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .v2-tv-ch,
+  .v2-tv-game-name {
+    font-size: var(--t-arcade-body-size);
+    line-height: var(--t-arcade-ui-lh);
+  }
+
+  .v2-tv-creator-name {
+    font-size: var(--t-tv-creator-compact-size);
+    line-height: var(--t-tv-creator-compact-lh);
+  }
+
+  .v2-tv-qa {
+    padding: 7px 11px;
+    gap: 4px;
+  }
+
+  .v2-tv-q {
+    font-size: var(--t-tv-q-compact-size);
+    line-height: var(--t-tv-q-compact-lh);
+  }
+
+  .v2-tv-a {
+    font-size: var(--t-tv-a-compact-size);
+    line-height: var(--t-tv-a-compact-lh);
+  }
+
+  .v2-tv-dot {
+    width: 30px;
+    height: 28px;
+    font-size: var(--t-tv-ctrl-compact-size);
+    line-height: var(--t-tv-ctrl-compact-lh);
+  }
+}
+
+/* 1280x720 compact laptop height — extra vertical margin on 476x413 TV glass */
+@media (max-height: 740px) and (min-height: 521px) and (min-aspect-ratio: 11/10) {
+  .v2-tv-hud-top {
+    padding: 5.5% 8.2% 0.5% 7.4%;
+    gap: 4px;
+  }
+
+  .v2-tv-hud-body {
+    gap: 4px;
+    padding: 3px 7.4% 3px;
+  }
+
+  .v2-tv-hud-foot {
+    padding: 0.5% 7.4% 4.8%;
+    gap: 4px;
+  }
+
+  .v2-tv-hud .v2-hw-btn,
+  .v2-tv-ch-btn,
+  .v2-tv-hud .v2-play-btn.is-compact {
+    min-height: 30px;
+    padding: 0 7px;
+    font-size: var(--t-arcade-ui-size);
+    line-height: var(--t-arcade-ui-lh);
+  }
+
+  .v2-tv-avatar {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .v2-tv-creator-name {
+    font-size: var(--t-arcade-card-size);
+    line-height: var(--t-tv-creator-compact-lh);
+  }
+
+  .v2-tv-qa {
+    padding: 6px 9px;
+    gap: 3px;
+  }
+
+  .v2-tv-a {
+    font-size: var(--t-arcade-body-size);
+    line-height: var(--t-tv-a-compact-lh);
+  }
+
+  .v2-tv-dot {
+    width: 28px;
+    height: 26px;
+  }
+}
+
+/* Mobile Landscape (844x390) — ultra-crisp non-clipping CRT & TV HUD proportions */
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) {
+  .v2-crt-hud-top,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-top,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-top,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-top {
+    padding: 3.6% 7.4% 1%;
+  }
+
+  .v2-crt-hud-badge,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-badge,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-badge,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-badge,
+  .v2-hw-btn,
+  .v2-crt-hud[data-slot-index="2"] .v2-hw-btn,
+  .v2-crt-hud[data-slot-index="3"] .v2-hw-btn,
+  .v2-crt-hud[data-slot-index="4"] .v2-hw-btn,
+  .v2-discord-plate,
+  .v2-quiet-btn {
+    min-width: 0;
+    min-height: 26px;
+    height: 26px;
+    padding: 0 7px;
+    font-size: var(--t-arcade-micro-size);
+    line-height: var(--t-arcade-micro-lh);
+  }
+
+  .v2-crt-hud-badge,
+  .v2-discord-plate {
+    padding: 0;
+  }
+
+  .v2-quiet-btn {
+    margin-left: -7px;
+  }
+
+  .v2-hw-mini-avatar {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+  }
+
+  .v2-pan-btn,
+  .v2-crt-hud[data-slot-index="2"] .v2-pan-btn,
+  .v2-crt-hud[data-slot-index="3"] .v2-pan-btn,
+  .v2-crt-hud[data-slot-index="4"] .v2-pan-btn {
+    width: 32px;
+    height: 42px;
+  }
+
+  .v2-crt-hud-scrim,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-scrim {
+    gap: 10px;
+    padding: 1.4% 7.4% 3.4%;
+  }
+
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-scrim {
+    gap: 8px;
+    padding: 1.4% 7.4% 3.4% 13.5%;
+  }
+
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-scrim {
+    gap: 8px;
+    padding: 1.4% 13.5% 3.4% 7.4%;
+  }
+
+  .v2-crt-hud-copy {
+    gap: 3px;
+  }
+
+  .v2-crt-hud-title,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-title,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-title,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-title {
+    font-size: var(--t-arcade-body-size);
+    line-height: var(--t-ac-crt-title-lh);
+  }
+
+  .v2-crt-hud-creator,
+  .v2-crt-hud-credit {
+    font-size: var(--t-arcade-ui-size);
+    line-height: var(--t-arcade-ui-lh);
+  }
+
+  .v2-crt-hud-tech {
+    font-size: var(--t-arcade-meta-size);
+    line-height: var(--t-arcade-meta-lh);
+  }
+
+  .v2-crt-hud-verdict,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-verdict,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-verdict,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-verdict {
+    display: block;
+    max-width: 78ch;
+    font-size: var(--t-arcade-micro-size);
+    line-height: var(--t-arcade-micro-lh);
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  .v2-play-btn,
+  .v2-crt-hud[data-slot-index="2"] .v2-play-btn,
+  .v2-crt-hud[data-slot-index="3"] .v2-play-btn,
+  .v2-crt-hud[data-slot-index="4"] .v2-play-btn {
+    min-width: 102px;
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: var(--t-arcade-ui-size);
+  }
+
+  /* Raise HUD layer above the 30px topbar so the full-viewport walnut Founder TV studio clears top controls */
+  .v2-hud-layer {
+    z-index: 160;
+  }
+
+  /* Full-viewport walnut Founder TV studio on compact mobile landscape (zero clipPath crush) */
+  .v2-tv-hud {
+    position: fixed;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    clip-path: none !important;
+    z-index: 160;
+    border: 6px solid var(--arcade-tv-wood-top);
+    box-shadow:
+      inset 0 0 0 2px var(--arcade-ink),
+      inset 0 0 0 4px var(--arcade-tv-wood-border),
+      inset 0 0 32px color-mix(in srgb, var(--arcade-ink) 74%, transparent);
+  }
+
+  .v2-tv-knob-hit {
+    display: none !important;
+  }
+
+  .v2-tv-hud-top {
+    padding: 8px 16px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .v2-tv-hud-body {
+    gap: 8px;
+    padding: 8px 16px;
+  }
+
+  .v2-tv-hud-foot {
+    padding: 8px 16px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .v2-tv-hud .v2-hw-btn,
+  .v2-tv-ch-btn,
+  .v2-tv-hud .v2-play-btn.is-compact {
+    min-height: 30px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: var(--t-arcade-meta-size);
+    line-height: var(--t-arcade-meta-lh);
+  }
+
+  .v2-tv-avatar {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .v2-tv-creator-name {
+    font-size: var(--t-arcade-body-size);
+  }
+
+  .v2-tv-prompt {
+    display: none;
+  }
+
+  .v2-tv-qa {
+    padding: 8px 11px;
+    gap: 5px;
+  }
+
+  .v2-tv-q,
+  .v2-tv-a {
+    font-size: var(--t-arcade-meta-size);
+    line-height: var(--t-arcade-meta-lh);
+  }
+}
+
+/* =========================================================================
+   15. PORTRAIT MOBILE & TABLET COMMAND DECK (STRICTLY HIDDEN ON DESKTOP)
+   Intact animated A-Close cabinet on top + industrial arcade command bay below
+   Covers 768x1024, 390x844, 360x800 with >=44px controls & zero horizontal overflow
+   ========================================================================= */
+.v2-mobile-rail {
+  display: none;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  html.v2-page,
+  body.v2-body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .v2-topbar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    flex: none;
+    height: auto;
+    min-height: calc(52px + env(safe-area-inset-top));
+    padding: calc(4px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+
+  .v2-topbar-nav {
+    gap: 6px;
+  }
+
+  .v2-top-exit,
+  .v2-sound-btn {
+    min-width: 44px;
+    min-height: 44px;
+    height: auto;
+    padding: 4px 8px;
+  }
+
+  .v2-workshop-exits,
+  .v2-cab-sound {
+    display: none;
+  }
+
+  .v2-stage {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    overflow: hidden;
+    border-bottom: 3px solid var(--arcade-ink);
+  }
+
+  .v2-toast {
+    top: calc(env(safe-area-inset-top) + 56px);
+    height: auto;
+    min-height: 30px;
+    padding: 5px 12px;
+    max-width: calc(100vw - 24px);
+  }
+
+  /* Industrial arcade command bay beneath the intact A-Close cabinet */
+  .v2-mobile-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    padding: 16px max(12px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background:
+      linear-gradient(180deg, var(--arcade-bezel-bot) 0%, var(--ac-stage-bg) 110px);
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--arcade-bezel-border) 42%, transparent);
+  }
+
+  .v2-mobile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid color-mix(in srgb, var(--arcade-bezel-border) 42%, var(--arcade-ink));
+  }
+
+  .v2-mobile-title {
+    margin: 0;
+    font-size: var(--t-arcade-card-size);
+    font-weight: var(--w-bold);
+    line-height: var(--t-arcade-card-lh);
+    color: var(--surface);
+  }
+
+  .v2-mobile-sub {
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1.5px solid var(--arcade-ink);
+    background: var(--arcade-bezel-top);
+    font-size: var(--t-arcade-meta-size);
+    font-weight: var(--w-bold);
+    line-height: var(--t-arcade-meta-lh);
+    font-variant-numeric: tabular-nums;
+    color: var(--paper);
+  }
+
+  /* Game Monitor Cartridges */
+  .v2-mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .v2-mcard {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-height: 86px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 2.5px solid var(--arcade-ink);
+    background: linear-gradient(180deg, var(--arcade-bezel-top) 0%, var(--arcade-bezel-bot) 100%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--arcade-bezel-hi) 24%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--arcade-bezel-border) 48%, transparent),
+      0 4px 0 var(--arcade-ink);
+    color: var(--paper);
+    font-family: var(--font);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 90ms ease, filter 120ms ease;
+  }
+
+  .v2-mcard:hover,
+  .v2-mcard:focus-visible {
+    filter: brightness(1.08);
+    outline: 2.5px solid var(--arcade-amber);
+    outline-offset: 2px;
+  }
+
+  .v2-mcard:active {
+    transform: translateY(2px);
+  }
+
+  .v2-mcard-thumb {
+    flex: 0 0 112px;
+    width: 112px;
+    aspect-ratio: 16 / 9;
+    align-self: center;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 2px solid var(--arcade-ink);
+    box-shadow: 0 0 0 1px var(--arcade-bezel-border);
+    background: var(--arcade-glass);
+  }
+
+  .v2-mcard-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .v2-mcard-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--t-arcade-micro-size);
+    font-weight: var(--w-bold);
+    line-height: var(--t-arcade-micro-lh);
+    font-variant-numeric: tabular-nums;
+    color: var(--action-on-ink);
+  }
+
+  .v2-mcard-lamp {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--arcade-ink);
+    background: var(--arcade-bezel-bot);
+    box-shadow: inset 0 1px 2px var(--arcade-ink);
+  }
+
+  .v2-mcard-lamp.is-lit {
+    background: var(--arcade-amber);
+    box-shadow: 0 0 8px var(--arcade-amber);
+  }
+
+  .v2-mcard-title {
+    font-size: var(--t-arcade-body-size);
+    font-weight: var(--w-bold);
+    line-height: var(--t-arcade-ui-lh);
+    color: var(--surface);
+  }
+
+  .v2-mcard-verdict {
+    font-size: var(--t-arcade-meta-size);
+    line-height: var(--t-arcade-meta-lh);
+    color: var(--muted-on-ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Tactile >=44px hardware command deck buttons */
+  .v2-mobile-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .v2-maction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 5px;
+    border: 2.5px solid var(--arcade-ink);
+    background: linear-gradient(180deg, var(--arcade-bezel-top) 0%, var(--arcade-bezel-bot) 100%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--arcade-bezel-hi) 26%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--arcade-bezel-border) 50%, transparent),
+      0 3px 0 var(--arcade-ink);
+    color: var(--surface);
+    font-family: var(--font);
+    font-size: var(--t-arcade-ui-size);
+    font-weight: var(--w-bold);
+    line-height: var(--t-arcade-ui-lh);
+    cursor: pointer;
+    transition: transform 90ms ease, filter 120ms ease;
+  }
+
+  .v2-maction.is-spin {
+    grid-column: 1 / -1;
+    min-height: 50px;
+    background: linear-gradient(180deg, var(--arcade-cobalt-hi) 0%, var(--arcade-cobalt-lo) 100%);
+    box-shadow:
+      inset 0 2px 0 color-mix(in srgb, var(--surface) 34%, transparent),
+      0 4px 0 var(--arcade-ink),
+      0 6px 18px color-mix(in srgb, var(--arcade-cobalt-hi) 42%, transparent);
+  }
+
+  #v2-m-mastiff {
+    grid-column: 1 / -1;
+  }
+
+  .v2-maction:hover,
+  .v2-maction:focus-visible {
+    filter: brightness(1.1);
+    outline: 2.5px solid var(--arcade-amber);
+    outline-offset: 2px;
+  }
+
+  .v2-maction:active {
+    transform: translateY(2px);
+  }
+
+  .v2-mobile-reserved {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: 1.5px dashed color-mix(in srgb, var(--arcade-bezel-border) 55%, var(--arcade-ink));
+    background: color-mix(in srgb, var(--arcade-ink) 88%, var(--arcade-bezel-bot));
+    color: var(--muted-on-ink);
+    font-size: var(--t-arcade-meta-size);
+    font-weight: var(--w-bold);
+    line-height: var(--t-arcade-meta-lh);
+    text-align: center;
+  }
+
+  /* Full-screen curved-bezel CRT & wooden TV studio views on tap in Portrait */
+  .v2-hud-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 160;
+  }
+
+  .v2-crt-hud,
+  .v2-tv-hud {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    clip-path: none !important;
+  }
+
+  /* Riveted curved-bezel industrial steel CRT housing on portrait tap (ZERO empty abyss!) */
+  .v2-crt-hud {
+    justify-content: flex-start;
+    background: var(--arcade-glass);
+    border: 8px solid var(--arcade-bezel-bot);
+    box-shadow:
+      inset 0 0 0 2px var(--arcade-ink),
+      inset 0 0 0 4px var(--arcade-bezel-border),
+      inset 0 0 36px color-mix(in srgb, var(--arcade-ink) 80%, transparent);
+  }
+
+  .v2-crt-hud-media {
+    display: block;
+    position: relative;
+    flex: 0 0 46%;
+    width: 100%;
+    height: 46%;
+    inset: auto;
+  }
+
+  .v2-crt-hud-top,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-top,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-top,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: calc(12px + env(safe-area-inset-top)) 12px 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .v2-crt-hud-title,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-title,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-title,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-title {
+    font-size: var(--t-arcade-title-size);
+    line-height: var(--t-arcade-title-lh);
+  }
+
+  .v2-crt-hud-creator,
+  .v2-crt-hud-credit {
+    font-size: var(--t-arcade-card-size);
+    line-height: var(--t-arcade-card-lh);
+  }
+
+  .v2-crt-hud-tech {
+    font-size: var(--t-arcade-body-size);
+    line-height: var(--t-arcade-body-lh);
+  }
+
+  .v2-crt-hud-verdict,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-verdict,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-verdict,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-verdict {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    font-size: var(--t-arcade-body-size);
+    line-height: var(--t-arcade-body-lh);
+  }
+
+  .v2-crt-hud-badge,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-badge,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-badge,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-badge,
+  .v2-crt-hud-top .v2-hw-btn,
+  .v2-tv-hud-top .v2-hw-btn,
+  .v2-tv-hud-foot .v2-hw-btn,
+  .v2-tv-ch-btn,
+  .v2-discord-plate,
+  .v2-quiet-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: var(--t-arcade-ui-size);
+    line-height: var(--t-arcade-ui-lh);
+  }
+
+  .v2-crt-hud-badge,
+  .v2-discord-plate {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .v2-quiet-btn {
+    margin-left: -10px;
+  }
+
+  .v2-pan-btn,
+  .v2-crt-hud[data-slot-index="2"] .v2-pan-btn,
+  .v2-crt-hud[data-slot-index="3"] .v2-pan-btn,
+  .v2-crt-hud[data-slot-index="4"] .v2-pan-btn {
+    top: 25%;
+    width: 44px;
+    height: 50px;
+  }
+
+  .v2-pan-btn.is-prev { left: 10px; }
+  .v2-pan-btn.is-next { right: 10px; }
+
+  .v2-crt-hud-scrim,
+  .v2-crt-hud[data-slot-index="2"] .v2-crt-hud-scrim,
+  .v2-crt-hud[data-slot-index="3"] .v2-crt-hud-scrim,
+  .v2-crt-hud[data-slot-index="4"] .v2-crt-hud-scrim {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+    border-top: 2px solid color-mix(in srgb, var(--arcade-bezel-border) 55%, var(--arcade-ink));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--arcade-bezel-bot) 52%, var(--arcade-glass)) 0%,
+      var(--arcade-glass) 52%
+    );
+  }
+
+  .v2-crt-hud-copy {
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  .v2-crt-hud-cta {
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .v2-crt-hud-cta .v2-play-btn,
+  .v2-crt-hud[data-slot-index="2"] .v2-play-btn,
+  .v2-crt-hud[data-slot-index="3"] .v2-play-btn,
+  .v2-crt-hud[data-slot-index="4"] .v2-play-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    font-size: var(--t-arcade-card-size);
+  }
+
+  .v2-subactions {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  /* Warm walnut wooden TV studio bezel on portrait tap — balanced studio flow, zero empty abyss */
+  .v2-tv-hud {
+    border: 8px solid var(--arcade-tv-wood-top);
+    box-shadow:
+      inset 0 0 0 2px var(--arcade-ink),
+      inset 0 0 0 4px var(--arcade-tv-wood-border),
+      inset 0 0 40px color-mix(in srgb, var(--arcade-ink) 74%, transparent);
+  }
+
+  .v2-tv-hud-top {
+    padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .v2-tv-hud-body {
+    justify-content: center;
+    padding: 16px 14px;
+    gap: 16px;
+  }
+
+  .v2-tv-prompt {
+    display: block;
+  }
+
+  .v2-tv-qa {
+    padding: 15px 15px;
+    gap: 10px;
+  }
+
+  .v2-tv-q {
+    font-size: var(--t-hud-credit-size);
+    line-height: var(--t-hud-credit-lh);
+  }
+
+  .v2-tv-a {
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  .v2-tv-dots {
+    margin-top: 6px;
+    gap: 8px;
+  }
+
+  .v2-tv-hud-foot {
+    padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .v2-tv-avatar {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+
+  .v2-tv-dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .v2-tv-hud .v2-play-btn.is-compact {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+
+  .v2-tv-knob-hit {
+    display: none !important;
+  }
+
+  /* Portrait comic speech balloons & return whisper stay strictly inside viewport */
+  .v2-speech-balloon,
+  .v2-speech-balloon.is-mali,
+  .v2-speech-balloon.is-nell,
+  .v2-speech-balloon.is-ci {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100dvh - 36px);
+    padding: 18px 16px 16px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 3px solid var(--ink);
+    background: linear-gradient(180deg, var(--arcade-paper) 0%, var(--arcade-paper-edge) 100%);
+    box-shadow: 5px 5px 0 var(--ink);
+    filter: none;
+    transform: translate(-50%, -50%) !important;
+    animation: none;
+  }
+
+  .v2-speech-balloon.is-ci {
+    background: var(--surface);
+  }
+
+  .v2-speech-balloon.is-ci .v2-balloon-head {
+    margin: -18px -16px 14px;
+    padding: 10px 14px;
+    background: var(--arcade-ink);
+    border-bottom: 2px solid var(--arcade-cad);
+  }
+
+  .v2-balloon-emblem,
+  .v2-speech-balloon.is-nell .v2-balloon-emblem,
+  .v2-speech-balloon.is-ci .v2-balloon-emblem {
+    position: static;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    float: left;
+    margin: -4px 10px 6px 0;
+  }
+
+  .v2-speech-balloon.is-ci .v2-balloon-emblem {
+    display: none;
+  }
+
+  .v2-balloon-head,
+  .v2-speech-balloon.is-nell .v2-balloon-head {
+    padding-left: 0;
+  }
+
+  .v2-balloon-line {
+    clear: left;
+    min-height: 0;
+    font-size: var(--t-arcade-body-size);
+    line-height: var(--t-arcade-body-lh);
+  }
+
+  .v2-balloon-tail {
+    display: none;
+  }
+
+  .v2-balloon-btn,
+  .v2-balloon-close {
+    min-height: 44px;
+  }
+
+  .v2-balloon-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .v2-return-whisper {
+    position: fixed;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 14px 14px 14px;
+    border-radius: 12px;
+    border: 3px solid var(--ink);
+    background: linear-gradient(180deg, var(--arcade-paper) 0%, var(--arcade-paper-edge) 100%);
+    box-shadow: 5px 5px 0 var(--ink);
+    filter: none;
+  }
+
+  .v2-whisper-emblem {
+    display: none;
+  }
+
+  .v2-whisper-head {
+    padding-left: 0;
+  }
+
+  .v2-return-whisper::after {
+    display: none;
+  }
+}
+
+/* Tablet Portrait (768x1024) — 2-column game monitor cartridges for balanced layout */
+@media (min-width: 600px) and (max-aspect-ratio: 11/10) {
+  .v2-mobile-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .v2-mobile-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #v2-m-mastiff {
+    grid-column: span 2;
+  }
+}
+
+/* Compact Phone Portrait (<=420px, e.g. 360x800) — clean illuminated EXIT + rocker sound bar */
+@media (max-width: 420px) {
+  .v2-topbar {
+    padding: calc(4px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+
+  .v2-top-exit {
+    padding: 0 10px;
+    gap: 5px;
+  }
+
+  .v2-sound-btn {
+    padding: 0 10px;
+    gap: 6px;
+  }
+}
+
+/* =========================================================================
+   16. REDUCED MOTION COMPLIANCE
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .v2-left-wall-bleed,
+  .v2-workshop-exits,
+  .v2-exit-glow,
+  .v2-cab-sound,
+  .v2-cab-sound-on,
+  .v2-video,
+  .v2-crt-hud-video,
+  .v2-crt-caption,
+  .v2-highlight-path,
+  .v2-coin-lamp,
+  .v2-crt-hud,
+  .v2-tv-hud,
+  .v2-tv-live-preview,
+  .v2-tv-tune-prompt,
+  .v2-onair-dot,
+  .v2-hit,
+  .v2-hw-btn,
+  .v2-play-btn,
+  .v2-speech-balloon,
+  .v2-ci-voice-eq span,
+  .v2-balloon-line::after,
+  .v2-return-whisper {
+    transition: none !important;
+    animation: none !important;
+  }
+}

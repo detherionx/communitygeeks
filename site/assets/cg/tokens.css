@@ -63,6 +63,8 @@
   --arcade-cobalt-lo:#243AD9;
   --arcade-amber:#F5B841;
   --arcade-emerald:#3CE69A;
+  --arcade-exit-hi:#169B52;
+  --arcade-exit-lo:#0B6B36;
   --arcade-phosphor:#93F7C7;
   --arcade-cad:#4FE6C4;
   --arcade-tv-wood-top:#4B3D32;
@@ -113,12 +115,42 @@
   --t-arcade-ui-size:0.8125rem;--t-arcade-ui-lh:1.32;
   --t-arcade-meta-size:0.75rem;--t-arcade-meta-lh:1.28;
   --t-arcade-micro-size:0.6875rem;--t-arcade-micro-lh:1.22;
+  /* Focused In-CRT & Founder TV Studio HUD readability tokens (1920x1080 targets + fluid scaling) */
+  --t-hud-title-size:clamp(2.625rem,1.4rem + 1.85vw,3.75rem);--t-hud-title-lh:1.08;
+  --t-hud-creator-size:clamp(1.3125rem,0.98rem + 0.48vw,1.75rem);--t-hud-creator-lh:1.2;
+  --t-hud-tech-size:clamp(1.125rem,0.92rem + 0.28vw,1.375rem);--t-hud-tech-lh:1.24;
+  --t-hud-credit-size:clamp(1.3125rem,0.98rem + 0.48vw,1.75rem);--t-hud-credit-lh:1.2;
+  --t-hud-verdict-size:clamp(1.25rem,0.96rem + 0.46vw,1.625rem);--t-hud-verdict-lh:1.34;
+  --t-hud-ctrl-size:clamp(1.0625rem,0.9rem + 0.25vw,1.3125rem);--t-hud-ctrl-lh:1.2;
+  --t-hud-play-size:clamp(1.4375rem,1.04rem + 0.56vw,1.875rem);--t-hud-play-lh:1.12;
+  --t-lower-hud-title-size:clamp(2.25rem,1.1rem + 1.65vw,3.375rem);--t-lower-hud-title-lh:1.08;
+  --t-lower-hud-verdict-size:clamp(1.1875rem,0.94rem + 0.45vw,1.5625rem);--t-lower-hud-verdict-lh:1.34;
+  --t-tv-creator-size:clamp(1.5rem,0.92rem + 0.92vw,2.25rem);--t-tv-creator-lh:1.12;
+  --t-tv-game-size:clamp(1rem,0.68rem + 0.46vw,1.375rem);--t-tv-game-lh:1.22;
+  --t-tv-q-size:clamp(1.125rem,0.78rem + 0.54vw,1.625rem);--t-tv-q-lh:1.2;
+  --t-tv-a-size:clamp(1rem,0.72rem + 0.46vw,1.375rem);--t-tv-a-lh:1.34;
+  --t-tv-ctrl-size:clamp(0.9375rem,0.68rem + 0.34vw,1.1875rem);--t-tv-ctrl-lh:1.2;
+  --t-tv-creator-compact-size:1.375rem;--t-tv-creator-compact-lh:1.12;
+  --t-tv-q-compact-size:1.09375rem;--t-tv-q-compact-lh:1.18;
+  --t-tv-a-compact-size:1rem;--t-tv-a-compact-lh:1.26;
+  --t-tv-ctrl-compact-size:0.875rem;--t-tv-ctrl-compact-lh:1.2;
+  /* Study B character-branded comic dialogue & Mali Return Whisper type tokens */
+  --t-dialog-name-size:1.5625rem;--t-dialog-name-lh:1.1;
+  --t-dialog-body-size:1.3125rem;--t-dialog-body-lh:1.36;
+  --t-dialog-cad-title-size:1.125rem;--t-dialog-cad-title-lh:1.24;
+  --t-dialog-cad-desc-size:0.96875rem;--t-dialog-cad-desc-lh:1.38;
+  --t-dialog-btn-size:1rem;--t-dialog-btn-lh:1.2;
+  --t-whisper-body-size:1.0625rem;--t-whisper-body-lh:1.34;
   /* A-Close fixed-canvas CRT typography tokens (1672x941 coordinate space) */
-  --t-ac-crt-title-size:1.1875rem;--t-ac-crt-title-lh:1.2;
-  --t-ac-crt-creator-size:0.875rem;--t-ac-crt-creator-lh:1.2;
+  --t-ac-crt-title-size:1.5rem;--t-ac-crt-title-lh:1.16;
+  --t-ac-crt-creator-size:1.125rem;--t-ac-crt-creator-lh:1.22;
+  --t-ac-crt-lower-title-size:1.375rem;--t-ac-crt-lower-title-lh:1.16;
+  --t-ac-crt-lower-creator-size:1.0625rem;--t-ac-crt-lower-creator-lh:1.22;
   --t-ac-standby-slot-size:0.8125rem;--t-ac-standby-slot-lh:1.2;
   --t-ac-standby-label-size:1.25rem;--t-ac-standby-label-lh:1.2;
   --t-ac-toast-lh:1;
+  --t-exit-name-size:1rem;--t-exit-name-lh:1.08;
+  --t-exit-sub-size:0.84375rem;--t-exit-sub-lh:1.1;
   /* Spacing (8px base) */
   --space-8:8px;--space-16:16px;--space-20:20px;--space-32:32px;
   /* Hero rhythm, 8px base */

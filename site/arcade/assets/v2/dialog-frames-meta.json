@@ -1,0 +1,44 @@
+{
+  "schema": "arcade-v2-dialog-frames",
+  "frames": {
+    "mali": {
+      "file": "/arcade/assets/v2/dialog-frame-mali.webp",
+      "width": 520,
+      "height": 270,
+      "compactWidth": 1068,
+      "compactHeight": 220,
+      "safeContentPadding": {
+        "top": 42,
+        "right": 34,
+        "bottom": 34,
+        "left": 86
+      }
+    },
+    "nell": {
+      "file": "/arcade/assets/v2/dialog-frame-nell.webp",
+      "width": 540,
+      "height": 380,
+      "compactWidth": 1072,
+      "compactHeight": 213,
+      "safeContentPadding": {
+        "top": 38,
+        "right": 84,
+        "bottom": 38,
+        "left": 46
+      }
+    },
+    "ci": {
+      "file": "/arcade/assets/v2/dialog-frame-ci.webp",
+      "width": 480,
+      "height": 240,
+      "compactWidth": 1070,
+      "compactHeight": 210,
+      "safeContentPadding": {
+        "top": 62,
+        "right": 34,
+        "bottom": 30,
+        "left": 66
+      }
+    }
+  }
+}

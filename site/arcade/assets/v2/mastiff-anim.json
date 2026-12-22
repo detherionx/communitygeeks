@@ -1,0 +1,41 @@
+{
+  "name": "mastiff",
+  "originX": 1410,
+  "originY": 160,
+  "frameW": 262,
+  "frameH": 300,
+  "sheet": "/arcade/assets/v2/mastiff-sheet.webp",
+  "frames": [
+    "idle_rest",
+    "idle_breathe_piston",
+    "head_turn_visitor",
+    "steam_chuff",
+    "pet_happy_1",
+    "bow_mid"
+  ],
+  "vents": [
+    {
+      "id": "front_chimney",
+      "crop": {
+        "x": 143.0,
+        "y": 87.0
+      },
+      "world": {
+        "x": 1553.0,
+        "y": 247.0
+      }
+    },
+    {
+      "id": "rear_chimney",
+      "crop": {
+        "x": 172.5,
+        "y": 97.0
+      },
+      "world": {
+        "x": 1582.5,
+        "y": 257.0
+      }
+    }
+  ],
+  "glowSheet": "/arcade/assets/v2/mastiff-eyes-glow-sheet.webp"
+}

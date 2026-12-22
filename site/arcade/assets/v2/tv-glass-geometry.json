@@ -1,0 +1,195 @@
+{
+  "schema": "chubby-boys-arcade-tv-glass-geometry",
+  "masterResolution": {
+    "w": 1672,
+    "h": 941
+  },
+  "clipPathD": "M 52,273 Q 107,274 161,281 Q 174,283 175,296 Q 176,336 174,376 Q 173,389 160,390 Q 106,393 52,390 Q 39,389 38,376 Q 37,333 38,288 Q 39,274 52,273 Z",
+  "glassRect": {
+    "x": 38,
+    "y": 273,
+    "w": 137,
+    "h": 119
+  },
+  "housingRect": {
+    "x": 0,
+    "y": 238,
+    "w": 222,
+    "h": 173
+  },
+  "knobs": {
+    "top": {
+      "cx": 197.5,
+      "cy": 297.5,
+      "r": 14.5
+    },
+    "bottom": {
+      "cx": 197.5,
+      "cy": 331.5,
+      "r": 14.5
+    }
+  },
+  "leftWallSamples": {
+    "sampleXRange": [
+      0,
+      16
+    ],
+    "sampleYRange": [
+      150,
+      500
+    ],
+    "notes": "Cool industrial plaster wall above TV (y=150..235) transitions smoothly from medium cool grey-blue [167,174,194] near the hanging cage lamp shadow to bright cool studio plaster [207,211,223] directly above the TV. Between y=239..408 the wooden TV casing meets the left frame edge (warm walnut [105,60,37] to [134,79,46]). Below the metal shelf (y=425..500) the cool studio wall resumes from shaded [131,141,165] down to bright [174,184,199]. Extend the cool studio plaster tone [205,209,223] -> [174,184,199] seamlessly behind x<0 with a subtle soft drop shadow off the TV left walnut edge.",
+    "samples": [
+      {
+        "y": 150,
+        "zone": "upper-wall",
+        "medianRgb": [
+          167,
+          174,
+          194
+        ],
+        "luminance": 174.2
+      },
+      {
+        "y": 175,
+        "zone": "upper-wall",
+        "medianRgb": [
+          206,
+          210,
+          223
+        ],
+        "luminance": 210.3
+      },
+      {
+        "y": 200,
+        "zone": "upper-wall",
+        "medianRgb": [
+          207,
+          211,
+          224
+        ],
+        "luminance": 211.3
+      },
+      {
+        "y": 225,
+        "zone": "upper-wall",
+        "medianRgb": [
+          205,
+          209,
+          223
+        ],
+        "luminance": 209.4
+      },
+      {
+        "y": 250,
+        "zone": "tv-left-wood-side",
+        "medianRgb": [
+          148,
+          87,
+          49
+        ],
+        "luminance": 100.9
+      },
+      {
+        "y": 275,
+        "zone": "tv-left-wood-side",
+        "medianRgb": [
+          113,
+          66,
+          40
+        ],
+        "luminance": 77.1
+      },
+      {
+        "y": 300,
+        "zone": "tv-left-wood-side",
+        "medianRgb": [
+          120,
+          67,
+          40
+        ],
+        "luminance": 79.8
+      },
+      {
+        "y": 325,
+        "zone": "tv-left-wood-side",
+        "medianRgb": [
+          128,
+          73,
+          43
+        ],
+        "luminance": 86.0
+      },
+      {
+        "y": 350,
+        "zone": "tv-left-wood-side",
+        "medianRgb": [
+          129,
+          72,
+          43
+        ],
+        "luminance": 85.7
+      },
+      {
+        "y": 375,
+        "zone": "tv-left-wood-side",
+        "medianRgb": [
+          135,
+          78,
+          45
+        ],
+        "luminance": 91.3
+      },
+      {
+        "y": 400,
+        "zone": "tv-left-wood-side",
+        "medianRgb": [
+          129,
+          76,
+          46
+        ],
+        "luminance": 88.4
+      },
+      {
+        "y": 425,
+        "zone": "lower-wall-and-shelf",
+        "medianRgb": [
+          131,
+          142,
+          164
+        ],
+        "luminance": 141.2
+      },
+      {
+        "y": 450,
+        "zone": "lower-wall-and-shelf",
+        "medianRgb": [
+          157,
+          165,
+          188
+        ],
+        "luminance": 165.2
+      },
+      {
+        "y": 475,
+        "zone": "lower-wall-and-shelf",
+        "medianRgb": [
+          203,
+          207,
+          219
+        ],
+        "luminance": 207.2
+      },
+      {
+        "y": 500,
+        "zone": "lower-wall-and-shelf",
+        "medianRgb": [
+          175,
+          185,
+          200
+        ],
+        "luminance": 183.7
+      }
+    ]
+  }
+}

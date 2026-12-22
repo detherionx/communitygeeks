@@ -8,12 +8,14 @@
   "social_image": "/arcade/social/og-arcade.jpg",
   "sticker": null,
   "mali_order": [
+    2,
     0,
     1
   ],
   "nell_order": [
     1,
-    0
+    0,
+    2
   ],
   "craft_spotlight": {
     "slot": 2,
@@ -128,9 +130,54 @@
     {
       "slot": "03",
       "cabinet_position": 3,
-      "status": "reserved",
-      "is_reserved": true,
-      "label": "Coming soon"
+      "status": "live",
+      "is_reserved": false,
+      "game_id": "one-hit-kill",
+      "developer_id": "chocopuff",
+      "creator": "Chocopuff",
+      "social_label": "@onehitkilldev on X",
+      "social_url": "https://x.com/onehitkilldev",
+      "title": "死: One Hit Kill",
+      "platform": "Spawn",
+      "engine": null,
+      "engine_verified": false,
+      "genre": "Tactical sword fighting / Soulslike boss rush",
+      "mode": "1v1 duels and solo boss rush",
+      "track": "gaming",
+      "is_wildcard": false,
+      "is_placeholder": false,
+      "quote_verified": true,
+      "desktop_only": false,
+      "requires_download": false,
+      "requires_account": false,
+      "requires_payment": false,
+      "url": "https://www.spawn.co/@chocopuff/one-hit-kill",
+      "cabinet_focus": "48% 50%",
+      "preview_video": "/arcade/media/one-hit-kill-cabinet-12s.mp4",
+      "preview_poster": "/arcade/media/one-hit-kill-poster.webp",
+      "dev_portrait": "/arcade/media/chocopuff-avatar.png",
+      "social_image": "/arcade/social/og-issue-01-game-03.jpg",
+      "editorial_verdict": "One clean hit ends the fight. Read your opponent, manage your stamina and find the opening in this sword-fighting boss rush through an Asian-inspired underworld.",
+      "mali_line": "One mistake and you're done. I like that. Let's see how good your timing really is.",
+      "nell_line": "Watch how every enemy telegraphs an opening. When one clean hit ends the duel, every frame of warning counts.",
+      "broadcast_prompt": "A grades 2–6 STEM teacher building tactical sword duels after school.",
+      "qa": [
+        [
+          "What do you do when you're not making games?",
+          "Chocopuff teaches STEM to children in grades two through six. Coding has always been a hobby, and making small games was something he fitted around work. His students have no idea their teacher makes sword-fighting games."
+        ],
+        [
+          "Where did One Hit Kill come from?",
+          "He wanted to bring together the duels he loved in Bushido Blade, Sekiro, Where Winds Meet and Dark Souls. The result is deliberately tactical, with stamina, parries and attack timing deciding the fight."
+        ],
+        [
+          "When did it start feeling real?",
+          "He built the game primarily in Spawn, with some external AI assistance for performance testing. Being accepted into Spawn's partner programme after applying with the game was the moment he felt he was doing something right."
+        ]
+      ],
+      "playability_verified": true,
+      "playability_verified_at": "2026-12-21T20:56:00Z",
+      "playability_verified_by": "independently verified browser-playable + Spawn public profile/moment audit"
     },
     {
       "slot": "04",

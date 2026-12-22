@@ -1,0 +1,19 @@
+{
+  "name": "mali",
+  "originX": 0,
+  "originY": 390,
+  "frameW": 420,
+  "frameH": 551,
+  "sheet": "/arcade/assets/v2/mali-sheet.webp",
+  "frames": [
+    "idle_rest",
+    "idle_breathe",
+    "idle_blink",
+    "turn_01_ack",
+    "turn_02_mid",
+    "turn_03_arrive",
+    "visitor_ready",
+    "talk_open",
+    "talk_smile"
+  ]
+}
