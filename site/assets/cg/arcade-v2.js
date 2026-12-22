@@ -15,17 +15,18 @@
 
   const EDITION_URL = "/arcade/editions/issue-01.json";
   const TV_GEO_URL = "/arcade/assets/v2/tv-glass-geometry.json";
-  const ALL4_BG_URL = "/arcade/assets/v2/A-Close-all4-bg.png";
   const PRESERVED_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref", "qa_no_track"];
   const TYPING_CHAR_MS = 22;
   const MALI_TURN_DUR_S = 0.38;
+  const STEAM_ORIGIN_X = 1452;
+  const STEAM_ORIGIN_Y = 10;
 
   const CHAR_SPECS = {
     mali: {
       name: "mali",
       animUrl: "/arcade/assets/v2/mali-anim.json",
       sheetUrl: "/arcade/assets/v2/mali-sheet.webp",
-      defaultPlacement: { x: 0, y: 390, w: 420, h: 551 },
+      defaultPlacement: { x: 0, y: 435, w: 304, h: 506 },
       staggerMs: 900,
       breathMs: 3400,
       blinkMinMs: 4500,
@@ -36,7 +37,7 @@
       name: "nell",
       animUrl: "/arcade/assets/v2/nell-anim.json",
       sheetUrl: "/arcade/assets/v2/nell-sheet.webp",
-      defaultPlacement: { x: 1252, y: 390, w: 420, h: 551 },
+      defaultPlacement: { x: 1394, y: 451, w: 278, h: 490 },
       staggerMs: 1550,
       breathMs: 3800,
       blinkMinMs: 4800,
@@ -47,7 +48,7 @@
       name: "ci",
       animUrl: "/arcade/assets/v2/ci-anim.json",
       sheetUrl: "/arcade/assets/v2/ci-sheet.webp",
-      defaultPlacement: { x: 0, y: 110, w: 260, h: 310 },
+      defaultPlacement: { x: 58, y: 120, w: 148, h: 148 },
       staggerMs: 2200,
       breathMs: 2900,
       blinkMinMs: 4000,
@@ -58,7 +59,7 @@
       name: "mastiff",
       animUrl: "/arcade/assets/v2/mastiff-anim.json",
       sheetUrl: "/arcade/assets/v2/mastiff-sheet.webp",
-      defaultPlacement: { x: 1410, y: 160, w: 262, h: 300 },
+      defaultPlacement: { x: 1454, y: 176, w: 204, h: 232 },
       staggerMs: 2750,
       breathMs: 2600,
       blinkMinMs: 5000,
@@ -99,6 +100,34 @@
     return Boolean(coarsePointerQuery && coarsePointerQuery.matches);
   }
 
+  function detectDeviceTier(reducedMotion) {
+    try {
+      const qp = new URLSearchParams(window.location.search || "");
+      const override = (qp.get("perf_tier") || "").toLowerCase();
+      if (override === "full" || override === "mobile" || override === "constrained") return override;
+    } catch (_err) {}
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
+    const saveData = Boolean(conn && conn.saveData);
+    const mem = Number(navigator.deviceMemory || 0);
+    const cores = Number(navigator.hardwareConcurrency || 0);
+    if (reducedMotion || saveData || (mem > 0 && mem <= 2) || (cores > 0 && cores <= 2)) {
+      return "constrained";
+    }
+    if (isPortraitLayout() || isCoarseTouchOnly() || (mem > 0 && mem <= 4 && window.innerWidth <= 1024)) {
+      return "mobile";
+    }
+    return "full";
+  }
+
+  function detectSpriteRenderMode() {
+    try {
+      const qp = new URLSearchParams(window.location.search || "");
+      const m = (qp.get("sprite_mode") || "").toLowerCase();
+      if (m === "direct" || m === "bitmap") return m;
+    } catch (_err) {}
+    return "direct";
+  }
+
   function escapeHtml(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
@@ -128,6 +157,8 @@
       name,
       ready: false,
       meta: null,
+      ctx: null,
+      scale: 1,
       sheetImg: null,
       bitmaps: [],
       frames: [],
@@ -156,6 +187,8 @@
     } else if (name === "mastiff") {
       base.glowImg = null;
       base.glowBitmaps = [];
+      base.glowFrames = [];
+      base.glowRect = { x: 8, y: 72, w: 64, h: 84 };
       base.eyeGlow = 0;
       base.lastRenderedGlow = -1;
       base.manualGlowLock = null;
@@ -200,13 +233,31 @@
     spinning: false,
     spinHandle: null,
     reducedMotion: Boolean(reducedMotionQuery && reducedMotionQuery.matches),
+    deviceTier: "full",
+    spriteRenderMode: "direct",
     savedReturn: { scrollY: 0, triggerEl: null, gameId: null, wasKeyboard: false },
     pendingManualCopy: null,
-    reparentedVideo: null, // { videoEl, origParent, nextSibling, physIdx }
+    hudVideoToken: 0,
+    hudVideoTimer: null,
+    hudVideoSeekTimer: null,
+    hudVideoReq: null,
+    mobileVideoTimer: null,
+    mobileVideoIdx: 0,
+    tvBlinkTimer: null,
+    tvTuneTimer: null,
+    orientTimer: null,
+    copyCloseTimer: null,
+    lampShimmerTimers: Object.create(null),
     pendingMastiffPetAt: 0,
     pendingCiPerkAt: 0,
     palette: null,
-    bgPlate: "master",
+    bgPlate: "all4-bg",
+    tvBgCache: null,
+    tvCtx: null,
+    steamCtx: null,
+    lastTvDrawTs: -Infinity,
+    lastSteamDrawTs: -Infinity,
+    steamCanvasHasPixels: false,
     cast: {
       mali: makeCharState("mali"),
       nell: makeCharState("nell"),
@@ -220,6 +271,7 @@
     steamPuffs: [],
     lastAmbientSteamAt: 0,
     masterRafId: 0,
+    masterLoopActive: false,
     lastFrameTs: 0
   };
 
@@ -234,10 +286,10 @@
     stage: $("v2-stage"),
     cabinet: $("v2-cabinet"),
     leftWallBleed: $("v2-left-wall-bleed"),
-    art: $("v2-art"),
     artBg: $("v2-art-bg"),
     svgDefs: $("v2-svg-defs"),
     cutTvPath: $("cutTv-path"),
+    tvGlassSvg: document.querySelector(".v2-tv-glass-svg"),
     tvGlassTop: $("v2-tv-glass-top"),
     tvGlassSide: $("v2-tv-glass-side"),
     hlTv: $("v2-hl-tv"),
@@ -277,6 +329,7 @@
     crtHud: $("v2-crt-hud"),
     hudMedia: $("v2-hud-media"),
     hudPoster: $("v2-hud-poster"),
+    hudVideo: $("v2-hud-video"),
     hudBadge: $("v2-hud-badge"),
     hudTvBtn: $("v2-hud-tv-btn"),
     hudTvAvatar: $("v2-hud-tv-avatar"),
@@ -545,10 +598,17 @@
       const lit = Boolean(AF() && AF().isLampLit(edId, g.game_id));
       el.classList.toggle("is-lit", lit);
       if (shimmerPhysIdx === idx) {
+        if (state.lampShimmerTimers[idx]) {
+          clearTimeout(state.lampShimmerTimers[idx]);
+          state.lampShimmerTimers[idx] = null;
+        }
         el.classList.remove("is-shimmer");
         void el.offsetWidth;
         el.classList.add("is-shimmer");
-        setTimeout(() => el.classList.remove("is-shimmer"), 2400);
+        state.lampShimmerTimers[idx] = setTimeout(() => {
+          state.lampShimmerTimers[idx] = null;
+          el.classList.remove("is-shimmer");
+        }, 2400);
       }
     });
 
@@ -652,21 +712,55 @@
   // =========================================================================
   // TV GEOMETRY & LIVE CANVAS2D FOUNDER TV BROADCAST STATION
   // =========================================================================
+  function translateSvgPath(d, dx, dy) {
+    const tokens = String(d || "").match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g);
+    if (!tokens) return d;
+    let out = "";
+    let cmd = "";
+    let pairIdx = 0;
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      if (/^[a-zA-Z]$/.test(tok)) {
+        cmd = tok;
+        pairIdx = 0;
+        out += (out ? " " : "") + tok;
+      } else {
+        const val = parseFloat(tok);
+        let n = val;
+        if (cmd === "H") n = val + dx;
+        else if (cmd === "V") n = val + dy;
+        else if (cmd !== "h" && cmd !== "v") {
+          n = pairIdx % 2 === 0 ? val + dx : val + dy;
+          pairIdx += 1;
+        }
+        const s = Math.abs(n - Math.round(n)) < 0.001 ? String(Math.round(n)) : n.toFixed(2).replace(/\.?0+$/, "");
+        out += " " + s;
+      }
+    }
+    return out;
+  }
+
   function applyTvGeometry(geo) {
     if (!geo || typeof geo !== "object") return;
     if (Cam()) Cam().setTvGeometry(geo);
     const clipD = geo.clipPathD || (Cam() && Cam().DEFAULT_TV_GEO.clipPathD);
+    const gr = geo.glassRect || (Cam() && Cam().DEFAULT_TV_GEO.glassRect) || { x: 38, y: 273, w: 137, h: 119 };
     if (clipD) {
-      if (dom.cutTvPath) dom.cutTvPath.setAttribute("d", clipD);
+      if (dom.cutTvPath) dom.cutTvPath.setAttribute("d", translateSvgPath(clipD, -gr.x, -gr.y));
       if (dom.tvGlassTop) dom.tvGlassTop.setAttribute("d", clipD);
       if (dom.tvGlassSide) dom.tvGlassSide.setAttribute("d", clipD);
       if (dom.hlTv) dom.hlTv.setAttribute("d", clipD);
     }
-    if (geo.glassRect && dom.tvLivePreview) {
-      dom.tvLivePreview.style.left = `${geo.glassRect.x}px`;
-      dom.tvLivePreview.style.top = `${geo.glassRect.y}px`;
-      dom.tvLivePreview.style.width = `${geo.glassRect.w}px`;
-      dom.tvLivePreview.style.height = `${geo.glassRect.h}px`;
+    if (dom.tvPreviewWrap) {
+      dom.tvPreviewWrap.style.left = `${gr.x}px`;
+      dom.tvPreviewWrap.style.top = `${gr.y}px`;
+      dom.tvPreviewWrap.style.width = `${gr.w}px`;
+      dom.tvPreviewWrap.style.height = `${gr.h}px`;
+    }
+    if (dom.tvGlassSvg) {
+      dom.tvGlassSvg.setAttribute("viewBox", `${gr.x} ${gr.y} ${gr.w} ${gr.h}`);
+      dom.tvGlassSvg.setAttribute("width", String(gr.w));
+      dom.tvGlassSvg.setAttribute("height", String(gr.h));
     }
     if (state.view === "tv" && Cam()) Cam().snapToView("tv", state.activePhysIdx);
   }
@@ -689,9 +783,14 @@
       if (dom.tvPreviewAvatar) dom.tvPreviewAvatar.src = g.dev_portrait;
       if (dom.tvPreviewName) dom.tvPreviewName.textContent = g.creator;
     };
+    if (state.tvBlinkTimer) {
+      clearTimeout(state.tvBlinkTimer);
+      state.tvBlinkTimer = null;
+    }
     if (blink && !state.reducedMotion && dom.tvLivePreview) {
       dom.tvLivePreview.classList.add("is-blinking");
-      setTimeout(() => {
+      state.tvBlinkTimer = setTimeout(() => {
+        state.tvBlinkTimer = null;
         apply();
         dom.tvLivePreview.classList.remove("is-blinking");
       }, 130);
@@ -700,10 +799,17 @@
     }
   }
 
+  function stopTvOverviewCycle() {
+    if (state.tvPreviewTimer) {
+      clearInterval(state.tvPreviewTimer);
+      state.tvPreviewTimer = null;
+    }
+  }
+
   function startTvOverviewCycle() {
-    if (state.tvPreviewTimer) clearInterval(state.tvPreviewTimer);
-    renderTvOverviewPreview(0, false);
-    if (state.reducedMotion) return;
+    stopTvOverviewCycle();
+    renderTvOverviewPreview(state.tvPreviewIdx || 0, false);
+    if (state.reducedMotion || document.hidden || state.view !== "workshop") return;
     state.tvPreviewTimer = setInterval(() => {
       if (state.view === "workshop" && document.visibilityState === "visible") {
         renderTvOverviewPreview(state.tvPreviewIdx + 1, true);
@@ -711,15 +817,17 @@
     }, 5500);
   }
 
-  function drawFounderTvCanvas(timeSec) {
-    if (!dom.tvCanvas) return;
-    const ctx = dom.tvCanvas.getContext("2d");
-    if (!ctx) return;
-    const pal = state.palette || readTokenPalette();
-    const w = dom.tvCanvas.width;
-    const h = dom.tvCanvas.height;
+  function ensureTvBgCache(w, h, pal) {
+    if (state.tvBgCache && state.tvBgCache.width === w && state.tvBgCache.height === h) {
+      return state.tvBgCache;
+    }
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d");
+    if (!ctx) return null;
 
-    const grad = ctx.createRadialGradient(w * 0.5, h * 0.38, 12, w * 0.5, h * 0.5, w * 0.72);
+    const grad = ctx.createRadialGradient(w * 0.5, h * 0.38, 8, w * 0.5, h * 0.5, w * 0.72);
     grad.addColorStop(0, pal.tvHi || pal.ink);
     grad.addColorStop(0.62, pal.tvMid || pal.ink);
     grad.addColorStop(1, pal.tvLo || pal.ink);
@@ -730,21 +838,42 @@
     ctx.globalAlpha = 0.11;
     ctx.strokeStyle = pal.phosphor || pal.cad;
     ctx.lineWidth = 1;
-    for (let x = 28; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 26; y < h; y += 26) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    for (let x = 16; x < w; x += 16) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 15; y < h; y += 15) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
     ctx.restore();
 
+    state.tvBgCache = c;
+    return c;
+  }
+
+  function drawFounderTvCanvas(timeSec, force) {
+    if (!dom.tvCanvas) return;
+    const minIntervalMs = state.deviceTier === "constrained" ? 100 : 66;
+    const nowMs = timeSec * 1000;
+    if (!force && nowMs - state.lastTvDrawTs < minIntervalMs) return;
+    state.lastTvDrawTs = nowMs;
+
+    const ctx = state.tvCtx || (state.tvCtx = dom.tvCanvas.getContext("2d"));
+    if (!ctx) return;
+    const pal = state.palette || readTokenPalette();
+    const w = dom.tvCanvas.width;
+    const h = dom.tvCanvas.height;
+
+    const bg = ensureTvBgCache(w, h, pal);
+    if (bg) ctx.drawImage(bg, 0, 0);
+    else { ctx.fillStyle = pal.tvMid || pal.ink; ctx.fillRect(0, 0, w, h); }
+
     const waveY = Math.round(h * 0.66);
-    const padX = 24;
+    const padX = Math.round(w * 0.09);
     const spanW = w - padX * 2;
     ctx.save();
     ctx.strokeStyle = pal.cad || pal.emerald;
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     for (let x = padX; x <= padX + spanW; x += 4) {
       const u = (x - padX) / Math.max(1, spanW);
       const env = Math.sin(u * Math.PI);
-      const amp = (11 + 5 * Math.sin(timeSec * 2.7)) * env;
+      const amp = (7 + 3 * Math.sin(timeSec * 2.7)) * env;
       const y = waveY + Math.sin(u * 13 + timeSec * 4.4) * amp + Math.cos(u * 21 - timeSec * 2.6) * (amp * 0.34);
       if (x === padX) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
@@ -752,16 +881,16 @@
     ctx.restore();
 
     const bars = 10;
-    const barW = 14;
-    const gap = 6;
+    const barW = Math.max(6, Math.round(w * 0.05));
+    const gap = Math.max(3, Math.round(w * 0.022));
     const totalW = bars * barW + (bars - 1) * gap;
     const startX = Math.round((w - totalW) / 2);
-    const baseY = h - 22;
+    const baseY = h - 13;
     for (let i = 0; i < bars; i++) {
       const level = state.reducedMotion
         ? 0.36 + 0.38 * Math.abs(Math.sin(i * 0.72 + 0.6))
         : 0.24 + 0.68 * Math.abs(Math.sin(timeSec * (2.5 + (i % 4) * 0.55) + i * 0.65));
-      const bh = Math.round(level * 28);
+      const bh = Math.round(level * 17);
       ctx.fillStyle = i >= 8 ? pal.crimsonHi : i >= 5 ? pal.amber : pal.cad;
       ctx.fillRect(startX + i * (barW + gap), baseY - bh, barW, bh);
     }
@@ -769,9 +898,9 @@
     ctx.save();
     ctx.globalAlpha = 0.20;
     ctx.fillStyle = pal.ink;
-    const shift = state.reducedMotion ? 0 : Math.floor((timeSec * 12) % 4);
-    for (let y = shift; y < h; y += 4) {
-      ctx.fillRect(0, y, w, 1.5);
+    const shift = state.reducedMotion ? 0 : Math.floor((timeSec * 12) % 3);
+    for (let y = shift; y < h; y += 3) {
+      ctx.fillRect(0, y, w, 1);
     }
     ctx.restore();
   }
@@ -808,13 +937,14 @@
     });
   }
 
-  function parseSpriteFrames(meta, img, defaultPlacement) {
+  function parseSpriteFrames(meta, img, defaultPlacement, scale) {
+    const sc = scale || 1;
     const rects = [];
     const names = [];
     const nameToIdx = {};
     if (meta && Array.isArray(meta.frames) && meta.frames.length && typeof meta.frames[0] === "string") {
-      const fw = Number(meta.frameW || defaultPlacement.w);
-      const fh = Number(meta.frameH || defaultPlacement.h);
+      const fw = Math.round(Number(meta.frameW || defaultPlacement.w) * sc);
+      const fh = Math.round(Number(meta.frameH || defaultPlacement.h) * sc);
       const cols = Number(meta.cols || meta.frames.length);
       meta.frames.forEach((n, i) => {
         names.push(n);
@@ -827,12 +957,17 @@
           const n = f.name || `frame_${i}`;
           names.push(n);
           nameToIdx[n] = i;
-          rects.push({ x: f.x, y: f.y, w: f.w, h: f.h });
+          rects.push({
+            x: Math.round(f.x * sc),
+            y: Math.round(f.y * sc),
+            w: Math.round(f.w * sc),
+            h: Math.round(f.h * sc)
+          });
         }
       });
     } else if (img && img.naturalWidth && img.naturalHeight) {
-      const fw = Number((meta && meta.frameW) || defaultPlacement.w);
-      const fh = Number((meta && meta.frameH) || defaultPlacement.h);
+      const fw = Math.round(Number((meta && meta.frameW) || defaultPlacement.w) * sc);
+      const fh = Math.round(Number((meta && meta.frameH) || defaultPlacement.h) * sc);
       const count = Math.max(1, Math.round(img.naturalWidth / fw));
       for (let i = 0; i < count; i++) {
         const n = `frame_${i}`;
@@ -844,6 +979,26 @@
     return { rects, names, nameToIdx };
   }
 
+  function parseGlowFrames(meta, count, scale) {
+    const sc = scale || 1;
+    const fw = Math.round(Number((meta && meta.glowFrameW) || 64) * sc);
+    const fh = Math.round(Number((meta && meta.glowFrameH) || 84) * sc);
+    const cols = Number((meta && meta.glowCols) || count || 1);
+    const rects = [];
+    for (let i = 0; i < count; i++) {
+      rects.push({ x: (i % cols) * fw, y: Math.floor(i / cols) * fh, w: fw, h: fh });
+    }
+    return {
+      rects,
+      dest: {
+        x: Math.round(Number((meta && meta.glowOffsetX) || 0) * sc),
+        y: Math.round(Number((meta && meta.glowOffsetY) || 0) * sc),
+        w: fw,
+        h: fh
+      }
+    };
+  }
+
   async function sliceFrameBitmaps(sheetImg, rects) {
     if (typeof window.createImageBitmap !== "function" || !sheetImg || !rects.length) return [];
     try {
@@ -853,6 +1008,17 @@
     } catch (_err) {
       return [];
     }
+  }
+
+  function closeBitmaps(list) {
+    if (!Array.isArray(list)) return;
+    for (let i = 0; i < list.length; i++) {
+      const bmp = list[i];
+      if (bmp && typeof bmp.close === "function") {
+        try { bmp.close(); } catch (_err) {}
+      }
+    }
+    list.length = 0;
   }
 
   function resolveFrameIdx(cs, candidates, fallbackIdx) {
@@ -867,7 +1033,7 @@
     const canvas = dom.charCanvases[name];
     if (!cs || !cs.ready || !canvas || !cs.frames.length) return;
     const idx = Math.max(0, Math.min(cs.frames.length - 1, frameIdx));
-    const ctx = canvas.getContext("2d");
+    const ctx = cs.ctx || (cs.ctx = canvas.getContext("2d"));
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const bmp = cs.bitmaps && cs.bitmaps[idx];
@@ -880,19 +1046,20 @@
     if (name === "mastiff") {
       const glowAlpha = Math.max(0, Math.min(1, Number(cs.eyeGlow) || 0));
       if (glowAlpha > 0.005) {
+        const dst = cs.glowRect || { x: 0, y: 0, w: canvas.width, h: canvas.height };
         const gBmp = cs.glowBitmaps && cs.glowBitmaps[idx];
         if (gBmp) {
           ctx.save();
           ctx.globalCompositeOperation = "screen";
           ctx.globalAlpha = glowAlpha;
-          ctx.drawImage(gBmp, 0, 0, canvas.width, canvas.height);
+          ctx.drawImage(gBmp, dst.x, dst.y, dst.w, dst.h);
           ctx.restore();
         } else if (cs.glowImg) {
-          const f = cs.frames[idx];
+          const gf = (cs.glowFrames && cs.glowFrames[idx]) || cs.frames[idx];
           ctx.save();
           ctx.globalCompositeOperation = "screen";
           ctx.globalAlpha = glowAlpha;
-          ctx.drawImage(cs.glowImg, f.x, f.y, f.w, f.h, 0, 0, canvas.width, canvas.height);
+          ctx.drawImage(cs.glowImg, gf.x, gf.y, gf.w, gf.h, dst.x, dst.y, dst.w, dst.h);
           ctx.restore();
         }
       }
@@ -1326,20 +1493,32 @@
     }
   }
 
-  function stepAndDrawSteam(now, dt) {
+  function stepAndDrawSteam(now) {
     if (!dom.steamCanvas) return;
-    const ctx = dom.steamCanvas.getContext("2d");
-    if (!ctx) return;
+    const minIntervalMs = state.deviceTier === "constrained" ? 100 : 33;
+    if (now - state.lastSteamDrawTs < minIntervalMs) return;
+    const dt = Number.isFinite(state.lastSteamDrawTs) && state.lastSteamDrawTs > 0
+      ? Math.min(0.1, Math.max(0.001, (now - state.lastSteamDrawTs) / 1000))
+      : 0.033;
+    state.lastSteamDrawTs = now;
 
     if (!state.reducedMotion && state.view === "workshop" && now - state.lastAmbientSteamAt > 3100) {
       state.lastAmbientSteamAt = now;
       spawnMastiffSteam(2, false);
     }
 
+    if (!state.steamPuffs.length && !state.steamCanvasHasPixels) return;
+    const ctx = state.steamCtx || (state.steamCtx = dom.steamCanvas.getContext("2d"));
+    if (!ctx) return;
+
     ctx.clearRect(0, 0, dom.steamCanvas.width, dom.steamCanvas.height);
-    if (!state.steamPuffs.length) return;
+    if (!state.steamPuffs.length) {
+      state.steamCanvasHasPixels = false;
+      return;
+    }
 
     const pal = state.palette || readTokenPalette();
+    let drewAny = false;
     for (let i = state.steamPuffs.length - 1; i >= 0; i--) {
       const p = state.steamPuffs[i];
       p.age += dt;
@@ -1350,7 +1529,9 @@
       const u = p.age / p.life;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
-      p.vx *= 0.98;
+      p.vx *= 0.96;
+      const lx = p.x - STEAM_ORIGIN_X;
+      const ly = p.y - STEAM_ORIGIN_Y;
       const radius = p.r * (1 + u * 1.45);
       const alpha = (1 - u) * (1 - u) * 0.85;
 
@@ -1360,36 +1541,59 @@
       ctx.strokeStyle = pal.ink;
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.arc(lx, ly, radius, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
+      drewAny = true;
     }
+    state.steamCanvasHasPixels = drewAny;
   }
 
-  // Frame-budget-aware master loop: zero off-screen canvas work during camera flight or CRT/TV focus!
+  function stopMasterLoop() {
+    if (state.masterRafId) {
+      cancelAnimationFrame(state.masterRafId);
+      state.masterRafId = 0;
+    }
+    state.masterLoopActive = false;
+    state.lastFrameTs = 0;
+  }
+
+  function startMasterLoop() {
+    if (document.hidden || state.view === "crt") {
+      stopMasterLoop();
+      return;
+    }
+    if (state.masterRafId) return;
+    state.masterLoopActive = true;
+    state.lastFrameTs = 0;
+    state.masterRafId = requestAnimationFrame(masterLoop);
+  }
+
+  // Demand-driven master loop: completely halted when tab is hidden or zoomed into a CRT!
   function masterLoop(now) {
+    state.masterRafId = 0;
+    if (document.hidden || state.view === "crt") {
+      state.masterLoopActive = false;
+      state.lastFrameTs = 0;
+      return;
+    }
+
     const dt = state.lastFrameTs ? Math.min(0.05, Math.max(0.001, (now - state.lastFrameTs) / 1000)) : 0.016;
     state.lastFrameTs = now;
 
-    if (document.visibilityState === "visible") {
-      const camAnimating = Boolean(Cam() && typeof Cam().isAnimating === "function" && Cam().isAnimating());
+    const camAnimating = Boolean(Cam() && typeof Cam().isAnimating === "function" && Cam().isAnimating());
 
-      if (state.view === "crt") {
-        // Focused CRT: 100% GPU/CPU reserved for single live <video> — zero off-screen cast/TV/steam redraws!
-      } else if (state.view === "tv") {
-        // Focused TV: step ONLY CI peeking over the wooden TV bezel!
-        stepCharacter("ci", now, dt);
-      } else {
-        // Workshop overview or character speaker focus
-        stepCharacter("mali", now, dt);
-        stepCharacter("nell", now, dt);
-        stepCharacter("ci", now, dt);
-        stepCharacter("mastiff", now, dt);
-        if (!camAnimating) {
-          stepAndDrawSteam(now, dt);
-          drawFounderTvCanvas(now / 1000);
-        }
+    if (state.view === "tv") {
+      stepCharacter("ci", now, dt);
+    } else {
+      stepCharacter("mali", now, dt);
+      stepCharacter("nell", now, dt);
+      stepCharacter("ci", now, dt);
+      stepCharacter("mastiff", now, dt);
+      if (!camAnimating) {
+        stepAndDrawSteam(now);
+        drawFounderTvCanvas(now / 1000, false);
       }
     }
 
@@ -1398,43 +1602,65 @@
 
   async function loadAllCharactersAndVents() {
     const names = ["mali", "nell", "ci", "mastiff"];
-    const [all4Bg, ...charRes] = await Promise.all([
-      loadAndDecodeImage(ALL4_BG_URL, dom.artBg || null),
-      ...names.map(async (name) => {
+    const useHalf = state.deviceTier !== "full";
+    const useBitmaps = state.spriteRenderMode === "bitmap";
+
+    const charRes = await Promise.all(
+      names.map(async (name) => {
         const spec = CHAR_SPECS[name];
-        const [meta, sheetImg] = await Promise.all([
-          fetch(spec.animUrl, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          loadAndDecodeImage(spec.sheetUrl)
-        ]);
-        if (!meta || !sheetImg || !sheetImg.naturalWidth) {
-          return { name, meta: null, sheetImg: null, parsed: null, bitmaps: [], glowImg: null, glowBitmaps: [] };
+        const meta = await fetch(spec.animUrl, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (!meta) {
+          return { name, meta: null, sheetImg: null, parsed: null, bitmaps: [], glowImg: null, glowBitmaps: [], glowParsed: null, scale: 1 };
         }
-        const parsed = parseSpriteFrames(meta, sheetImg, spec.defaultPlacement);
-        const [bitmaps, glowImg] = await Promise.all([
-          sliceFrameBitmaps(sheetImg, parsed.rects),
-          meta.glowSheet ? loadAndDecodeImage(meta.glowSheet) : Promise.resolve(null)
+        const scale = useHalf && meta.halfSheet ? 0.5 : 1;
+        const targetSheetUrl = (useHalf && meta.halfSheet) || meta.sheet || spec.sheetUrl;
+        const targetGlowUrl = meta.glowSheet ? ((useHalf && meta.halfGlowSheet) || meta.glowSheet) : null;
+        const [sheetImg, glowImg] = await Promise.all([
+          loadAndDecodeImage(targetSheetUrl),
+          targetGlowUrl ? loadAndDecodeImage(targetGlowUrl) : Promise.resolve(null)
         ]);
+        if (!sheetImg || !sheetImg.naturalWidth) {
+          return { name, meta: null, sheetImg: null, parsed: null, bitmaps: [], glowImg: null, glowBitmaps: [], glowParsed: null, scale };
+        }
+        const parsed = parseSpriteFrames(meta, sheetImg, spec.defaultPlacement, scale);
         const validGlowImg = glowImg && glowImg.naturalWidth ? glowImg : null;
-        const glowBitmaps = validGlowImg ? await sliceFrameBitmaps(validGlowImg, parsed.rects) : [];
-        return { name, meta, sheetImg, parsed, bitmaps, glowImg: validGlowImg, glowBitmaps };
+        const glowParsed = validGlowImg ? parseGlowFrames(meta, parsed.rects.length, scale) : null;
+        let bitmaps = [];
+        let glowBitmaps = [];
+        let keptSheetImg = sheetImg;
+        let keptGlowImg = validGlowImg;
+        if (useBitmaps) {
+          bitmaps = await sliceFrameBitmaps(sheetImg, parsed.rects);
+          if (bitmaps.length === parsed.rects.length) {
+            try { sheetImg.src = ""; } catch (_err) {}
+            keptSheetImg = null;
+          }
+          if (validGlowImg && glowParsed) {
+            glowBitmaps = await sliceFrameBitmaps(validGlowImg, glowParsed.rects);
+            if (glowBitmaps.length === glowParsed.rects.length) {
+              try { validGlowImg.src = ""; } catch (_err) {}
+              keptGlowImg = null;
+            }
+          }
+        }
+        return { name, meta, sheetImg: keptSheetImg, parsed, bitmaps, glowImg: keptGlowImg, glowBitmaps, glowParsed, scale };
       })
-    ]);
+    );
 
     const loadedMap = {};
     charRes.forEach((entry) => {
-      if (entry.meta && entry.sheetImg && entry.parsed && entry.parsed.rects.length) {
+      if (entry.meta && entry.parsed && entry.parsed.rects.length && (entry.sheetImg || entry.bitmaps.length)) {
         loadedMap[entry.name] = entry;
       }
     });
 
-    const all4Ready = Boolean(all4Bg && all4Bg.naturalWidth && names.every((n) => Boolean(loadedMap[n])));
+    const all4Ready = names.every((n) => Boolean(loadedMap[n]));
     if (!all4Ready) return;
 
-    // Stage all 4 hidden canvases with F0 BEFORE the atomic swap frame
     names.forEach((name) => {
       const spec = CHAR_SPECS[name];
       const cs = state.cast[name];
-      const { meta, sheetImg, parsed, bitmaps, glowImg, glowBitmaps } = loadedMap[name];
+      const { meta, sheetImg, parsed, bitmaps, glowImg, glowBitmaps, glowParsed, scale } = loadedMap[name];
       const layer = dom.charLayers[name];
       const canvas = dom.charCanvases[name];
       if (!layer || !canvas) return;
@@ -1446,12 +1672,18 @@
         h: Number.isFinite(meta.frameH) ? meta.frameH : spec.defaultPlacement.h
       };
 
+      closeBitmaps(cs.bitmaps);
+      if (name === "mastiff") closeBitmaps(cs.glowBitmaps);
+
       cs.meta = meta;
+      cs.scale = scale;
       cs.sheetImg = sheetImg;
       cs.bitmaps = bitmaps;
       if (name === "mastiff") {
         cs.glowImg = glowImg || null;
         cs.glowBitmaps = glowBitmaps || [];
+        cs.glowFrames = glowParsed ? glowParsed.rects : [];
+        cs.glowRect = glowParsed ? glowParsed.dest : { x: 0, y: 0, w: Math.round(pl.w * scale), h: Math.round(pl.h * scale) };
       }
       cs.frames = parsed.rects;
       cs.frameNames = parsed.names;
@@ -1478,19 +1710,16 @@
       layer.style.top = `${pl.y}px`;
       layer.style.width = `${pl.w}px`;
       layer.style.height = `${pl.h}px`;
-      canvas.width = pl.w;
-      canvas.height = pl.h;
+      const cw = Math.max(1, Math.round(pl.w * scale));
+      const ch = Math.max(1, Math.round(pl.h * scale));
+      if (canvas.width !== cw) canvas.width = cw;
+      if (canvas.height !== ch) canvas.height = ch;
+      cs.ctx = canvas.getContext("2d");
       drawCharFrame(name, 0);
     });
 
-    // ATOMIC SINGLE-rAF REVEAL: swap pre-decoded #v2-art-bg + unhide all 4 canvases + stamp staggered origin clocks!
+    // ATOMIC SINGLE-rAF REVEAL: drop CSS Frame-0 fallback and stamp staggered animation clocks!
     requestAnimationFrame((revealNow) => {
-      if (dom.artBg) {
-        dom.artBg.hidden = false;
-        if (dom.art) dom.art.hidden = true;
-      } else if (dom.art) {
-        dom.art.src = ALL4_BG_URL;
-      }
       state.bgPlate = "all4";
       names.forEach((name) => {
         const spec = CHAR_SPECS[name];
@@ -1501,9 +1730,11 @@
         if (name === "mastiff") {
           cs.nextIdleGlowAt = revealNow + 12000 + Math.random() * 13000;
         }
-        if (dom.charLayers[name]) dom.charLayers[name].hidden = false;
+        if (dom.charLayers[name]) {
+          dom.charLayers[name].hidden = false;
+          dom.charLayers[name].classList.add("is-canvas-ready");
+        }
       });
-      // Honor any cold-load click that arrived while ImageBitmaps were decoding
       if (state.view === "character" && state.charWho && state.cast[state.charWho]) {
         const activeCs = state.cast[state.charWho];
         activeCs.phaseOrigin = revealNow;
@@ -1523,12 +1754,9 @@
   }
 
   // =========================================================================
-  // SINGLE PERSISTENT <video> PER OCCUPIED CRT + VISIBLE-VS-BACKGROUND DISCIPLINE
+  // ADAPTIVE CABINET AMBIENT VIDEOS + SINGLE REUSABLE FOCUSED HD VIDEO
   // =========================================================================
   function getLiveVideoByPhysIdx(physIdx) {
-    if (state.reparentedVideo && state.reparentedVideo.physIdx === physIdx && state.reparentedVideo.videoEl) {
-      return state.reparentedVideo.videoEl;
-    }
     const el = dom.screens[physIdx];
     if (!el || !el.classList.contains("is-live")) return null;
     return el.querySelector(".v2-video");
@@ -1543,18 +1771,31 @@
     return vids;
   }
 
+  function releaseVideoElement(videoEl) {
+    if (!videoEl) return;
+    try { videoEl.pause(); } catch (_err) {}
+    videoEl.classList.remove("is-ready");
+    if (videoEl.hasAttribute("src")) {
+      videoEl.removeAttribute("src");
+      try { videoEl.load(); } catch (_err) {}
+    }
+  }
+
   function wakeVideo(videoEl) {
-    if (!videoEl || state.reducedMotion) return;
+    if (!videoEl || state.reducedMotion || document.hidden) return;
     const src = videoEl.dataset.src;
     if (!src) return;
     if (videoEl.getAttribute("src") !== src) {
       videoEl.classList.remove("is-ready");
-      videoEl.addEventListener("loadeddata", () => {
-        if (videoEl.readyState >= 2) videoEl.classList.add("is-ready");
-      }, { once: true });
-      videoEl.addEventListener("error", () => {
-        videoEl.classList.remove("is-ready");
-      }, { once: true });
+      if (!videoEl.__v2Bound) {
+        videoEl.__v2Bound = true;
+        videoEl.addEventListener("loadeddata", () => {
+          if (videoEl.readyState >= 2) videoEl.classList.add("is-ready");
+        });
+        videoEl.addEventListener("error", () => {
+          videoEl.classList.remove("is-ready");
+        });
+      }
       videoEl.preload = "auto";
       videoEl.src = src;
       videoEl.load();
@@ -1565,13 +1806,57 @@
     if (p && typeof p.catch === "function") p.catch(() => {});
   }
 
+  function stopMobileAmbientCycle() {
+    if (state.mobileVideoTimer) {
+      clearInterval(state.mobileVideoTimer);
+      state.mobileVideoTimer = null;
+    }
+  }
+
   function startAmbientCabinetVideos() {
-    if (state.reducedMotion) return;
-    getCabinetLiveVideos().forEach((v) => wakeVideo(v));
+    stopMobileAmbientCycle();
+    if (state.reducedMotion || document.hidden) {
+      pauseOffscreenCabinetVideos(null);
+      return;
+    }
+    const vids = getCabinetLiveVideos();
+    if (!vids.length) return;
+
+    if (state.deviceTier === "constrained") {
+      // Constrained devices stay on crisp 560x315 posters at overview; single video plays on CRT focus!
+      pauseOffscreenCabinetVideos(null);
+      return;
+    }
+
+    if (state.deviceTier === "mobile") {
+      // Mobile tier caps overview to <= 1 active hardware decoder, rotating gently across live CRTs
+      const activateSlot = (k) => {
+        const list = getCabinetLiveVideos();
+        if (!list.length) return;
+        const target = list[k % list.length];
+        list.forEach((v) => {
+          if (v === target) wakeVideo(v);
+          else releaseVideoElement(v);
+        });
+      };
+      activateSlot(state.mobileVideoIdx);
+      if (vids.length > 1) {
+        state.mobileVideoTimer = setInterval(() => {
+          if (state.view === "workshop" && !document.hidden) {
+            state.mobileVideoIdx = (state.mobileVideoIdx + 1) % Math.max(1, getCabinetLiveVideos().length);
+            activateSlot(state.mobileVideoIdx);
+          }
+        }, 5200);
+      }
+      return;
+    }
+
+    // Full desktop tier: all occupied CRTs (3 now, scales cleanly to 5) play simultaneously!
+    vids.forEach((v) => wakeVideo(v));
   }
 
   function resumeTargetCabinetVideo(physIdx) {
-    if (state.reducedMotion) return;
+    if (state.reducedMotion || document.hidden) return;
     const v = getLiveVideoByPhysIdx(physIdx);
     if (v) wakeVideo(v);
   }
@@ -1586,46 +1871,163 @@
     }
   }
 
-  function restoreReparentedVideo() {
-    const rep = state.reparentedVideo;
-    if (!rep || !rep.videoEl || !rep.origParent) return;
-    state.reparentedVideo = null;
-    rep.videoEl.classList.remove("v2-crt-hud-video");
-    if (rep.nextSibling && rep.nextSibling.parentNode === rep.origParent) {
-      rep.origParent.insertBefore(rep.videoEl, rep.nextSibling);
-    } else {
-      rep.origParent.appendChild(rep.videoEl);
+  function unloadFocusedHudVideo() {
+    if (state.hudVideoTimer) {
+      clearTimeout(state.hudVideoTimer);
+      state.hudVideoTimer = null;
     }
-    if (!state.reducedMotion && document.visibilityState === "visible") {
-      const p = rep.videoEl.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+    if (state.hudVideoSeekTimer) {
+      clearTimeout(state.hudVideoSeekTimer);
+      state.hudVideoSeekTimer = null;
+    }
+    state.hudVideoReq = null;
+    state.hudVideoToken += 1;
+    releaseVideoElement(dom.hudVideo);
+  }
+
+  function revealFocusedHudVideo(hv, req) {
+    if (state.hudVideoSeekTimer) {
+      clearTimeout(state.hudVideoSeekTimer);
+      state.hudVideoSeekTimer = null;
+    }
+    if (!hv || !req || req.token !== state.hudVideoToken || state.view !== "crt" || state.activeGameId !== req.gameId) return;
+    req.awaitingSeek = false;
+    hv.classList.add("is-ready");
+    const p = hv.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+    // Enforce single-decoder budget on mobile/portrait; pause underlying ambient videos on desktop
+    if (state.deviceTier === "mobile" || isPortraitLayout()) {
+      getCabinetLiveVideos().forEach((v) => releaseVideoElement(v));
+    } else {
+      pauseOffscreenCabinetVideos(null);
     }
   }
 
-  function reparentVideoForPortraitHud(physIdx, game) {
-    if (!dom.hudMedia) return;
-    if (dom.hudPoster && game) dom.hudPoster.src = game.preview_poster;
-    if (!isPortraitLayout()) {
-      restoreReparentedVideo();
+  function ensureHudVideoListeners(hv) {
+    if (!hv || hv.__v2HudBound) return;
+    hv.__v2HudBound = true;
+    hv.addEventListener("loadeddata", () => {
+      const req = state.hudVideoReq;
+      if (!req || req.token !== state.hudVideoToken || state.view !== "crt" || state.activeGameId !== req.gameId) return;
+      const amb = getLiveVideoByPhysIdx(req.physIdx);
+      let sourceTime = null;
+      if (amb && amb.readyState >= 2 && Number.isFinite(amb.currentTime) && amb.currentTime > 0) {
+        sourceTime = amb.currentTime;
+      } else if (Number.isFinite(req.resumeTime) && req.resumeTime > 0) {
+        sourceTime = req.resumeTime;
+      }
+      if (sourceTime != null && Number.isFinite(hv.duration) && hv.duration > 0) {
+        const targetT = sourceTime % hv.duration;
+        if (Math.abs((hv.currentTime || 0) - targetT) > 0.12) {
+          req.awaitingSeek = true;
+          try { hv.currentTime = targetT; } catch (_err) { req.awaitingSeek = false; }
+          if (req.awaitingSeek) {
+            if (state.hudVideoSeekTimer) clearTimeout(state.hudVideoSeekTimer);
+            state.hudVideoSeekTimer = setTimeout(() => revealFocusedHudVideo(hv, req), 120);
+            return;
+          }
+        }
+      }
+      revealFocusedHudVideo(hv, req);
+    });
+    hv.addEventListener("seeked", () => {
+      const req = state.hudVideoReq;
+      if (!req || !req.awaitingSeek || req.token !== state.hudVideoToken || state.view !== "crt" || state.activeGameId !== req.gameId) return;
+      revealFocusedHudVideo(hv, req);
+    });
+    hv.addEventListener("error", () => {
+      if (state.hudVideoSeekTimer) {
+        clearTimeout(state.hudVideoSeekTimer);
+        state.hudVideoSeekTimer = null;
+      }
+      const req = state.hudVideoReq;
+      if (!req || req.token !== state.hudVideoToken) return;
+      req.awaitingSeek = false;
+      hv.classList.remove("is-ready");
+    });
+  }
+
+  function resolveFocusedPosterSrc(game) {
+    if (!game) return "";
+    if (state.deviceTier !== "constrained" && game.focused_poster) return game.focused_poster;
+    return game.preview_poster || "";
+  }
+
+  function resolveFocusedVideoSrc(game) {
+    if (!game) return "";
+    if (state.deviceTier === "full") {
+      return game.focused_video || game.mobile_focused_video || game.preview_video || "";
+    }
+    if (state.deviceTier === "mobile") {
+      return game.mobile_focused_video || game.focused_video || game.preview_video || "";
+    }
+    return game.preview_video || "";
+  }
+
+  function loadFocusedHudVideo(physIdx, game, resumeTime) {
+    if (!dom.hudMedia || !game) return;
+    const cam = Cam();
+    const geom = (cam && cam.PANE_GEOM && cam.PANE_GEOM[physIdx]) || FALLBACK_PANE_GEOM[physIdx];
+    const focusPos = game.cabinet_focus || (geom && geom.focus) || "50% 50%";
+    if (dom.hudPoster) {
+      dom.hudPoster.src = resolveFocusedPosterSrc(game);
+      dom.hudPoster.style.objectPosition = focusPos;
+    }
+    const hv = dom.hudVideo;
+    if (!hv || state.reducedMotion || document.hidden) {
+      unloadFocusedHudVideo();
       return;
     }
-    if (state.reparentedVideo && state.reparentedVideo.physIdx === physIdx) {
-      if (!state.reducedMotion) wakeVideo(state.reparentedVideo.videoEl);
+    const targetSrc = resolveFocusedVideoSrc(game);
+    if (!targetSrc) {
+      unloadFocusedHudVideo();
       return;
     }
-    restoreReparentedVideo();
-    const screenEl = dom.screens[physIdx];
-    const videoEl = screenEl ? screenEl.querySelector(".v2-video") : null;
-    if (!videoEl || !videoEl.parentNode) return;
-    state.reparentedVideo = {
-      videoEl,
-      origParent: videoEl.parentNode,
-      nextSibling: videoEl.nextSibling,
-      physIdx
+    ensureHudVideoListeners(hv);
+    if (state.hudVideoTimer) {
+      clearTimeout(state.hudVideoTimer);
+      state.hudVideoTimer = null;
+    }
+    if (state.hudVideoSeekTimer) {
+      clearTimeout(state.hudVideoSeekTimer);
+      state.hudVideoSeekTimer = null;
+    }
+
+    hv.style.objectPosition = focusPos;
+
+    const token = ++state.hudVideoToken;
+    const req = {
+      token,
+      physIdx,
+      gameId: game.game_id,
+      targetSrc,
+      resumeTime: Number.isFinite(resumeTime) && resumeTime > 0 ? resumeTime : null,
+      awaitingSeek: false
     };
-    videoEl.classList.add("v2-crt-hud-video");
-    dom.hudMedia.appendChild(videoEl);
-    if (!state.reducedMotion) wakeVideo(videoEl);
+    state.hudVideoReq = req;
+    hv.classList.remove("is-ready");
+
+    const activate = () => {
+      state.hudVideoTimer = null;
+      const cur = state.hudVideoReq;
+      if (!cur || cur.token !== state.hudVideoToken || state.view !== "crt" || state.activeGameId !== cur.gameId || document.hidden) return;
+      if (isPortraitLayout()) {
+        getCabinetLiveVideos().forEach((v) => releaseVideoElement(v));
+      }
+      if (hv.getAttribute("src") === targetSrc && hv.readyState >= 2) {
+        revealFocusedHudVideo(hv, cur);
+        return;
+      }
+      hv.preload = "auto";
+      hv.src = targetSrc;
+      hv.load();
+      const p = hv.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+
+    const delay = isPortraitLayout() ? 0 : 280;
+    if (delay === 0) activate();
+    else state.hudVideoTimer = setTimeout(activate, delay);
   }
 
   function isLivePhysIdx(idx) {
@@ -1677,6 +2079,11 @@
     const g = geom || FALLBACK_PANE_GEOM[idx];
     const glassEl = screenEl.querySelector(".v2-glass");
 
+    screenEl.style.left = `${g.x}px`;
+    screenEl.style.top = `${g.y}px`;
+    screenEl.style.width = `${g.w}px`;
+    screenEl.style.height = `${g.h}px`;
+
     if (isLiveGame(game)) {
       const focusPos = game.cabinet_focus || g.focus || "50% 50%";
       screenEl.classList.add("is-live");
@@ -1693,18 +2100,13 @@
         pane = document.createElement("div");
         pane.className = "v2-pane";
         pane.innerHTML =
-          '<img class="v2-poster" width="1280" height="720" fetchpriority="high">' +
+          '<img class="v2-poster" width="560" height="315" decoding="async">' +
           '<video class="v2-video" muted loop playsinline preload="none" aria-hidden="true"></video>';
         if (glassEl) screenEl.insertBefore(pane, glassEl);
         else screenEl.appendChild(pane);
       }
       const stalePaneCaption = pane.querySelector(".v2-crt-caption");
       if (stalePaneCaption) stalePaneCaption.remove();
-
-      pane.style.left = `${g.x}px`;
-      pane.style.top = `${g.y}px`;
-      pane.style.width = `${g.w}px`;
-      pane.style.height = `${g.h}px`;
 
       // Mount .v2-crt-caption strictly ABOVE .v2-glass inside #v2-screen-{idx} (clipped by #cut{idx})
       let caption = Array.from(screenEl.children).find((el) => el.classList && el.classList.contains("v2-crt-caption"));
@@ -1717,10 +2119,6 @@
       } else if (glassEl && caption.compareDocumentPosition(glassEl) & Node.DOCUMENT_POSITION_FOLLOWING) {
         screenEl.appendChild(caption);
       }
-      caption.style.left = `${g.x}px`;
-      caption.style.top = `${g.y}px`;
-      caption.style.width = `${g.w}px`;
-      caption.style.height = `${g.h}px`;
 
       const poster = pane.querySelector(".v2-poster");
       const video = pane.querySelector(".v2-video");
@@ -1734,6 +2132,7 @@
       }
       if (video) {
         video.dataset.src = game.preview_video;
+        video.dataset.focusedSrc = game.focused_video || game.preview_video;
         video.style.objectPosition = focusPos;
       }
       if (titleEl) titleEl.textContent = game.title;
@@ -1772,10 +2171,6 @@
         if (glassEl) screenEl.insertBefore(standby, glassEl);
         else screenEl.appendChild(standby);
       }
-      standby.style.left = `${g.x}px`;
-      standby.style.top = `${g.y}px`;
-      standby.style.width = `${g.w}px`;
-      standby.style.height = `${g.h}px`;
       const sSlot = standby.querySelector(".v2-standby-slot");
       const sLab = standby.querySelector(".v2-standby-label");
       if (sSlot) sSlot.textContent = `Slot ${slotStr}`;
@@ -1832,7 +2227,7 @@
       dom.mobileCards.innerHTML = live
         .map((g) => `
           <button type="button" class="v2-mcard" data-slot-index="${physIndexOf(g)}" data-open-game="${escapeHtml(g.game_id)}" aria-label="Open ${escapeHtml(g.title)} by ${escapeHtml(g.creator)}">
-            <img class="v2-mcard-thumb" src="${escapeHtml(g.preview_poster)}" alt="" width="112" height="63">
+            <img class="v2-mcard-thumb" src="${escapeHtml(g.preview_poster)}" alt="" width="112" height="63" loading="lazy" decoding="async">
             <span class="v2-mcard-body">
               <span class="v2-mcard-kicker"><span class="v2-mcard-lamp" aria-hidden="true"></span><span>CRT ${escapeHtml(g.slot)} · ${escapeHtml(g.creator)} · ${escapeHtml(g.platform)}</span></span>
               <span class="v2-mcard-title">${escapeHtml(g.title)}</span>
@@ -2018,14 +2413,33 @@
     const openedViaKeyboard = options.source === "keyboard" || state.lastInputWasKeyboard;
     captureReturnState(options.triggerEl || dom.hitCrt[physIdx], game.game_id, openedViaKeyboard);
 
+    const ambBefore = getLiveVideoByPhysIdx(physIdx);
+    const resumeTime = ambBefore && !ambBefore.paused && ambBefore.readyState >= 2 && Number.isFinite(ambBefore.currentTime) && ambBefore.currentTime > 0
+      ? ambBefore.currentTime
+      : null;
+
     hideToast();
     closeCopyFallback();
     cancelActiveSpin();
     hideBalloon(true);
     hideWhisper();
     hideTvHud();
-    // Fix #6: Immediately resume target CRT BEFORE Frame 1 of camera flight (zero black frames/seeks/restarts!)
-    resumeTargetCabinetVideo(physIdx);
+    stopTvOverviewCycle();
+    stopMobileAmbientCycle();
+    unloadFocusedHudVideo();
+    // On portrait mobile, release ambient decoder immediately so single-decoder budget holds before HUD video starts;
+    // on desktop/landscape, resume target ambient CRT BEFORE Frame 1 of camera flight (zero black frames!).
+    if (isPortraitLayout()) {
+      getCabinetLiveVideos().forEach((v) => releaseVideoElement(v));
+      if (dom.hudPoster) {
+        const camObj = Cam();
+        const geomObj = (camObj && camObj.PANE_GEOM && camObj.PANE_GEOM[physIdx]) || FALLBACK_PANE_GEOM[physIdx];
+        dom.hudPoster.src = resolveFocusedPosterSrc(game);
+        dom.hudPoster.style.objectPosition = game.cabinet_focus || (geomObj && geomObj.focus) || "50% 50%";
+      }
+    } else if (state.deviceTier !== "constrained") {
+      resumeTargetCabinetVideo(physIdx);
+    }
 
     state.view = "crt";
     state.activeGameId = game.game_id;
@@ -2038,8 +2452,10 @@
     dom.crtHud.dataset.slotIndex = String(physIdx);
     dom.backdropDismiss.hidden = false;
     syncHighlightUi(null);
+    stopMasterLoop();
 
-    // Hide transparent HUD smoothly during flight; single live cabinet <video> stays unbroken underneath!
+    // Pre-populate HUD & begin loading focused HD video in parallel with the 420ms camera flight
+    populateCrtHud(game, liveIdx, live.length);
     dom.crtHud.classList.remove("is-visible");
     dom.crtHud.hidden = true;
 
@@ -2053,13 +2469,10 @@
 
     const onDone = () => {
       if (state.view !== "crt" || state.activeGameId !== game.game_id) return;
-      // Fix #6: Pause ONLY off-screen invisible cabinet <video> elements once settled on focused CRT!
-      pauseOffscreenCabinetVideos(physIdx);
-      populateCrtHud(game, liveIdx, live.length);
-      if (isPortraitLayout()) reparentVideoForPortraitHud(physIdx, game);
-      else restoreReparentedVideo();
+      pauseOffscreenCabinetVideos(isPortraitLayout() ? null : physIdx);
       dom.crtHud.hidden = false;
       positionProjectedOverlays();
+      loadFocusedHudVideo(physIdx, game, resumeTime);
       requestAnimationFrame(() => dom.crtHud.classList.add("is-visible"));
       dom.hudBack.focus({ preventScroll: true });
     };
@@ -2158,9 +2571,14 @@
       }
     };
 
+    if (state.tvTuneTimer) {
+      clearTimeout(state.tvTuneTimer);
+      state.tvTuneTimer = null;
+    }
     if (flicker && !state.reducedMotion) {
       dom.tvHud.classList.add("is-tuning");
-      setTimeout(() => {
+      state.tvTuneTimer = setTimeout(() => {
+        state.tvTuneTimer = null;
         apply();
         dom.tvHud.classList.remove("is-tuning");
       }, 100);
@@ -2181,7 +2599,9 @@
     cancelActiveSpin();
     hideBalloon(true);
     hideWhisper();
-    restoreReparentedVideo();
+    stopTvOverviewCycle();
+    stopMobileAmbientCycle();
+    unloadFocusedHudVideo();
     dom.crtHud.classList.remove("is-visible");
     dom.crtHud.hidden = true;
 
@@ -2193,6 +2613,9 @@
     syncHighlightUi(null);
 
     hideTvHud();
+    // Pre-populate Founder TV DOM BEFORE camera flight so final settlement frame has zero DOM hitch!
+    renderTvContent(game, 0, false, false);
+    startMasterLoop();
 
     if (options.source !== "silent" && AF()) AF().sfx.zoomIn();
     if (A()) A().trackTvOpen(state.edition, game, options.source || "tv");
@@ -2200,9 +2623,7 @@
 
     const onDone = () => {
       if (state.view !== "tv") return;
-      // Fix #6: Pause off-screen cabinet <video> elements while settled in Founder TV
       pauseOffscreenCabinetVideos(null);
-      renderTvContent(game, 0, false, false);
       dom.tvHud.hidden = false;
       if (!isPortraitLayout()) {
         dom.tvKnobTop.hidden = false;
@@ -2411,7 +2832,7 @@
     cancelActiveSpin();
     hideWhisper();
     hideTvHud();
-    restoreReparentedVideo();
+    unloadFocusedHudVideo();
     dom.crtHud.classList.remove("is-visible");
     dom.crtHud.hidden = true;
 
@@ -2445,6 +2866,7 @@
     if (state.cast[who]) {
       state.cast[who].phaseOrigin = Math.min(state.cast[who].phaseOrigin, performance.now());
     }
+    startMasterLoop();
     startAmbientCabinetVideos();
 
     dom.balloon.classList.remove("is-mali", "is-nell", "is-ci", "is-right", "is-top", "is-closing");
@@ -2532,7 +2954,7 @@
     cancelActiveSpin();
     hideBalloon(false);
     hideTvHud();
-    restoreReparentedVideo();
+    unloadFocusedHudVideo();
     dom.crtHud.classList.remove("is-visible");
     dom.crtHud.hidden = true;
     dom.backdropDismiss.hidden = true;
@@ -2549,7 +2971,9 @@
     if (prevView !== "workshop" && AF()) AF().sfx.zoomOut();
     if (pushHistory !== false) syncUrlHash("", true);
     syncHighlightUi(null);
-    // Fix #6: Immediately resume all live cabinet <video> elements BEFORE Frame 1 of pull-back flight!
+    startMasterLoop();
+    startTvOverviewCycle();
+    // Immediately resume ambient cabinet videos BEFORE Frame 1 of pull-back flight!
     startAmbientCabinetVideos();
 
     if (Cam()) {
@@ -3040,7 +3464,8 @@
           A().trackShare(pending.shareMeta.edition, pending.shareMeta.game, pending.shareMeta.surface, pending.text, "manual_copy");
         }
         showToast("Copied", 1800);
-        setTimeout(closeCopyFallback, 160);
+        if (state.copyCloseTimer) clearTimeout(state.copyCloseTimer);
+        state.copyCloseTimer = setTimeout(() => { state.copyCloseTimer = null; closeCopyFallback(); }, 160);
       });
     }
 
@@ -3092,28 +3517,28 @@
     });
 
     // Resize, orientation, history, visibility & genuine tab return
+    let resizeRaf = 0;
     const onViewportChange = () => {
-      if (state.view === "crt") {
-        const g = findLiveGameById(state.activeGameId);
-        if (g) {
-          if (isPortraitLayout()) reparentVideoForPortraitHud(state.activePhysIdx, g);
-          else restoreReparentedVideo();
-          syncDesktopOnlySubactions(g);
-        }
-      } else {
-        restoreReparentedVideo();
-        if (state.view === "tv") {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        if (state.view === "crt") {
+          const g = findLiveGameById(state.activeGameId);
+          if (g) syncDesktopOnlySubactions(g);
+        } else if (state.view === "tv") {
           const g = findLiveGameById(state.tvGameId);
           if (g) syncDesktopOnlySubactions(g);
         }
-      }
-      if (Cam()) {
-        Cam().setParallaxEnabled(state.view === "workshop" && !isPortraitLayout() && !state.reducedMotion);
-        Cam().snapToView(state.view, state.activePhysIdx);
-      }
+        if (Cam()) {
+          Cam().setParallaxEnabled(state.view === "workshop" && !isPortraitLayout() && !state.reducedMotion);
+        }
+      });
     };
-    window.addEventListener("resize", onViewportChange);
-    window.addEventListener("orientationchange", () => setTimeout(onViewportChange, 120));
+    window.addEventListener("resize", onViewportChange, { passive: true });
+    window.addEventListener("orientationchange", () => {
+      if (state.orientTimer) clearTimeout(state.orientTimer);
+      state.orientTimer = setTimeout(() => { state.orientTimer = null; onViewportChange(); }, 120);
+    }, { passive: true });
     window.addEventListener("popstate", () => applyHashRoute(false));
     window.addEventListener("hashchange", () => applyHashRoute(false));
 
@@ -3121,14 +3546,53 @@
       if (document.hidden) {
         if (A()) A().markTabHiddenOrBlurred();
         if (AF()) AF().setAmbient(false);
+        stopMasterLoop();
+        stopTvOverviewCycle();
+        stopMobileAmbientCycle();
+        if (state.hudVideoTimer) {
+          clearTimeout(state.hudVideoTimer);
+          state.hudVideoTimer = null;
+        }
+        if (state.hudVideoSeekTimer) {
+          clearTimeout(state.hudVideoSeekTimer);
+          state.hudVideoSeekTimer = null;
+        }
         getCabinetLiveVideos().forEach((v) => { try { v.pause(); } catch (_err) {} });
+        if (dom.hudVideo) { try { dom.hudVideo.pause(); } catch (_err) {} }
       } else {
         if (AF() && AF().isSfxEnabled()) AF().setAmbient(true);
-        if (state.view === "crt") resumeTargetCabinetVideo(state.activePhysIdx);
-        else if (state.view !== "tv") startAmbientCabinetVideos();
+        if (state.view === "crt") {
+          if (dom.hudVideo && dom.hudVideo.getAttribute("src")) {
+            const p = dom.hudVideo.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            resumeTargetCabinetVideo(state.activePhysIdx);
+            const g = findLiveGameById(state.activeGameId);
+            if (g) loadFocusedHudVideo(state.activePhysIdx, g);
+          }
+        } else {
+          startMasterLoop();
+          if (state.view === "workshop") startTvOverviewCycle();
+          if (state.view !== "tv") startAmbientCabinetVideos();
+        }
         runTabReturnCheck();
       }
     });
+
+    window.addEventListener("pagehide", () => {
+      stopMasterLoop();
+      stopTvOverviewCycle();
+      stopMobileAmbientCycle();
+      stopTypingTimer();
+      cancelActiveSpin();
+      unloadFocusedHudVideo();
+      getCabinetLiveVideos().forEach((v) => releaseVideoElement(v));
+      Object.keys(state.cast).forEach((k) => {
+        closeBitmaps(state.cast[k].bitmaps);
+        if (k === "mastiff") closeBitmaps(state.cast[k].glowBitmaps);
+      });
+    });
+
     window.addEventListener("blur", () => {
       if (A()) A().markTabHiddenOrBlurred();
     });
@@ -3139,16 +3603,21 @@
     if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === "function") {
       reducedMotionQuery.addEventListener("change", (ev) => {
         state.reducedMotion = ev.matches;
+        state.deviceTier = detectDeviceTier(state.reducedMotion);
         if (Cam()) {
           Cam().setReducedMotion(state.reducedMotion);
           Cam().setParallaxEnabled(state.view === "workshop" && !isPortraitLayout() && !state.reducedMotion);
         }
         if (state.reducedMotion) {
           completeTyping();
+          stopTvOverviewCycle();
+          stopMobileAmbientCycle();
+          unloadFocusedHudVideo();
           getCabinetLiveVideos().forEach((v) => { try { v.pause(); } catch (_err) {} });
           state.steamPuffs = [];
-          drawFounderTvCanvas(0);
+          drawFounderTvCanvas(0, true);
         } else {
+          startTvOverviewCycle();
           startAmbientCabinetVideos();
         }
       });
@@ -3202,11 +3671,16 @@
         whisperOpen: state.whisperOpen,
         sfxEnabled: Boolean(AF() && AF().isSfxEnabled()),
         reducedMotion: state.reducedMotion,
+        deviceTier: state.deviceTier,
+        spriteRenderMode: state.spriteRenderMode,
+        masterLoopActive: Boolean(state.masterLoopActive),
+        tvTimerActive: Boolean(state.tvPreviewTimer),
         camera: Cam() ? Cam().getState() : null,
         coinLamps: AF() ? AF().getLitGameIds(edId) : [],
         cast: castSummary,
         steamCount: state.steamPuffs.length,
-        videoCount: document.querySelectorAll("video").length
+        videoCount: document.querySelectorAll("video").length,
+        activeVideoDecoders: Array.from(document.querySelectorAll("video")).filter((v) => !v.paused && v.readyState >= 2).length
       };
     },
     getTypingState() {
@@ -3277,6 +3751,8 @@
   // BOOTSTRAP
   // =========================================================================
   async function init() {
+    state.deviceTier = detectDeviceTier(state.reducedMotion);
+    state.spriteRenderMode = detectSpriteRenderMode();
     readTokenPalette();
 
     if (AF()) {
@@ -3314,7 +3790,7 @@
 
     hydrateCabinetFromEdition();
     startTvOverviewCycle();
-    drawFounderTvCanvas(0);
+    drawFounderTvCanvas(0, true);
 
     const intent = parseHashIntent();
     const arrivalGame = intent && intent.type === "game" ? findLiveGameById(intent.id) : null;
@@ -3328,7 +3804,7 @@
 
     if (intent) applyHashRoute(false);
 
-    state.masterRafId = requestAnimationFrame(masterLoop);
+    startMasterLoop();
   }
 
   if (document.readyState === "loading") {

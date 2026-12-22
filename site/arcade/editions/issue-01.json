@@ -50,9 +50,9 @@
       "requires_account": false,
       "requires_payment": false,
       "url": "https://opengame.io/g/nkm2fptgip",
-      "preview_video": "/arcade/media/betrayal-cabinet-12s.mp4",
+      "preview_video": "/arcade/media/betrayal-ambient-12s.mp4",
       "preview_poster": "/arcade/media/betrayal-poster.webp",
-      "dev_portrait": "/arcade/media/interprex-avatar.png",
+      "dev_portrait": "/arcade/media/interprex-avatar.webp",
       "social_image": "/arcade/social/og-issue-01-game-01.jpg",
       "editorial_verdict": "Heaven and hell are at war. You're Cain. If either side wins, you lose.",
       "mali_line": "An immortal who has to keep moving, and anyone who hits him dies. I'd start there.",
@@ -74,7 +74,10 @@
       ],
       "playability_verified": true,
       "playability_verified_at": "2026-12-20T18:00:00Z",
-      "playability_verified_by": "verified logged-out desktop audit (Interprex + Drake McTine)"
+      "playability_verified_by": "verified logged-out desktop audit (Interprex + Drake McTine)",
+      "focused_video": "/arcade/media/betrayal-focused-12s.mp4",
+      "mobile_focused_video": "/arcade/media/betrayal-mobile-12s.mp4",
+      "focused_poster": "/arcade/media/betrayal-poster-hd.webp"
     },
     {
       "slot": "02",
@@ -101,9 +104,9 @@
       "requires_account": false,
       "requires_payment": false,
       "url": "https://drakemctine.itch.io/talagaris-thirteen-roads-demo",
-      "preview_video": "/arcade/media/talagaris-cabinet-12s.mp4",
+      "preview_video": "/arcade/media/talagaris-ambient-12s.mp4",
       "preview_poster": "/arcade/media/talagaris-poster.webp",
-      "dev_portrait": "/arcade/media/drake-avatar.png",
+      "dev_portrait": "/arcade/media/drake-avatar.webp",
       "social_image": "/arcade/social/og-issue-01-game-02.jpg",
       "editorial_verdict": "The Cinder Hoof Tavern was where Drake's tabletop party gathered. You can visit it in the demo and meet Gildarius, the first character Drake ever played.",
       "mali_line": "Even the enemies have their own decks. Good luck guessing what they're holding.",
@@ -125,7 +128,10 @@
       ],
       "playability_verified": true,
       "playability_verified_at": "2026-12-20T18:00:00Z",
-      "playability_verified_by": "verified logged-out desktop audit (Interprex + Drake McTine)"
+      "playability_verified_by": "verified logged-out desktop audit (Interprex + Drake McTine)",
+      "focused_video": "/arcade/media/talagaris-focused-12s.mp4",
+      "mobile_focused_video": "/arcade/media/talagaris-mobile-12s.mp4",
+      "focused_poster": "/arcade/media/talagaris-poster-hd.webp"
     },
     {
       "slot": "03",
@@ -153,9 +159,9 @@
       "requires_payment": false,
       "url": "https://www.spawn.co/@chocopuff/one-hit-kill",
       "cabinet_focus": "48% 50%",
-      "preview_video": "/arcade/media/one-hit-kill-cabinet-12s.mp4",
+      "preview_video": "/arcade/media/one-hit-kill-ambient-12s.mp4",
       "preview_poster": "/arcade/media/one-hit-kill-poster.webp",
-      "dev_portrait": "/arcade/media/chocopuff-avatar.png",
+      "dev_portrait": "/arcade/media/chocopuff-avatar.webp",
       "social_image": "/arcade/social/og-issue-01-game-03.jpg",
       "editorial_verdict": "One clean hit ends the fight. Read your opponent, manage your stamina and find the opening in this sword-fighting boss rush through an Asian-inspired underworld.",
       "mali_line": "One mistake and you're done. I like that. Let's see how good your timing really is.",
@@ -177,7 +183,10 @@
       ],
       "playability_verified": true,
       "playability_verified_at": "2026-12-21T20:56:00Z",
-      "playability_verified_by": "independently verified browser-playable + Spawn public profile/moment audit"
+      "playability_verified_by": "independently verified browser-playable + Spawn public profile/moment audit",
+      "focused_video": "/arcade/media/one-hit-kill-focused-12s.mp4",
+      "mobile_focused_video": "/arcade/media/one-hit-kill-mobile-12s.mp4",
+      "focused_poster": "/arcade/media/one-hit-kill-poster-hd.webp"
     },
     {
       "slot": "04",

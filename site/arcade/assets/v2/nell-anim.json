@@ -1,9 +1,9 @@
 {
   "name": "nell",
-  "originX": 1252,
-  "originY": 390,
-  "frameW": 420,
-  "frameH": 551,
+  "originX": 1394,
+  "originY": 451,
+  "frameW": 278,
+  "frameH": 490,
   "sheet": "/arcade/assets/v2/nell-sheet.webp",
   "frames": [
     "idle_work",
@@ -12,5 +12,8 @@
     "look_visitor",
     "talk_open",
     "talk_smile"
-  ]
+  ],
+  "cols": 3,
+  "rows": 2,
+  "halfSheet": "/arcade/assets/v2/nell-sheet-half.webp"
 }

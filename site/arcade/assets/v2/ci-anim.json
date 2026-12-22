@@ -1,9 +1,9 @@
 {
   "name": "ci",
-  "originX": 0,
-  "originY": 110,
-  "frameW": 260,
-  "frameH": 310,
+  "originX": 58,
+  "originY": 120,
+  "frameW": 148,
+  "frameH": 148,
   "sheet": "/arcade/assets/v2/ci-sheet.webp",
   "frames": [
     "idle_rest",
@@ -12,5 +12,8 @@
     "tv_react_perk",
     "look_down_tv",
     "perk_mid"
-  ]
+  ],
+  "cols": 3,
+  "rows": 2,
+  "halfSheet": "/arcade/assets/v2/ci-sheet-half.webp"
 }

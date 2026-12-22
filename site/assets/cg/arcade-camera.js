@@ -248,12 +248,14 @@
 
     // Single rAF loop & resize bindings
     rafId: 0,
+    resizeRafId: 0,
     lastTs: 0,
     resizeBound: false,
     resizeObserver: null,
     mediaQuery: null,
     onMediaChange: null,
-    onResizeBound: null
+    onResizeBound: null,
+    onVisibilityBound: null
   };
 
   function isPortraitActive() {
@@ -596,8 +598,13 @@
 
   function clampStageScroll() {
     if (!internal.stageEl) return;
-    internal.stageEl.scrollTop = 0;
-    internal.stageEl.scrollLeft = 0;
+    if (internal.stageEl.scrollTop !== 0) internal.stageEl.scrollTop = 0;
+    if (internal.stageEl.scrollLeft !== 0) internal.stageEl.scrollLeft = 0;
+  }
+
+  function setCameraMoving(_moving) {
+    // .v2-cabinet keeps permanent will-change: transform so Chromium does not re-rasterize
+    // the 1672x941 painted cabinet at 6.5x scale (cc/tile_memory explosion) when zooms settle.
   }
 
   function applyTransformAndNotify() {
@@ -646,11 +653,14 @@
     }
     internal.rafId = 0;
     internal.lastTs = 0;
+    setCameraMoving(false);
   }
 
   function ensureLoop() {
     if (internal.rafId || typeof requestAnimationFrame !== "function") return;
+    if (typeof document !== "undefined" && document.hidden) return;
     internal.lastTs = 0;
+    setCameraMoving(true);
     internal.rafId = requestAnimationFrame(stepFrame);
   }
 
@@ -699,6 +709,7 @@
       internal.renderTx = internal.tx;
       internal.renderTy = internal.ty;
       internal.animating = false;
+      setCameraMoving(false);
 
       const done = internal.onComplete;
       internal.onComplete = null;
@@ -744,6 +755,7 @@
       internal.rafId = requestAnimationFrame(stepFrame);
     } else {
       internal.lastTs = 0;
+      setCameraMoving(false);
     }
   }
 
@@ -959,11 +971,6 @@
       };
     }
 
-    if (typeof document !== "undefined") {
-      const cutTvPath = document.getElementById("cutTv-path");
-      if (cutTvPath) cutTvPath.setAttribute("d", internal.tvGeo.clipPathD);
-    }
-
     rebuildHudClipPaths();
     if (internal.view === "tv") {
       snapToView("tv", internal.activePhysIdx);
@@ -1029,11 +1036,17 @@
     if (internal.resizeBound || typeof window === "undefined") return;
     internal.resizeBound = true;
 
-    internal.onResizeBound = () => {
-      if (!internal.initialized) return;
-      measureStageBox();
-      snapToView(internal.view, internal.activePhysIdx);
+    const scheduleSnap = () => {
+      if (!internal.initialized || internal.resizeRafId) return;
+      internal.resizeRafId = requestAnimationFrame(() => {
+        internal.resizeRafId = 0;
+        if (!internal.initialized) return;
+        measureStageBox();
+        snapToView(internal.view, internal.activePhysIdx);
+      });
     };
+
+    internal.onResizeBound = scheduleSnap;
 
     window.addEventListener("resize", internal.onResizeBound, { passive: true });
     window.addEventListener("orientationchange", internal.onResizeBound, { passive: true });
@@ -1045,10 +1058,21 @@
         const prevH = internal.stageH;
         measureStageBox();
         if (internal.stageW !== prevW || internal.stageH !== prevH) {
-          snapToView(internal.view, internal.activePhysIdx);
+          scheduleSnap();
         }
       });
       internal.resizeObserver.observe(internal.stageEl);
+    }
+
+    if (typeof document !== "undefined") {
+      internal.onVisibilityBound = () => {
+        if (document.hidden) {
+          stopLoop();
+        } else if (internal.animating) {
+          snapToView(internal.view, internal.activePhysIdx);
+        }
+      };
+      document.addEventListener("visibilitychange", internal.onVisibilityBound);
     }
 
     if (typeof window.matchMedia === "function") {

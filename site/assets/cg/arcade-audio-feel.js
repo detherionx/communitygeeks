@@ -327,8 +327,9 @@
       gain.gain.exponentialRampToValueAtTime(gainPeak, now + attack);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
+      let filter = null;
       if (typeof filterFreq === "number" && filterFreq > 0 && typeof ctx.createBiquadFilter === "function") {
-        const filter = ctx.createBiquadFilter();
+        filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
         filter.frequency.setValueAtTime(filterFreq, now);
         osc.connect(filter);
@@ -338,6 +339,11 @@
       }
 
       gain.connect(getOutputNode(ctx));
+      osc.onended = function () {
+        try { osc.disconnect(); } catch (_err) {}
+        if (filter) { try { filter.disconnect(); } catch (_err) {} }
+        try { gain.disconnect(); } catch (_err) {}
+      };
       osc.start(now);
       osc.stop(now + dur + 0.025);
       return true;
@@ -386,6 +392,11 @@
 
       // Randomize start offset inside 1s noise buffer so repeated triggers feel organic
       const offset = Math.random() * Math.max(0.05, buffer.duration - duration - 0.05);
+      src.onended = function () {
+        try { src.disconnect(); } catch (_err) {}
+        try { filter.disconnect(); } catch (_err) {}
+        try { gain.disconnect(); } catch (_err) {}
+      };
       src.start(now, offset);
       src.stop(now + duration + 0.02);
       return true;
@@ -534,6 +545,14 @@
     }
   }
 
+  function suspendAudioContext() {
+    if (!audioCtx || audioCtx.state !== "running" || typeof audioCtx.suspend !== "function") return;
+    try {
+      const p = audioCtx.suspend();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (_err) {}
+  }
+
   function bindGlobalLifecycleOnce() {
     if (state.listenersBound || !hasDocument() || !hasWindow()) return;
     state.listenersBound = true;
@@ -549,14 +568,27 @@
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
-        fadeOutAmbient(true);
+        teardownAmbientNodes();
+        if (ambientStopTimer) {
+          clearTimeout(ambientStopTimer);
+          ambientStopTimer = null;
+        }
+        suspendAudioContext();
       } else {
-        syncAmbient();
+        if (state.sfxEnabled) {
+          ensureAudioGraph();
+          syncAmbient();
+        }
       }
     });
 
     window.addEventListener("pagehide", function () {
-      fadeOutAmbient(true);
+      teardownAmbientNodes();
+      if (ambientStopTimer) {
+        clearTimeout(ambientStopTimer);
+        ambientStopTimer = null;
+      }
+      suspendAudioContext();
     });
   }
 
@@ -674,6 +706,11 @@
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(getOutputNode(ctx));
+          osc.onended = function () {
+            try { osc.disconnect(); } catch (_err) {}
+            try { filter.disconnect(); } catch (_err) {}
+            try { gain.disconnect(); } catch (_err) {}
+          };
           osc.start(now + offset);
           osc.stop(now + offset + 0.11);
 

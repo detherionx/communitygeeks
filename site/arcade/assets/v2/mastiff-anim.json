@@ -1,9 +1,9 @@
 {
   "name": "mastiff",
-  "originX": 1410,
-  "originY": 160,
-  "frameW": 262,
-  "frameH": 300,
+  "originX": 1454,
+  "originY": 176,
+  "frameW": 204,
+  "frameH": 232,
   "sheet": "/arcade/assets/v2/mastiff-sheet.webp",
   "frames": [
     "idle_rest",
@@ -37,5 +37,15 @@
       }
     }
   ],
-  "glowSheet": "/arcade/assets/v2/mastiff-eyes-glow-sheet.webp"
+  "glowSheet": "/arcade/assets/v2/mastiff-eyes-glow-sheet.webp",
+  "cols": 3,
+  "rows": 2,
+  "halfSheet": "/arcade/assets/v2/mastiff-sheet-half.webp",
+  "halfGlowSheet": "/arcade/assets/v2/mastiff-eyes-glow-sheet-half.webp",
+  "glowFrameW": 64,
+  "glowFrameH": 84,
+  "glowCols": 3,
+  "glowRows": 2,
+  "glowOffsetX": 8,
+  "glowOffsetY": 72
 }

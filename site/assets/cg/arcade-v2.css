@@ -228,19 +228,22 @@ body.v2-body {
   top: 0;
   width: 1672px;
   height: 941px;
+  z-index: 1;
   transform-origin: top left;
   will-change: transform;
   isolation: isolate;
   user-select: none;
 }
 
-/* Soft seamless left-edge workshop wall vignette shown ONLY while zoomed onto Founder TV */
+/* Soft seamless left-edge workshop wall vignette mounted on .v2-stage at 1x native viewport DPI
+   (never scaled 6.5x inside .v2-cabinet during Founder TV zoom!) */
 .v2-left-wall-bleed {
   position: absolute;
-  left: -620px;
+  left: 0;
   top: 0;
-  width: 626px;
-  height: 941px;
+  width: 48%;
+  height: 100%;
+  z-index: 0;
   pointer-events: none;
   opacity: var(--v2-tv-bleed-active, 0);
   transition: opacity 240ms ease;
@@ -264,14 +267,17 @@ body.v2-body {
   opacity: 1;
 }
 
+.v2-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .v2-art,
-.v2-defs,
-.v2-screen,
-.v2-tv-preview-wrap,
-.v2-glass,
 .v2-highlight-layer,
 .v2-coin-lamps,
-.v2-steam-canvas,
 .v2-hits {
   position: absolute;
   inset: 0;
@@ -284,7 +290,6 @@ body.v2-body {
   pointer-events: none;
 }
 
-.v2-defs,
 .v2-screen,
 .v2-tv-preview-wrap,
 .v2-glass,
@@ -313,12 +318,16 @@ body.v2-body {
    3. FIVE PHYSICAL CRT SCREENS (z-index: 3) & GLASS OPTICS (z-index: 4)
    ========================================================================= */
 .v2-screen {
+  position: absolute;
   opacity: 1;
   z-index: 3;
 }
 
 .v2-pane {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
   overflow: hidden;
   background: var(--arcade-glass);
@@ -353,6 +362,9 @@ body.v2-body {
    Hidden at rest (IDLE) and while zoomed; strictly <= 1 caption visible simultaneously. */
 .v2-crt-caption {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 6;
   pointer-events: none;
   box-sizing: border-box;
@@ -452,6 +464,9 @@ body.v2-body {
 
 .v2-standby {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -490,6 +505,10 @@ body.v2-body {
 }
 
 .v2-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   mix-blend-mode: normal;
   z-index: 4;
 }
@@ -580,16 +599,20 @@ body.v2-body {
    Permanently opacity: 1 underneath .v2-tv-hud so pulling back never flashes static art!
    ========================================================================= */
 .v2-tv-preview-wrap {
+  position: absolute;
+  left: 38px;
+  top: 273px;
+  width: 137px;
+  height: 119px;
   z-index: 4;
   opacity: 1;
 }
 
 .v2-tv-live-preview {
   position: absolute;
-  left: 38px;
-  top: 273px;
-  width: 137px;
-  height: 119px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -644,12 +667,6 @@ body.v2-body {
   border-radius: 50%;
   background: var(--arcade-crimson-hi);
   box-shadow: 0 0 8px var(--arcade-crimson-hi);
-  animation: v2OnAirPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes v2OnAirPulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--arcade-crimson-hi); }
-  50% { opacity: 0.42; box-shadow: 0 0 2px var(--arcade-crimson); }
 }
 
 .v2-tv-preview-ch {
@@ -735,18 +752,20 @@ body.v2-body {
   stroke: var(--arcade-amber);
   stroke-width: 3.5;
   opacity: 0;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--arcade-amber) 48%, transparent));
+  visibility: hidden;
   transition: opacity 180ms ease;
 }
 
 .v2-highlight-path.is-active {
-  opacity: 0.82;
+  opacity: 0.88;
+  visibility: visible;
 }
 
 .v2-highlight-path.is-spin {
   stroke: var(--arcade-emerald);
   stroke-width: 6;
   opacity: 1;
+  visibility: visible;
 }
 
 .v2-hl-tv {
@@ -759,6 +778,10 @@ body.v2-body {
   pointer-events: none;
 }
 
+.v2-char-layer.is-canvas-ready {
+  background-image: none !important;
+}
+
 .v2-char-canvas {
   display: block;
   width: 100%;
@@ -767,38 +790,47 @@ body.v2-body {
 }
 
 .v2-char-mastiff {
-  left: 1410px;
-  top: 160px;
-  width: 262px;
-  height: 300px;
+  left: 1454px;
+  top: 176px;
+  width: 204px;
+  height: 232px;
   z-index: 6;
+  background: url("/arcade/assets/v2/mastiff-sheet.webp") 0 0 / 300% 200% no-repeat;
 }
 
 .v2-char-mali {
   left: 0;
-  top: 390px;
-  width: 420px;
-  height: 551px;
+  top: 435px;
+  width: 304px;
+  height: 506px;
   z-index: 7;
+  background: url("/arcade/assets/v2/mali-sheet.webp") 0 0 / 300% 300% no-repeat;
 }
 
 .v2-char-nell {
-  left: 1252px;
-  top: 390px;
-  width: 420px;
-  height: 551px;
+  left: 1394px;
+  top: 451px;
+  width: 278px;
+  height: 490px;
   z-index: 7;
+  background: url("/arcade/assets/v2/nell-sheet.webp") 0 0 / 300% 200% no-repeat;
 }
 
 .v2-char-ci {
-  left: 0;
-  top: 110px;
-  width: 260px;
-  height: 310px;
+  left: 58px;
+  top: 120px;
+  width: 148px;
+  height: 148px;
   z-index: 7;
+  background: url("/arcade/assets/v2/ci-sheet.webp") 0 0 / 300% 200% no-repeat;
 }
 
 .v2-steam-canvas {
+  position: absolute;
+  left: 1452px;
+  top: 10px;
+  width: 220px;
+  height: 270px;
   z-index: 8;
   display: block;
 }
@@ -1313,13 +1345,15 @@ body.v2-body {
   opacity: 1;
 }
 
-/* Hidden on desktop so single live cabinet <video> renders with zero duplicate decoding */
+/* Transparent on desktop during zoom flight so live cabinet ambient video shines straight through;
+   once the single reusable #v2-hud-video loads HD, it crossfades smoothly on top at native viewport DPI. */
 .v2-crt-hud-media {
-  display: none;
+  display: block;
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  background: transparent;
 }
 
 .v2-crt-hud-poster,
@@ -1333,8 +1367,8 @@ body.v2-body {
   display: block;
 }
 
-.v2-crt-hud-poster { z-index: 1; opacity: 1; }
-.v2-crt-hud-video { z-index: 2; opacity: 0; transition: opacity 180ms ease; }
+.v2-crt-hud-poster { display: none; z-index: 1; opacity: 1; }
+.v2-crt-hud-video { z-index: 2; opacity: 0; transition: opacity 160ms ease; }
 .v2-crt-hud-video.is-ready { opacity: 1; }
 
 /* Compact top telemetry bar clearing curved CRT top rim — de-boxed, >=44px targets */
@@ -2928,6 +2962,11 @@ body.v2-body {
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .v2-char-mastiff { background-image: url("/arcade/assets/v2/mastiff-sheet-half.webp"); }
+  .v2-char-mali { background-image: url("/arcade/assets/v2/mali-sheet-half.webp"); }
+  .v2-char-nell { background-image: url("/arcade/assets/v2/nell-sheet-half.webp"); }
+  .v2-char-ci { background-image: url("/arcade/assets/v2/ci-sheet-half.webp"); }
+
   html.v2-page,
   body.v2-body {
     height: auto;
@@ -3227,6 +3266,11 @@ body.v2-body {
     width: 100%;
     height: 46%;
     inset: auto;
+    background: var(--arcade-glass);
+  }
+
+  .v2-crt-hud-poster {
+    display: block;
   }
 
   .v2-crt-hud-top,
