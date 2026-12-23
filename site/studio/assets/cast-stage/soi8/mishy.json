@@ -1,0 +1,145 @@
+{
+  "id": "mishy",
+  "image": "/shared/cast-stage/soi8/mishy.webp",
+  "width": 1536,
+  "height": 1152,
+  "cols": 4,
+  "rows": 3,
+  "cellW": 384,
+  "cellH": 384,
+  "frames": [
+    {
+      "name": "idle_a",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "idle_b",
+      "idx": 1,
+      "x": 384,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "high_chamber",
+      "idx": 2,
+      "x": 768,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "high_extend",
+      "idx": 3,
+      "x": 1152,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "high_peak",
+      "idx": 4,
+      "x": 0,
+      "y": 384,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "side_chamber",
+      "idx": 5,
+      "x": 384,
+      "y": 384,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "side_kick",
+      "idx": 6,
+      "x": 768,
+      "y": 384,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "side_peak",
+      "idx": 7,
+      "x": 1152,
+      "y": 384,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "knee_leap",
+      "idx": 8,
+      "x": 0,
+      "y": 768,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "knee_peak",
+      "idx": 9,
+      "x": 384,
+      "y": 768,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "knee_land",
+      "idx": 10,
+      "x": 768,
+      "y": 768,
+      "w": 384,
+      "h": 384
+    }
+  ],
+  "name": "Diya",
+  "role": "Playable",
+  "heightM": 1.68,
+  "anchorX": 192,
+  "anchorY": 356,
+  "standPx": 296,
+  "facing": 1,
+  "idle": [
+    "idle_a",
+    "idle_b"
+  ],
+  "moves": [
+    {
+      "name": "Left Switch High Kick",
+      "frames": [
+        "high_chamber",
+        "high_extend",
+        "high_peak",
+        "high_peak",
+        "high_extend"
+      ],
+      "stepMs": 115
+    },
+    {
+      "name": "Right Roundhouse",
+      "frames": [
+        "side_chamber",
+        "side_kick",
+        "side_peak",
+        "side_peak",
+        "side_chamber"
+      ],
+      "stepMs": 115
+    },
+    {
+      "name": "Flying Knee",
+      "frames": [
+        "knee_leap",
+        "knee_peak",
+        "knee_peak",
+        "knee_land"
+      ],
+      "stepMs": 120
+    }
+  ]
+}

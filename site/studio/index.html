@@ -1,26 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="cg-studio-html">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/studio/">
-<title>Chubby Boys Studios · Communitygeeks Internal Game Production Lab</title>
-<meta name="description" content="Explore three original game worlds inside Chubby Boys Studios, Communitygeeks’ internal game production lab: flagship Astroturfed in Godot 4, the Soi 8: World Brawl Bangkok demo on Spawn, and Nöel in Three.js painterly 3D.">
-<script>document.documentElement.classList.add('js')</script>
+<title>Chubby Boys Studios · Communitygeeks</title>
+<meta name="description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Nöel: The Fight for Christmas.">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/assets/cg/tokens.css?v=c03493b1">
-<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/ensemble-studio-world-800.avif 800w, /assets/home/normalised/ensemble-studio-world.avif 1600w" imagesizes="(max-width: 960px) 100vw, 560px">
-<link rel="stylesheet" href="/assets/cg/studio-showcase.css?v=90b97e42">
 <link rel="stylesheet" href="/assets/cg/chrome.css?v=b843bd3d">
-<link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9">
 <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
+<link rel="stylesheet" href="/assets/cg/integration.css?v=35920e87">
+<style>
+@font-face{font-family:Book;src:url(/studio/assets/fraunces.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:Caption;src:url(/studio/assets/atkinson.woff2) format('woff2');font-weight:100 900;font-display:swap}
+</style>
 <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
-<meta property="og:title" content="Chubby Boys Studios · Communitygeeks Internal Game Production Lab">
-<meta property="og:description" content="Explore three original game worlds inside Chubby Boys Studios, Communitygeeks’ internal game production lab: flagship Astroturfed in Godot 4, the Soi 8: World Brawl Bangkok demo on Spawn, and Nöel in Three.js painterly 3D.">
+<meta property="og:title" content="Chubby Boys Studios">
+<meta property="og:description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Nöel: The Fight for Christmas.">
 <meta property="og:url" content="https://communitygeeks.ai/studio/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/studio-og.jpg">
@@ -28,15 +30,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Isometric Chubby Boys Studios showcase uniting Mali, Madame Orchid, Coach Han, Skater, the Communitygeeks astronaut, The Pressure Baron, the Clockwork Bulldog, and The Warden.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chubby Boys Studios · Communitygeeks Internal Game Production Lab">
-<meta name="twitter:description" content="Explore three original game worlds inside Chubby Boys Studios, Communitygeeks’ internal game production lab: flagship Astroturfed in Godot 4, the Soi 8: World Brawl Bangkok demo on Spawn, and Nöel in Three.js painterly 3D.">
+<meta name="twitter:title" content="Chubby Boys Studios">
+<meta name="twitter:description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Nöel: The Fight for Christmas.">
 <meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/studio-og.jpg">
 <meta name="twitter:image:alt" content="Isometric Chubby Boys Studios showcase uniting Mali, Madame Orchid, Coach Han, Skater, the Communitygeeks astronaut, The Pressure Baron, the Clockwork Bulldog, and The Warden.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
 <script defer src="/assets/cg/analytics.js"></script>
 </head>
-<body>
-<a class="cg-skip" href="#main">Skip to content</a>
+<body class="cg-studio-page" data-cg-variant="b">
+<a class="cg-skip" href="#studio-stage">Skip to content</a>
 <header class="cg-hdr"><div class="cg-w">
   <a class="cg-brand" href="/"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</a>
   <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav" data-menu="Menu" data-close="Close">Menu</button>
@@ -70,351 +72,40 @@
     <a class="cg-btn" href="/contact/">Let’s talk</a>
   </nav>
 </div></header>
-<main id="main">
 
-<section class="studio-hero" id="studio-hero" aria-labelledby="studio-h1">
-  <div class="wrap">
-    <div class="studio-hero-top">
-      <div class="studio-hero-copy">
-        <h1 id="studio-h1" class="h1">Three original worlds.<br>Built with AI, finished by hand.</h1>
-        <p class="studio-hero-lede">Chubby Boys Studios is Communitygeeks’ internal game production lab. We direct the art, lock every character sheet and level blockout, and ship live WebGPU, 3D, and Godot 4 builds to prove what holds up under real production.</p>
-        <div class="studio-hero-acts">
-          <a class="btn btn-fill" href="/arcade/">Open Chubby Boys Arcade</a>
-          <a class="btn btn-line" href="/contact/">Start a conversation</a>
-          <a class="btn btn-line" href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">Play Soi 8 demo</a>
-          <button type="button" class="btn btn-line studio-copy-btn" data-copy-studio-url="https://communitygeeks.ai/studio/" data-copied-message="Studio link copied">Copy studio link</button>
-          <span class="studio-copy-status" data-copy-status aria-live="polite"></span>
-        </div>
-        <div class="studio-copy-fallback" hidden><label class="sr visually-hidden" for="studio-copy-url">Studio page URL</label><input id="studio-copy-url" class="studio-copy-input" type="text" readonly value="https://communitygeeks.ai/studio/"></div>
-      </div>
-      <figure class="studio-hero-art">
-        <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/ensemble-studio-world-800.avif 800w, /assets/home/normalised/ensemble-studio-world.avif 1600w" sizes="(max-width: 960px) 100vw, 560px"><img src="/assets/home/normalised/ensemble-studio-world-800.webp" srcset="/assets/home/normalised/ensemble-studio-world-800.webp 800w, /assets/home/normalised/ensemble-studio-world.webp 1600w" sizes="(max-width: 960px) 100vw, 560px" width="1600" height="900" alt="Isometric studio diorama bringing together Mali, Madame Orchid, Coach Han, Skater, The Pressure Baron, the Clockwork Bulldog, The Warden and the Communitygeeks astronaut." fetchpriority="high" decoding="async"></picture>
-      </figure>
+<main id="main" class="studio-main">
+  <section class="studio-stage" id="studio-stage" aria-label="Chubby Boys Studios interactive pop-up book">
+    <div id="boot">Chubby Boys Studios</div>
+    <div id="hint">Choose a game with the arrow keys and press Enter. Press Space to pause, M for sound, Escape to return. Click or pull the red bookmark to fold the book.</div>
+    <div class="studio-sr-catalogue" aria-label="Chubby Boys Studios game catalogue">
+      <h1>Chubby Boys Studios</h1>
+      <p>Interactive pop-up book showcasing four original game worlds built by Chubby Boys Studios.</p>
+      <article>
+        <h2>Soi 8: World Brawl</h2>
+        <p>Bangkok · Playable demo. Playable in browser on Spawn.</p>
+        <p>Mali has a street full of rivals and very little room. One push kick buys her some space.</p>
+        <p><a href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">Play Soi 8: World Brawl demo on Spawn</a> · <a href="/studio/soi-8/">Open Soi 8 chapter</a></p>
+      </article>
+      <article>
+        <h2>The War of Songs</h2>
+        <p>Thuringia · In development · Early gameplay preview.</p>
+        <p>Cross the bridge with Nell. Beyond the gate, a water dragon waits in the courtyard.</p>
+        <p><a href="/studio/war-of-songs/">Open The War of Songs chapter</a></p>
+      </article>
+      <article>
+        <h2>Astroturfed</h2>
+        <p>The Foundry · Flagship Godot 4 · Active production.</p>
+        <p>A tiny astronaut, a towering mech. Follow CI onto the factory floor to take on the Warden.</p>
+        <p><a href="/studio/astroturfed/">Open Astroturfed chapter</a> · <a href="/research/blockout-to-paint-godot-spatial-contract/">Read spatial teardown</a></p>
+      </article>
+      <article>
+        <h2>Nöel: The Fight for Christmas</h2>
+        <p>Alsace · 3D prototype · Private preview on request.</p>
+        <p>Victor carries an oak staff through the snowy vineyards of Hunawihr in search of Lash.</p>
+        <p><a href="/studio/noel/">Open Nöel chapter</a></p>
+      </article>
     </div>
-    <nav class="world-strip" aria-label="Jump to studio worlds">
-      <a class="world-tile world-tile-ai" href="#world-astroturfed" data-world-jump><span class="tile-rule" aria-hidden="true"></span><div class="world-tile-top"><span class="world-index">01</span><span class="world-tile-status">Flagship · Active production</span></div><strong class="world-tile-name">Astroturfed</strong><span class="world-tile-spec">Godot 4 &amp; Blender · 20-degree blockout-to-paint check</span></a><a class="world-tile world-tile-gaming" href="#world-soi8" data-world-jump><span class="tile-rule" aria-hidden="true"></span><div class="world-tile-top"><span class="world-index">02</span><span class="world-tile-status">Playable Bangkok demo</span></div><strong class="world-tile-name">Soi 8: World Brawl</strong><span class="world-tile-spec">WebGPU 2.5D · 111 HD boss frames, 0 WebGPU errors</span></a><a class="world-tile world-tile-ai" href="#world-noel" data-world-jump><span class="tile-rule" aria-hidden="true"></span><div class="world-tile-top"><span class="world-index">03</span><span class="world-tile-status">3D Prototype</span></div><strong class="world-tile-name">Nöel: Fight for Christmas</strong><span class="world-tile-spec">Three.js painterly 3D · 77 to 88 FPS in Chrome at 1080p</span></a>
-    </nav>
-  </div>
-</section>
-
-<section class="world-chapter" id="world-astroturfed" data-world-track="ai" aria-labelledby="w1-t">
-  <div class="wrap">
-    <div class="world-head">
-      <div class="world-head-main">
-        <div class="world-head-kicker">
-          <span class="world-index">01</span>
-          <span class="world-subtitle">Flagship 2.5D sci-fi co-op brawler in Godot 4 and Blender where we lock AI paint directly to real level geometry.</span>
-        </div>
-        <h2 class="h2" id="w1-t">Astroturfed</h2>
-      </div>
-      <div class="world-acts">
-        <a class="tl" href="/research/blockout-to-paint-godot-spatial-contract/">Read spatial teardown</a>
-        <a class="tl" href="#studio-cast" data-filter-cast="astroturfed" data-focus-cast="warden-ci">Inspect the Astroturfed cast</a>
-      </div>
-    </div>
-    <div class="world-layout">
-      <div class="world-media-col">
-        <div class="world-video-box">
-          <video data-src="/assets/home/normalised/astroturfed-clip.mp4" poster="/assets/home/normalised/astroturfed-poster.webp" preload="none" data-autoplay="1" muted loop playsinline width="1280" height="720" aria-label="Astroturfed 2.5D Godot 4 co-op brawler animated gameplay reel."></video>
-          <button type="button" class="world-play-btn" data-state="paused" data-label-pause="Pause reel" data-label-play="Play reel" aria-pressed="true">
-            <span class="world-play-icon" aria-hidden="true"></span>
-            <span data-play-label>Play reel</span>
-          </button>
-        </div>
-      </div>
-      <div class="world-info-col">
-        <figure class="world-vignette">
-          <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/game-tech-lab-hero-800.avif 800w, /assets/home/normalised/game-tech-lab-hero.avif 1600w" sizes="(max-width: 960px) 100vw, 340px"><img src="/assets/home/normalised/game-tech-lab-hero-800.webp" srcset="/assets/home/normalised/game-tech-lab-hero-800.webp 800w, /assets/home/normalised/game-tech-lab-hero.webp 1600w" sizes="(max-width: 960px) 100vw, 340px" width="1600" height="1000" alt="Two astronauts run a multi-agent game production bench with a holographic character rig, an audio cube and a conveyor line operated by two helper robots." loading="lazy" decoding="async"></picture>
-        </figure>
-        <div class="world-story">
-          <div class="world-story-block">
-            <h3 class="world-story-h">Production brief</h3>
-            <p>Astroturfed is our flagship Godot 4 and Blender 2.5D co-op brawler and active tool-evaluation harness where new models, lighting setups, and agent pipelines face full-room production. Working room by room produced our fixed 20-degree orthographic 3D grey blockout contract alongside bosses CI &amp; The Warden and Pressure Baron &amp; Clockwork Bulldog.</p>
-          </div>
-        </div>
-        <details class="world-tech-drawer">
-          <summary>Production notes &amp; specs</summary>
-          <div class="world-tech-body">
-            <dl class="world-specs">
-              <div><dt>Status</dt><dd>Flagship · Active production &amp; SDK test bed</dd></div>
-              <div><dt>Engine / Stack</dt><dd>Godot 4 &amp; Blender · 2.5D co-op brawler · Multi-agent room pipeline</dd></div>
-              <div><dt>Craft check</dt><dd>20-degree orthographic 3D grey blockout check against stairs, doors, and walkable floors</dd></div>
-            </dl>
-            <div class="world-receipt">
-              <h3 class="world-story-h">What broke &amp; what shipped</h3>
-              <p>Early freehand AI paint passes drifted off stairs, door frames, and walkable floor bounds, so we paint directly over the existing 20-degree 3D grey blockout and check every room against the original geometry before sign-off.</p>
-            </div>
-          </div>
-        </details>
-      </div>
-    </div>
-    <div class="studio-gate-row">
-      <figure class="studio-scrubber" id="studio-scrubber" style="--split:50%">
-        <div class="scrub-toolbar">
-          <span class="scrub-title">Checking painted rooms against level geometry</span>
-          <div class="scrub-presets">
-            <button type="button" class="scrub-preset-btn" data-scrub-preset="85" aria-pressed="false">Show blockout</button>
-            <button type="button" class="scrub-preset-btn" data-scrub-preset="50" aria-pressed="true">Split 50/50</button>
-            <button type="button" class="scrub-preset-btn" data-scrub-preset="15" aria-pressed="false">Show painted room</button>
-          </div>
-        </div>
-        <div class="scrub-legend"><span>3D grey blockout</span><span class="scrub-legend-after">Painted room</span></div>
-        <div class="scrub-stage">
-          <div class="scrub-after"><picture><source type="image/avif" srcset="/assets/home/normalised/astroturfed-gate-after-800.avif 800w, /assets/home/normalised/astroturfed-gate-after.avif 1280w" sizes="(max-width: 900px) 100vw, 660px"><img src="/assets/home/normalised/astroturfed-gate-after-800.webp" srcset="/assets/home/normalised/astroturfed-gate-after-800.webp 800w, /assets/home/normalised/astroturfed-gate-after.webp 1280w" sizes="(max-width: 900px) 100vw, 660px" width="1280" height="960" alt="Finished painted wood and steel staircase landing from Astroturfed after locking camera and palette gates." loading="lazy" decoding="async"></picture></div>
-          <div class="scrub-before"><picture><source type="image/avif" srcset="/assets/home/normalised/astroturfed-gate-before-800.avif 800w, /assets/home/normalised/astroturfed-gate-before.avif 1280w" sizes="(max-width: 900px) 100vw, 660px"><img src="/assets/home/normalised/astroturfed-gate-before-800.webp" srcset="/assets/home/normalised/astroturfed-gate-before-800.webp 800w, /assets/home/normalised/astroturfed-gate-before.webp 1280w" sizes="(max-width: 900px) 100vw, 660px" width="1280" height="960" alt="Unpainted prototype staircase and landing from Astroturfed before human craft gates." loading="lazy" decoding="async"></picture></div>
-          <div class="scrub-divider" aria-hidden="true"></div>
-          <div class="scrub-handle" aria-hidden="true"></div>
-          <input type="range" class="scrub-range" min="5" max="95" value="50" aria-label="Compare 20-degree orthographic 3D grey blockout on the left with finished painted room on the right">
-        </div>
-        <figcaption>We paint over the existing 3D blockout, then check the stairs, doors, and walkable surfaces against the original geometry.</figcaption>
-      </figure>
-      <figure class="studio-gate-aside">
-        <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/astroturfed-podhall-800.avif 800w, /assets/home/normalised/astroturfed-podhall.avif 1600w" sizes="(max-width: 960px) 100vw, 520px"><img src="/assets/home/normalised/astroturfed-podhall-800.webp" srcset="/assets/home/normalised/astroturfed-podhall-800.webp 800w, /assets/home/normalised/astroturfed-podhall.webp 1600w" sizes="(max-width: 960px) 100vw, 520px" width="1600" height="900" alt="Signed White Wing specimen hall from Astroturfed showing a brass overhead lamp, pressure gauge and a large amber specimen pod numbered 084." loading="lazy" decoding="async"></picture>
-        <figcaption>Signed specimen hall (Astroturfed): full-room traversal and painted lighting held to one art direction across passes.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="world-chapter world-chapter-light" id="world-soi8" data-world-track="gaming" aria-labelledby="w2-t">
-  <div class="wrap">
-    <div class="world-head">
-      <div class="world-head-main">
-        <div class="world-head-kicker">
-          <span class="world-index">02</span>
-          <span class="world-subtitle">Playable Bangkok WebGPU 2.5D Muay Thai co-op build on Spawn.</span>
-        </div>
-        <h2 class="h2" id="w2-t">Soi 8: World Brawl</h2>
-      </div>
-      <div class="world-acts">
-        <a class="btn btn-fill" href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">Play Bangkok demo</a>
-        <a class="tl" href="/research/multi-agent-webgpu-retention-craft/">Read Field Note 010</a>
-      </div>
-    </div>
-    <div class="world-layout">
-      <div class="world-media-col">
-        <div class="world-video-box">
-          <video data-src="/assets/home/normalised/soi8-bangkok-clip.mp4" poster="/assets/home/normalised/soi8-bangkok-poster.webp" preload="none" data-autoplay="1" muted loop playsinline width="1280" height="720" aria-label="Soi 8: World Brawl live neon Bangkok Muay Thai co-op gameplay clip."></video>
-          <button type="button" class="world-play-btn" data-state="paused" data-label-pause="Pause reel" data-label-play="Play reel" aria-pressed="true">
-            <span class="world-play-icon" aria-hidden="true"></span>
-            <span data-play-label>Play reel</span>
-          </button>
-        </div>
-      </div>
-      <div class="world-info-col">
-        <figure class="world-vignette">
-          <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/soi8-street-brawl-800.avif 800w, /assets/home/normalised/soi8-street-brawl.avif 1600w" sizes="(max-width: 960px) 100vw, 340px"><img src="/assets/home/normalised/soi8-street-brawl-800.webp" srcset="/assets/home/normalised/soi8-street-brawl-800.webp 800w, /assets/home/normalised/soi8-street-brawl.webp 1600w" sizes="(max-width: 960px) 100vw, 340px" width="1600" height="900" alt="Gameplay screenshot from Soi 8: World Brawl showing Mali in combat guard next to a flaming street-food cart under Bangkok lanterns." loading="lazy" decoding="async"></picture>
-        </figure>
-        <div class="world-story">
-          <div class="world-story-block">
-            <h3 class="world-story-h">Production brief</h3>
-            <p>Built as our live Bangkok WebGPU brawler on Spawn, Soi 8 pairs Muay Thai combat choreography with neon Bangkok street stages across an eight-character roster (Mali, Mishy, Coach Han, Madame Orchid, Savate AL4, Skater SK1, Thrash Brawler MH1, and Alley Striker TH2). Every fighter moves through Blender clay rigs, palette locks, and frame registration before shipping live.</p>
-          </div>
-        </div>
-        <details class="world-tech-drawer">
-          <summary>Production notes &amp; specs</summary>
-          <div class="world-tech-body">
-            <dl class="world-specs">
-              <div><dt>Status</dt><dd>Playable Bangkok build on Spawn (0 WebGPU errors)</dd></div>
-              <div><dt>Engine / Stack</dt><dd>WebGPU &amp; Three.js · Blender clay-to-HD sprites · Automated Chrome QA</dd></div>
-              <div><dt>Craft check</dt><dd>111 Blender-registered HD frames for boss Madame Orchid; zero low-res fallbacks</dd></div>
-            </dl>
-            <div class="world-receipt">
-              <h3 class="world-story-h">What broke &amp; what shipped</h3>
-              <p>Across 32 early players in an opening week on Spawn, 38% played on phones and tablets and 26% tried co-op. Watching live sessions also showed cramped mobile menus and co-op players entering empty rooms, so we removed unfinished stages from the public menu, sent players straight into Bangkok, and added an instant AI co-op partner.</p>
-            </div>
-          </div>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="world-chapter" id="world-noel" data-world-track="ai" aria-labelledby="w3-t">
-  <div class="wrap">
-    <div class="world-head">
-      <div class="world-head-main">
-        <div class="world-head-kicker">
-          <span class="world-index">03</span>
-          <span class="world-subtitle">Three.js painterly 3D prototype in snowy Alsace, grounded in real photography of Hunawihr.</span>
-        </div>
-        <h2 class="h2" id="w3-t">Nöel: The Fight for Christmas</h2>
-      </div>
-      <div class="world-acts">
-        <a class="btn btn-fill" href="mailto:carmelito@communitygeeks.de?subject=Private%20preview%20request%3A%20Noel%203D%20prototype">Request private preview</a>
-        <a class="tl" href="https://cal.com/communitygeeks/30min?metadata[source]=noel-preview" target="_blank" rel="noopener">Book a live walkthrough</a>
-      </div>
-    </div>
-    <div class="world-layout">
-      <div class="world-media-col">
-        <div class="world-video-box">
-          <video data-src="/assets/home/normalised/noel-alsace-clip.mp4" poster="/assets/home/normalised/noel-vineyard.webp" preload="none" data-autoplay="1" muted loop playsinline width="1280" height="720" aria-label="Nöel: The Fight for Christmas 3D walkthrough showing snowy Alsatian vineyards toward Hunawihr church and Ice Mage Lash’s icicle whirlwind duel."></video>
-          <button type="button" class="world-play-btn" data-state="paused" data-label-pause="Pause reel" data-label-play="Play reel" aria-pressed="true">
-            <span class="world-play-icon" aria-hidden="true"></span>
-            <span data-play-label>Play reel</span>
-          </button>
-        </div>
-        <div class="world-gallery">
-          <figure>
-            <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/noel-vineyard-800.avif 800w, /assets/home/normalised/noel-vineyard.avif 1600w" sizes="(max-width: 960px) 100vw, 340px"><img src="/assets/home/normalised/noel-vineyard-800.webp" srcset="/assets/home/normalised/noel-vineyard-800.webp 800w, /assets/home/normalised/noel-vineyard.webp 1600w" sizes="(max-width: 960px) 100vw, 340px" width="1600" height="900" alt="Gameplay screenshot from Nöel: The Fight for Christmas showing Victor walking with his oak staff up a lantern-lit snowy vineyard toward the fortified church of Hunawihr." loading="lazy" decoding="async"></picture>
-            <figcaption>Snow-covered Alsatian vineyards leading up to the fortified church of Hunawihr in lineless Style A painterly 3D.</figcaption>
-          </figure>
-          <figure>
-            <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/noel-lash-spells-800.avif 800w, /assets/home/normalised/noel-lash-spells.avif 1600w" sizes="(max-width: 960px) 100vw, 340px"><img src="/assets/home/normalised/noel-lash-spells-800.webp" srcset="/assets/home/normalised/noel-lash-spells-800.webp 800w, /assets/home/normalised/noel-lash-spells.webp 1600w" sizes="(max-width: 960px) 100vw, 340px" width="1600" height="900" alt="Gameplay screenshot from Nöel: The Fight for Christmas showing Ice Mage Lash conjuring a swirling snowstorm whirlwind before Victor outside the church doors." loading="lazy" decoding="async"></picture>
-            <figcaption>Ice Mage Lash casting a swirling icicle and snowstorm whirlwind before Victor outside the church doors.</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="world-info-col">
-        <figure class="world-vignette">
-          <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/studio-story-noel-800.avif 800w, /assets/home/normalised/studio-story-noel.avif 1600w" sizes="(max-width: 960px) 100vw, 340px"><img src="/assets/home/normalised/studio-story-noel-800.webp" srcset="/assets/home/normalised/studio-story-noel-800.webp 800w, /assets/home/normalised/studio-story-noel.webp 1600w" sizes="(max-width: 960px) 100vw, 340px" width="1600" height="1000" alt="Isometric snowy vineyard scene before the fortified church of Hunawihr where Victor with his oak staff faces Ice Mage Lash while the astronaut films with a camera." loading="lazy" decoding="async"></picture>
-        </figure>
-        <div class="world-story">
-          <div class="world-story-block">
-            <h3 class="world-story-h">Production brief</h3>
-            <p>Built as a Three.js painterly 3D production benchmark anchored in real location photos of snow-covered Alsatian vineyards and the fortified church of Hunawihr. Starring oak-staff fighter Victor (zero guns) and boss Ice Mage Lash in lineless Style A painterly 3D, the build hits 77 to 88 FPS in desktop Chrome at 1080p for under $4 in 3D mesh generation API spend, excluding other tools and production time.</p>
-          </div>
-        </div>
-        <details class="world-tech-drawer">
-          <summary>Production notes &amp; specs</summary>
-          <div class="world-tech-body">
-            <dl class="world-specs">
-              <div><dt>Status</dt><dd>3D Prototype · RUN.world &amp; GPT-6.3 Astra Sprint</dd></div>
-              <div><dt>Engine / Stack</dt><dd>Three.js &amp; RUN.world 3D · GPT-6.3 Astra · Lineless Style A painterly 3D · 77 to 88 FPS in desktop Chrome at 1080p</dd></div>
-              <div><dt>Craft check</dt><dd>Hand-tuned Alsatian winter palette and real-photo lighting lock, under $4 in 3D mesh generation API spend, excluding other tools and production time</dd></div>
-            </dl>
-            <div class="world-receipt">
-              <h3 class="world-story-h">What broke &amp; what shipped</h3>
-              <p>Stock AI 3D passes default to glossy plastic lighting and generic shooter tropes, so anchoring every shader in Hunawihr winter photography with oak-staff combat and swirling icicle spells delivered a cohesive 3D walkthrough that runs smooth on ordinary laptops.</p>
-            </div>
-          </div>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="studio-dropin" id="studio-dropin" aria-labelledby="dropin-t">
-  <div class="wrap">
-    <div class="dropin-grid">
-      <div class="dropin-guide">
-        <figure class="dropin-mascot">
-          <picture><source type="image/avif" srcset="/assets/home/normalised/ci-portal-guide-800.avif 800w, /assets/home/normalised/ci-portal-guide.avif 1200w" sizes="(max-width: 900px) 160px, 220px"><img src="/assets/home/normalised/ci-portal-guide-800.webp" srcset="/assets/home/normalised/ci-portal-guide-800.webp 800w, /assets/home/normalised/ci-portal-guide.webp 1200w" sizes="(max-width: 900px) 160px, 220px" width="1200" height="994" alt="The Communitygeeks astronaut walking forward carrying an AI module cube in one hand and a game cartridge in the other." loading="lazy" decoding="async"></picture>
-        </figure>
-        <div class="dropin-copy">
-          <h2 id="dropin-t">Pick a door. Jump straight in.</h2>
-          <p>CI dealt two live jumps from our three studio worlds; open one or deal a fresh pair.</p>
-        </div>
-        <div class="dropin-controls">
-          <button type="button" class="btn btn-line dropin-deal" data-deal-doors>
-            <span class="dropin-deal-ico" aria-hidden="true">↻</span>Deal another pair
-          </button>
-          <p class="dropin-status" data-dropin-status aria-live="polite">Showing 2 of 5 studio doors. Deal another pair to swap.</p>
-        </div>
-      </div>
-      <div class="dropin-doors">
-        <a class="door-card door-card-ai" data-door="0" href="#studio-scrubber" data-target="#studio-scrubber">
-          <span class="door-rule" aria-hidden="true"></span>
-          <span class="door-meta" data-door-meta>01 · Flagship Godot 4 brawler</span>
-          <h3 class="door-title" data-door-title>Astroturfed: Blockout to Paint</h3>
-          <p class="door-hook" data-door-hook>Drag across the 20-degree 3D grey blockout and painted room to see how we check stairs, doors, and walkable floors.</p>
-          <span class="door-cta" data-door-cta>Scrub the room check</span>
-        </a>
-        <a class="door-card door-card-gaming" data-door="1" href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">
-          <span class="door-rule" aria-hidden="true"></span>
-          <span class="door-meta" data-door-meta>02 · Playable Bangkok demo</span>
-          <h3 class="door-title" data-door-title>Soi 8: World Brawl</h3>
-          <p class="door-hook" data-door-hook>Play our neon Bangkok Muay Thai co-op demo in the browser on Spawn, solo or with an instant AI partner.</p>
-          <span class="door-cta" data-door-cta>Play Bangkok demo</span>
-        </a>
-      </div>
-    </div>
-  </div>
-  <script type="application/json" id="studio-dropin-data">[{"id": "chubby-boys-arcade", "track": "gaming", "meta": "Live cabinet · Issue 01", "title": "Chubby Boys Arcade", "hook": "Step into the interactive workshop cabinet and play curated indie browser games directly in your browser.", "action": "Open Chubby Boys Arcade", "href": "/arcade/", "external": false}, {"id": "astroturfed-scrubber", "track": "ai", "meta": "01 · Flagship Godot 4 brawler", "title": "Astroturfed: Blockout to Paint", "hook": "Drag across the 20-degree 3D grey blockout and painted room to see how we check stairs, doors, and walkable floors.", "action": "Scrub the room check", "href": "#studio-scrubber", "target": "#studio-scrubber", "external": false, "split": 50}, {"id": "soi8-spawn", "track": "gaming", "meta": "02 · Playable Bangkok demo", "title": "Soi 8: World Brawl", "hook": "Play our neon Bangkok Muay Thai co-op demo in the browser on Spawn, solo or with an instant AI partner.", "action": "Play Bangkok demo", "href": "https://www.spawn.co/@detherion/soi-8-world-brawl", "external": true}, {"id": "noel-alsace-3d", "track": "ai", "meta": "03 · Three.js painterly 3D", "title": "Nöel: The Fight for Christmas", "hook": "Walk snowy Alsatian vineyards toward Hunawihr church in Three.js painterly 3D running at 77 to 88 FPS in desktop Chrome at 1080p.", "action": "Watch the 3D walkthrough", "href": "#world-noel", "target": "#world-noel", "external": false}, {"id": "studio-cast-12", "track": "gaming", "meta": "3 worlds · 12 characters", "title": "12-Character Studio Cast", "hook": "Inspect all 12 fighters, bosses, and winter mages across our three worlds with their rig and art notes.", "action": "Inspect the cast", "href": "#studio-cast", "target": "#studio-cast", "external": false, "focusCast": "warden-ci"}, {"id": "field-note-011", "track": "ai", "meta": "Field note · Obs. 011", "title": "Godot 4 Spatial Contract Teardown", "hook": "Read how a fixed 20-degree 3D grey blockout and footprint checks keep AI room paint aligned with walkable geometry.", "action": "Read Field Note 011", "href": "/research/blockout-to-paint-godot-spatial-contract/", "external": false}]</script>
-</section>
-
-<section class="foundry-method" id="foundry-method" aria-labelledby="method-t">
-  <div class="wrap">
-    <div class="foundry-method-head">
-      <div class="foundry-method-copy">
-        <h2 class="h2" id="method-t">How the lab ships.</h2>
-        <p>One repeatable three-step workflow powers every 2D, 2.5D, and 3D world we build.</p>
-      </div>
-      <figure class="foundry-method-art">
-        <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/studio-pipeline-method-800.avif 800w, /assets/home/normalised/studio-pipeline-method.avif 1600w" sizes="(max-width: 960px) 100vw, 540px"><img src="/assets/home/normalised/studio-pipeline-method-800.webp" srcset="/assets/home/normalised/studio-pipeline-method-800.webp 800w, /assets/home/normalised/studio-pipeline-method.webp 1600w" sizes="(max-width: 960px) 100vw, 540px" width="1600" height="900" alt="Three-stage isometric pipeline showing reference lock with camera and sketchbook, parallel helper drones assembling a wireframe fighter, and human craft-gate inspection with a magnifying glass." loading="lazy" decoding="async"></picture>
-      </figure>
-    </div>
-    <ol class="foundry-steps">
-      <li class="foundry-step"><span class="method-index">01</span><h3>Reference Lock</h3><p>Every world starts from real location photos, height charts, camera angles, and a locked palette. We set art direction before any model runs.</p></li><li class="foundry-step"><span class="method-index">02</span><h3>Multi-agent build pipeline</h3><p>Specialized coding, asset, rigging, and QA agents build rooms, sprite banks, and browser checks side by side while preflight scripts flag geometry drift and bundle bloat early.</p></li><li class="foundry-step"><span class="method-index">03</span><h3>Human Art &amp; Play Check</h3><p>We review every room, character sheet, and combat loop frame by frame. Anything with scale drift, flat lighting, or opening friction gets rebuilt or cut before players see it.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="studio-cast-sec" id="studio-cast" aria-labelledby="studio-cast-t">
-  <div class="wrap">
-    <div class="studio-cast-layout">
-      <div class="studio-cast-head">
-        <div class="studio-cast-head-copy">
-          <h2 id="studio-cast-t">12 Characters Across 3 Worlds</h2>
-          <p>Every fighter, boss, mascot, and winter mage in our studio roster, with the rig spec and art check behind each character.</p>
-        </div>
-        <div class="studio-cast-filters" role="group" aria-label="Filter cast by world">
-          <button type="button" class="studio-cast-filter-btn" data-cast-filter="all" aria-pressed="true">All worlds (12)</button><button type="button" class="studio-cast-filter-btn" data-cast-filter="astroturfed" aria-pressed="false">Astroturfed (2)</button><button type="button" class="studio-cast-filter-btn" data-cast-filter="soi8" aria-pressed="false">Soi 8 (8)</button><button type="button" class="studio-cast-filter-btn" data-cast-filter="noel" aria-pressed="false">Nöel 3D (2)</button>
-        </div>
-      </div>
-      <div class="studio-cast-spotlight" data-game="astroturfed" aria-live="polite">
-        <div class="studio-cast-art">
-          <picture>
-            <source type="image/avif" data-spotlight-avif srcset="/assets/home/normalised/cast-warden-ci.avif">
-            <img data-spotlight-img src="/assets/home/normalised/cast-warden-ci.webp" width="520" height="480" alt="Signed character sheet of The Warden mech boss standing beside the tiny astronaut CI from Astroturfed." loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="studio-cast-meta">
-          <p class="studio-cast-game" data-spotlight-game>Astroturfed</p>
-          <h3 class="studio-cast-name" data-spotlight-name>CI &amp; The Warden</h3>
-          <p class="studio-cast-role" data-spotlight-role>Lab mascot &amp; Godot boss</p>
-          <dl class="studio-cast-specs">
-            <div><dt>Rig &amp; animation spec</dt><dd data-spotlight-rig>2.5D Godot 4 · Shared 20-degree camera rig</dd></div>
-            <div><dt>Craft check</dt><dd data-spotlight-gate>We scaled our mascot and boss together on one sheet to lock contrast, shadow grounding, and arena presence.</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="studio-cast-roster">
-        <button type="button" class="studio-cast-btn is-active" data-cast-id="warden-ci" data-game="astroturfed" data-game-label="Astroturfed" data-name="CI &amp; The Warden" data-role="Lab mascot &amp; Godot boss" data-rig="2.5D Godot 4 · Shared 20-degree camera rig" data-gate="We scaled our mascot and boss together on one sheet to lock contrast, shadow grounding, and arena presence." data-img="/assets/home/normalised/cast-warden-ci.webp" data-avif="/assets/home/normalised/cast-warden-ci.avif" data-alt="Signed character sheet of The Warden mech boss standing beside the tiny astronaut CI from Astroturfed." aria-pressed="true"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-warden-ci.avif"><img src="/assets/home/normalised/cast-warden-ci.webp" width="520" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">CI &amp; The Warden</span></button><button type="button" class="studio-cast-btn" data-cast-id="baron-hound" data-game="astroturfed" data-game-label="Astroturfed" data-name="Pressure Baron &amp; Clockwork Bulldog" data-role="Boss &amp; mechanical hound duo" data-rig="2.5D Godot 4 · Paired clinch proportions" data-gate="Built as one visual pair so duo silhouettes, metallic shading, and floor shadows stay coherent in motion." data-img="/assets/home/normalised/cast-baron-hound.webp" data-avif="/assets/home/normalised/cast-baron-hound.avif" data-alt="Signed character artwork of The Pressure Baron with his skull cane beside the Clockwork Bulldog from Astroturfed." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-baron-hound.avif"><img src="/assets/home/normalised/cast-baron-hound.webp" width="520" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Pressure Baron &amp; Clockwork Bulldog</span></button><button type="button" class="studio-cast-btn" data-cast-id="mali" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Mali" data-role="Playable lead fighter" data-rig="Clay-to-HD sprite bank · Browser WebGPU" data-gate="We locked silhouette, limb proportions, and Muay Thai guard across every directional strike so hitboxes match the sprite." data-img="/assets/home/normalised/cast-mali.webp" data-avif="/assets/home/normalised/cast-mali.avif" data-alt="Full-body HD sprite of Mali, Muay Thai lead fighter from Soi 8: World Brawl, in combat guard." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-mali.avif"><img src="/assets/home/normalised/cast-mali.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Mali</span></button><button type="button" class="studio-cast-btn" data-cast-id="orchid" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Madame Orchid" data-role="Bangkok stage boss" data-rig="111 registered HD frames · Zero low-res fallbacks" data-gate="Rebuilt across 111 Blender-registered HD frames to eliminate scale drift, ground jitter, and prototype fallbacks on phones and desktop." data-img="/assets/home/normalised/cast-orchid.webp" data-avif="/assets/home/normalised/cast-orchid.avif" data-alt="Full-body HD sprite of Madame Orchid, Bangkok stage boss from Soi 8: World Brawl, in combat guard." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-orchid.avif"><img src="/assets/home/normalised/cast-orchid.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Madame Orchid</span></button><button type="button" class="studio-cast-btn" data-cast-id="mishy" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Mishy" data-role="P1 playable brawler" data-rig="Stage 3c lineup · Grounded combat scale" data-gate="Calibrated against our full Bangkok roster height chart so co-op readability holds when two players crowd one lane." data-img="/assets/home/normalised/cast-mishy.webp" data-avif="/assets/home/normalised/cast-mishy.avif" data-alt="Full-body HD sprite of Mishy, Muay Thai fighter from Soi 8: World Brawl, in combat guard." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-mishy.avif"><img src="/assets/home/normalised/cast-mishy.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Mishy</span></button><button type="button" class="studio-cast-btn" data-cast-id="coach-han" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Coach Han" data-role="B1 Muay Thai boss &amp; mentor" data-rig="Stage 3c lineup · Heavy stance rig" data-gate="Broad-shouldered stance and strike wind-ups checked frame by frame so players read heavy attacks cleanly at 60 FPS." data-img="/assets/home/normalised/cast-coach-han.webp" data-avif="/assets/home/normalised/cast-coach-han.avif" data-alt="Full-body HD sprite of Coach Han, heavy brawler from Soi 8: World Brawl, in combat guard." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-coach-han.avif"><img src="/assets/home/normalised/cast-coach-han.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Coach Han</span></button><button type="button" class="studio-cast-btn" data-cast-id="al4" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Savate AL4" data-role="Street kicker enemy" data-rig="Baku clay-to-HD pipeline · High-kick arc" data-gate="We approved the clay rig before paint passes so high-kick reach, foot grounding, and recovery frames hold under mobile compression." data-img="/assets/home/normalised/cast-al4.webp" data-avif="/assets/home/normalised/cast-al4.avif" data-alt="Full-body HD sprite of Savate (AL4), Bangkok street fighter from Soi 8: World Brawl, in idle guard." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-al4.avif"><img src="/assets/home/normalised/cast-al4.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Savate AL4</span></button><button type="button" class="studio-cast-btn" data-cast-id="skater" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Skater SK1" data-role="Wave 3 fast-rush enemy" data-rig="Bangkok Wave 3 sheet · Rolling transit pose" data-gate="Board angle and forward lean locked in silhouette tests so players read high-speed lane rushes before impact." data-img="/assets/home/normalised/cast-skater.webp" data-avif="/assets/home/normalised/cast-skater.avif" data-alt="Full-body character artwork of Skater SK1 from Soi 8: World Brawl on inline skates." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-skater.avif"><img src="/assets/home/normalised/cast-skater.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Skater SK1</span></button><button type="button" class="studio-cast-btn" data-cast-id="thrash" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Thrash Brawler MH1" data-role="Wave 3 heavy street brawler" data-rig="Bangkok Wave 3 sheet · Guard-pose anchor" data-gate="Guard posture tuned against lead fighter proportions so armor weight and stagger frames stay readable in dense crowds." data-img="/assets/home/normalised/cast-thrash.webp" data-avif="/assets/home/normalised/cast-thrash.avif" data-alt="Full-body character artwork of Thrash Brawler MH1 from Soi 8: World Brawl in guard stance." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-thrash.avif"><img src="/assets/home/normalised/cast-thrash.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Thrash Brawler MH1</span></button><button type="button" class="studio-cast-btn" data-cast-id="th2" data-game="soi8" data-game-label="Soi 8: World Brawl" data-name="Alley Striker TH2" data-role="Core melee enemy" data-rig="45-key animation bank · Locked street palette" data-gate="All 45 key poses checked against our Bangkok neon palette so stage lighting never swallows enemy strike tells." data-img="/assets/home/normalised/cast-th2.webp" data-avif="/assets/home/normalised/cast-th2.avif" data-alt="Full-body HD sprite of Alley Striker (TH2), Bangkok street brawler from Soi 8: World Brawl, in idle stance." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-th2.avif"><img src="/assets/home/normalised/cast-th2.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Alley Striker TH2</span></button><button type="button" class="studio-cast-btn" data-cast-id="victor" data-game="noel" data-game-label="Nöel: The Fight for Christmas" data-name="Victor" data-role="Playable oak-staff martial artist" data-rig="Lineless Style A painterly 3D · Oak-staff martial arts rig" data-gate="Engineered as a dedicated oak-staff melee fighter with zero guns; turnaround proportions and winter coat contrast locked before rigging so melee arcs read clearly over snow." data-img="/assets/home/normalised/cast-victor-3d.webp" data-avif="/assets/home/normalised/cast-victor-3d.avif" data-alt="Full-body 3D character turnaround of Victor in his olive puffer vest and dark cargo trousers from Nöel: The Fight for Christmas." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-victor-3d.avif"><img src="/assets/home/normalised/cast-victor-3d.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Victor</span></button><button type="button" class="studio-cast-btn" data-cast-id="lash" data-game="noel" data-game-label="Nöel: The Fight for Christmas" data-name="Ice Mage Lash" data-role="Winter sorcerer &amp; duel boss" data-rig="Lineless Style A painterly 3D · Icicle &amp; snowstorm VFX" data-gate="Tuned with a hand-picked Alsatian winter palette so swirling icicle spells stay readable against snowy Hunawihr rooftops at 77 to 88 FPS in desktop Chrome at 1080p." data-img="/assets/home/normalised/cast-lash-3d.webp" data-avif="/assets/home/normalised/cast-lash-3d.avif" data-alt="Full-body 3D character turnaround of Ice Mage Lash in her fur-trimmed winter coat and boots from Nöel: The Fight for Christmas." aria-pressed="false"><span class="studio-cast-thumb"><picture><source type="image/avif" srcset="/assets/home/normalised/cast-lash-3d.avif"><img src="/assets/home/normalised/cast-lash-3d.webp" width="400" height="480" alt="" loading="lazy" decoding="async"></picture></span><span class="studio-cast-btn-name">Ice Mage Lash</span></button>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="cta studio-closing" id="contact" aria-labelledby="studio-close-t">
-  <div class="wrap">
-    <div class="studio-closing-box">
-      <div class="studio-closing-grid">
-        <div class="studio-closing-main">
-          <h2 class="h2" id="studio-close-t">Tell us what you are building.</h2>
-          <p>Share the tool, platform, or game you are putting in front of developers or players and where adoption or retention is stuck.</p>
-          <div class="acts">
-            <a class="btn btn-fill" href="/contact/">Start a conversation</a>
-            <button type="button" class="btn btn-line studio-copy-btn" data-copy-studio-url="https://communitygeeks.ai/studio/" data-copied-message="Studio link copied">Copy studio link</button>
-            <a class="tl" href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a>
-          </div>
-          <span class="studio-copy-status" data-copy-status aria-live="polite"></span>
-          <div class="studio-copy-fallback" hidden><label class="sr visually-hidden" for="studio-copy-url-closing">Studio page URL</label><input id="studio-copy-url-closing" class="studio-copy-input" type="text" readonly value="https://communitygeeks.ai/studio/"></div>
-        </div>
-        <div class="studio-closing-rail">
-          <figure class="studio-closing-art">
-            <picture class="studio-pic"><source type="image/avif" srcset="/assets/home/normalised/ensemble-closing-gantry-800.avif 800w, /assets/home/normalised/ensemble-closing-gantry.avif 1600w" sizes="(max-width: 960px) 100vw, 420px"><img src="/assets/home/normalised/ensemble-closing-gantry-800.webp" srcset="/assets/home/normalised/ensemble-closing-gantry-800.webp 800w, /assets/home/normalised/ensemble-closing-gantry.webp 1600w" sizes="(max-width: 960px) 100vw, 420px" width="1600" height="1000" alt="Mali, the Communitygeeks astronaut and the Clockwork Bulldog stand beside a rocket ready on its launch pad." loading="lazy" decoding="async"></picture>
-          </figure>
-          <ul class="studio-closing-meta">
-            <li><strong>Three active worlds</strong><span>Flagship Godot 4 rooms, a playable WebGPU 2.5D demo, and Three.js painterly 3D.</span></li>
-            <li><strong>Enterprise &amp; live-ops pedigree</strong><span>Tencent player communities via ZAM, DeepL Bridges launch, and active lab shipping.</span></li>
-            <li><strong>Next in person</strong><span>Pocket Gamer Connects London (18 to 19 Jan 2027) · Big Indie Pitch judge.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<script src="/assets/cg/studio-showcase.js?v=4beef926" defer></script>
+  </section>
 </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
@@ -427,5 +118,14 @@
   <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
 </div></footer>
 <script src="/assets/cg/site.js?v=24eab4ad" defer></script>
+
+<script>window.__STUDIO_ASSET_BASE__ = '/studio/assets/'; window.__STUDIO_SHARED_BASE__ = '/studio/assets/';</script>
+<script src="/studio/assets/pixi.min.js?v=d2fe45ae"></script>
+<script src="/studio/assets/cuts.js?v=b6a4cb29"></script>
+<script src="/studio/assets/audio.js?v=932cc7c8"></script>
+<script src="/studio/assets/director.js?v=d4db483c"></script>
+<script src="/studio/assets/env.js?v=f99ff02e"></script>
+<script src="/studio/assets/fold-show.js?v=244c3a9d"></script>
+<script src="/studio/assets/book.js?v=f0172d11"></script>
 </body>
 </html>

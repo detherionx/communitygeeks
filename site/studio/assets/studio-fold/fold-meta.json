@@ -1,0 +1,40 @@
+{
+  "width": 1672,
+  "height": 941,
+  "bookRect": [
+    438,
+    84,
+    1239,
+    855
+  ],
+  "spineX": 481,
+  "plaqueRect": [
+    681,
+    231,
+    987,
+    623
+  ],
+  "inkwellDip": [
+    1402,
+    597
+  ],
+  "bookmarkPos": [
+    599,
+    864
+  ],
+  "nib": {
+    "x": 101,
+    "y": 289,
+    "w": 860,
+    "h": 645
+  },
+  "openBookTopY": 760,
+  "openBookH": 181,
+  "closedCutoutRect": [
+    447,
+    84,
+    1232,
+    931
+  ],
+  "closedHingeY": 863
+}

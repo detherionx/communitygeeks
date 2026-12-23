@@ -1,0 +1,230 @@
+{
+  "id": "mechanic",
+  "image": "/shared/cast-stage/astroturfed/mechanic.webp",
+  "width": 2100,
+  "height": 1680,
+  "cols": 5,
+  "rows": 4,
+  "cellW": 420,
+  "cellH": 420,
+  "frames": [
+    {
+      "name": "ST_01_idle",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "HP_00_idle_pump",
+      "idx": 1,
+      "x": 420,
+      "y": 0,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_01_L_contact",
+      "idx": 2,
+      "x": 840,
+      "y": 0,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_02_L_down",
+      "idx": 3,
+      "x": 1260,
+      "y": 0,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_03_L_passing",
+      "idx": 4,
+      "x": 1680,
+      "y": 0,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_04_L_up",
+      "idx": 5,
+      "x": 0,
+      "y": 420,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_05_R_contact",
+      "idx": 6,
+      "x": 420,
+      "y": 420,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_06_R_down",
+      "idx": 7,
+      "x": 840,
+      "y": 420,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_07_R_passing",
+      "idx": 8,
+      "x": 1260,
+      "y": 420,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "WK_08_R_up",
+      "idx": 9,
+      "x": 1680,
+      "y": 420,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "HP_01_hop_crouch",
+      "idx": 10,
+      "x": 0,
+      "y": 840,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "HP_02_hop_launch",
+      "idx": 11,
+      "x": 420,
+      "y": 840,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "HP_03_hop_air",
+      "idx": 12,
+      "x": 840,
+      "y": 840,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "HP_04_hop_land",
+      "idx": 13,
+      "x": 1260,
+      "y": 840,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "ST_02_leap_tell",
+      "idx": 14,
+      "x": 1680,
+      "y": 840,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "JP_01_attack_launch",
+      "idx": 15,
+      "x": 0,
+      "y": 1260,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "ST_03_leap_peak",
+      "idx": 16,
+      "x": 420,
+      "y": 1260,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "ST_04_leap_land",
+      "idx": 17,
+      "x": 840,
+      "y": 1260,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "ST_07_wedged_recovery",
+      "idx": 18,
+      "x": 1260,
+      "y": 1260,
+      "w": 420,
+      "h": 420
+    },
+    {
+      "name": "JP_02_slam_recover",
+      "idx": 19,
+      "x": 1680,
+      "y": 1260,
+      "w": 420,
+      "h": 420
+    }
+  ],
+  "name": "Hangar Mechanic",
+  "role": "Enemy",
+  "heightM": 2.4,
+  "anchorX": 210,
+  "anchorY": 390,
+  "standPx": 310,
+  "facing": 1,
+  "idle": [
+    "ST_01_idle"
+  ],
+  "moves": [
+    {
+      "name": "Jackhammer Pump",
+      "frames": [
+        "ST_01_idle",
+        "HP_00_idle_pump",
+        "HP_00_idle_pump",
+        "ST_01_idle"
+      ],
+      "stepMs": 155
+    },
+    {
+      "name": "Carry Walk",
+      "frames": [
+        "WK_01_L_contact",
+        "WK_02_L_down",
+        "WK_03_L_passing",
+        "WK_04_L_up",
+        "WK_05_R_contact",
+        "WK_06_R_down",
+        "WK_07_R_passing",
+        "WK_08_R_up"
+      ],
+      "stepMs": 100
+    },
+    {
+      "name": "Hop",
+      "frames": [
+        "HP_01_hop_crouch",
+        "HP_02_hop_launch",
+        "HP_03_hop_air",
+        "HP_04_hop_land"
+      ],
+      "stepMs": 125
+    },
+    {
+      "name": "Leap Slam",
+      "frames": [
+        "ST_02_leap_tell",
+        "JP_01_attack_launch",
+        "ST_03_leap_peak",
+        "ST_04_leap_land",
+        "ST_07_wedged_recovery",
+        "JP_02_slam_recover"
+      ],
+      "stepMs": 135
+    }
+  ]
+}

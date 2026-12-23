@@ -193,14 +193,14 @@
       "cabinet_position": 4,
       "status": "reserved",
       "is_reserved": true,
-      "label": "Coming soon"
+      "label": "Next issue · Sun 27 Dec"
     },
     {
       "slot": "05",
       "cabinet_position": 5,
       "status": "reserved",
       "is_reserved": true,
-      "label": "Coming soon"
+      "label": "Submit your game below"
     }
   ],
   "synthetic_fixture": false,

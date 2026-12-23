@@ -17,7 +17,7 @@ RewriteRule ^(.*)$ https://communitygeeks.ai/$1 [R=301,L]
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), midi=(), fullscreen=()"
   Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; worker-src 'self' blob:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
-  <If "%{REQUEST_URI} =~ m#^/arcade/#">
+  <If "%{REQUEST_URI} =~ m#^/(?:arcade|studio)/#">
     Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; worker-src 'self' blob:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
   </If>
 </IfModule>
@@ -47,6 +47,9 @@ RedirectMatch 301 ^/mockups/home/?(.*)$ https://communitygeeks.ai/
 RedirectMatch 302 ^/mockups/ https://communitygeeks.ai/
 RedirectMatch 301 ^/de/?$ https://communitygeeks.ai/de/research/articles/
 RedirectMatch 301 ^/arcade/issue-01/?$ https://communitygeeks.ai/arcade/
+RedirectMatch 301 ^/studio/the-war-of-songs/?$ https://communitygeeks.ai/studio/war-of-songs/
+RedirectMatch 301 ^/studio/soi-8-world-brawl/?$ https://communitygeeks.ai/studio/soi-8/
+RedirectMatch 301 ^/studio/noel-fight-for-christmas/?$ https://communitygeeks.ai/studio/noel/
 
 # Research URL move (28 Oct 2026) and unified Research stream (2 Dec 2026). Articles keep /research/<slug>/ (German: /de/research/<slug>/).
 # Explicit rules only: no catch-all, because the former /public-thinking/builder-ecosystems/

@@ -1,0 +1,119 @@
+{
+  "id": "swallowtail",
+  "image": "/shared/cast-stage/astroturfed/swallowtail.webp",
+  "width": 1152,
+  "height": 1152,
+  "cols": 3,
+  "rows": 3,
+  "cellW": 384,
+  "cellH": 384,
+  "frames": [
+    {
+      "name": "idle",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "walk_a",
+      "idx": 1,
+      "x": 384,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "walk_b",
+      "idx": 2,
+      "x": 768,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "attack",
+      "idx": 3,
+      "x": 0,
+      "y": 384,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "hit_light",
+      "idx": 4,
+      "x": 384,
+      "y": 384,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "hit_heavy",
+      "idx": 5,
+      "x": 768,
+      "y": 384,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "fall",
+      "idx": 6,
+      "x": 0,
+      "y": 768,
+      "w": 384,
+      "h": 384
+    },
+    {
+      "name": "down",
+      "idx": 7,
+      "x": 384,
+      "y": 768,
+      "w": 384,
+      "h": 384
+    }
+  ],
+  "name": "Swallowtail",
+  "role": "Enemy",
+  "heightM": 1.72,
+  "anchorX": 192,
+  "anchorY": 356,
+  "standPx": 300,
+  "facing": -1,
+  "idle": [
+    "idle"
+  ],
+  "moves": [
+    {
+      "name": "Prowl",
+      "frames": [
+        "walk_a",
+        "idle",
+        "walk_b",
+        "idle"
+      ],
+      "stepMs": 140
+    },
+    {
+      "name": "Crossbow Strike",
+      "frames": [
+        "walk_a",
+        "attack",
+        "attack",
+        "idle"
+      ],
+      "stepMs": 135
+    },
+    {
+      "name": "Knockdown",
+      "frames": [
+        "hit_light",
+        "hit_heavy",
+        "fall",
+        "down",
+        "down"
+      ],
+      "stepMs": 145
+    }
+  ]
+}

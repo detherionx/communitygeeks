@@ -1,0 +1,127 @@
+{
+  "name": "nell",
+  "image": "assets/atlases/nell-atlas.webp",
+  "imageHalf": "assets/atlases/nell-atlas-half.webp",
+  "width": 1280,
+  "height": 2080,
+  "cols": 4,
+  "rows": 4,
+  "cellW": 320,
+  "cellH": 520,
+  "anchor": {
+    "x": 148,
+    "y": 492
+  },
+  "worldAnchor": {
+    "x": 780,
+    "y": 825
+  },
+  "rgbaMB": 10.16,
+  "halfRgbaMB": 2.54,
+  "frames": [
+    {
+      "name": "idle_road_a",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "idle_road_b",
+      "idx": 1,
+      "x": 320,
+      "y": 0,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "idle_blink",
+      "idx": 2,
+      "x": 640,
+      "y": 0,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "idle_wind_look",
+      "idx": 3,
+      "x": 960,
+      "y": 0,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "pers_wrench",
+      "idx": 4,
+      "x": 0,
+      "y": 520,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "pers_wraps",
+      "idx": 5,
+      "x": 320,
+      "y": 520,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "pers_impatient_glance",
+      "idx": 6,
+      "x": 640,
+      "y": 520,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "hover_turn_mid",
+      "idx": 7,
+      "x": 960,
+      "y": 520,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "hover_invite",
+      "idx": 8,
+      "x": 0,
+      "y": 1040,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "hover_invite_smile",
+      "idx": 9,
+      "x": 320,
+      "y": 1040,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "click_turn_away",
+      "idx": 10,
+      "x": 640,
+      "y": 1040,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "click_step_push",
+      "idx": 11,
+      "x": 960,
+      "y": 1040,
+      "w": 320,
+      "h": 520
+    },
+    {
+      "name": "click_step_plant",
+      "idx": 12,
+      "x": 0,
+      "y": 1560,
+      "w": 320,
+      "h": 520
+    }
+  ]
+}

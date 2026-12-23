@@ -1,0 +1,69 @@
+{
+  "image": "assets/atlases/env-atlas.webp",
+  "imageHalf": "assets/atlases/env-atlas-half.webp",
+  "width": 512,
+  "height": 384,
+  "rgbaMB": 0.75,
+  "frames": {
+    "sun": {
+      "x": 4,
+      "y": 4,
+      "w": 150,
+      "h": 108
+    },
+    "cloud": {
+      "x": 160,
+      "y": 4,
+      "w": 230,
+      "h": 83
+    },
+    "east": {
+      "x": 4,
+      "y": 118,
+      "w": 201,
+      "h": 97
+    },
+    "flag": {
+      "x": 211,
+      "y": 118,
+      "w": 36,
+      "h": 28
+    },
+    "impact_burst": {
+      "x": 253,
+      "y": 118,
+      "w": 120,
+      "h": 96
+    },
+    "chimney_smoke": {
+      "x": 379,
+      "y": 118,
+      "w": 64,
+      "h": 112
+    },
+    "bird_up": {
+      "x": 449,
+      "y": 118,
+      "w": 36,
+      "h": 22
+    },
+    "bird_down": {
+      "x": 4,
+      "y": 236,
+      "w": 36,
+      "h": 22
+    },
+    "snowflake": {
+      "x": 46,
+      "y": 236,
+      "w": 16,
+      "h": 16
+    },
+    "window_glow": {
+      "x": 68,
+      "y": 236,
+      "w": 64,
+      "h": 64
+    }
+  }
+}

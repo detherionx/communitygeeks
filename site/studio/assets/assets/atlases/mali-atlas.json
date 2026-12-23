@@ -1,0 +1,151 @@
+{
+  "name": "mali",
+  "image": "assets/atlases/mali-atlas.webp",
+  "imageHalf": "assets/atlases/mali-atlas-half.webp",
+  "width": 1536,
+  "height": 1728,
+  "cols": 4,
+  "rows": 4,
+  "cellW": 384,
+  "cellH": 432,
+  "anchor": {
+    "x": 176,
+    "y": 398
+  },
+  "worldAnchor": {
+    "x": 339,
+    "y": 758
+  },
+  "rgbaMB": 10.12,
+  "halfRgbaMB": 2.53,
+  "frames": [
+    {
+      "name": "idle_guard_a",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "idle_rhythm_b",
+      "idx": 1,
+      "x": 384,
+      "y": 0,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "idle_blink",
+      "idx": 2,
+      "x": 768,
+      "y": 0,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "idle_guard_adjust",
+      "idx": 3,
+      "x": 1152,
+      "y": 0,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "pers_glove_tap",
+      "idx": 4,
+      "x": 0,
+      "y": 432,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "pers_shin_check",
+      "idx": 5,
+      "x": 384,
+      "y": 432,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "pers_feint",
+      "idx": 6,
+      "x": 768,
+      "y": 432,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "hover_knee_rise",
+      "idx": 7,
+      "x": 1152,
+      "y": 432,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "hover_knee_peak",
+      "idx": 8,
+      "x": 0,
+      "y": 864,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "hover_knee_hold",
+      "idx": 9,
+      "x": 384,
+      "y": 864,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "hover_knee_settle",
+      "idx": 10,
+      "x": 768,
+      "y": 864,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "click_jab",
+      "idx": 11,
+      "x": 1152,
+      "y": 864,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "click_cross",
+      "idx": 12,
+      "x": 0,
+      "y": 1296,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "click_kick_chamber",
+      "idx": 13,
+      "x": 384,
+      "y": 1296,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "click_kick_impact",
+      "idx": 14,
+      "x": 768,
+      "y": 1296,
+      "w": 384,
+      "h": 432
+    },
+    {
+      "name": "click_recover",
+      "idx": 15,
+      "x": 1152,
+      "y": 1296,
+      "w": 384,
+      "h": 432
+    }
+  ]
+}

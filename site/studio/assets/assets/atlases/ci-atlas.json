@@ -1,0 +1,103 @@
+{
+  "name": "ci",
+  "image": "assets/atlases/ci-atlas.webp",
+  "imageHalf": "assets/atlases/ci-atlas-half.webp",
+  "width": 1280,
+  "height": 960,
+  "cols": 4,
+  "rows": 3,
+  "cellW": 320,
+  "cellH": 320,
+  "anchor": {
+    "x": 160,
+    "y": 160
+  },
+  "worldAnchor": {
+    "x": 354,
+    "y": 181
+  },
+  "rgbaMB": 4.69,
+  "halfRgbaMB": 1.17,
+  "frames": [
+    {
+      "name": "idle_cruise",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "idle_lean",
+      "idx": 1,
+      "x": 320,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "idle_glance_down",
+      "idx": 2,
+      "x": 640,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "pers_glasses",
+      "idx": 3,
+      "x": 960,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "pers_hiccup_concern",
+      "idx": 4,
+      "x": 0,
+      "y": 320,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "pers_tap_rocket",
+      "idx": 5,
+      "x": 320,
+      "y": 320,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "hover_wave_a",
+      "idx": 6,
+      "x": 640,
+      "y": 320,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "hover_wave_b",
+      "idx": 7,
+      "x": 960,
+      "y": 320,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "click_salute",
+      "idx": 8,
+      "x": 0,
+      "y": 640,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "click_blastoff",
+      "idx": 9,
+      "x": 320,
+      "y": 640,
+      "w": 320,
+      "h": 320
+    }
+  ]
+}

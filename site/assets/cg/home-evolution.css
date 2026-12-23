@@ -1182,3 +1182,120 @@ section.arcade-band{
     transform:none!important;
   }
 }
+
+/* Homepage 3-logo Trusted By row + Chubby Boys Arcade showcase band */
+.cred-bar ul{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:820px;
+}
+@media (max-width:640px){
+  .cred-bar ul{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+}
+
+.home-arcade-sec{
+  background:var(--ink);
+  color:var(--paper);
+  padding:clamp(44px,5vw,68px) 0;
+  border-top:1px solid var(--line-on-ink);
+  --link:var(--action-on-ink);
+  --focus:var(--action-on-ink);
+}
+.home-arcade-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px 28px;
+  margin-bottom:28px;
+}
+.home-arcade-head-copy{
+  display:grid;
+  gap:8px;
+  max-width:62ch;
+}
+.home-arcade-kicker{
+  color:var(--action-on-ink);
+  font:var(--t-small);
+  font-weight:var(--w-bold);
+}
+.home-arcade-lede{
+  color:var(--muted-on-ink);
+  font:var(--t-body);
+}
+.home-arcade-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+}
+@media (max-width:900px){
+  .home-arcade-grid{
+    grid-template-columns:1fr;
+  }
+}
+.home-arcade-card{
+  display:grid;
+  align-content:start;
+  gap:12px;
+  padding:14px 16px 20px;
+  border-radius:16px;
+  background:var(--ink-2);
+  border:1px solid var(--line-on-ink);
+  text-decoration:none;
+  color:var(--paper);
+  transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s ease;
+}
+.home-arcade-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--action-on-ink);
+}
+.home-arcade-thumb{
+  display:block;
+  aspect-ratio:16/9;
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--ink);
+}
+.home-arcade-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.home-arcade-meta{
+  color:var(--action-on-ink);
+  font:var(--t-small);
+  font-weight:var(--w-bold);
+}
+.home-arcade-card h3{
+  font:var(--t-lede);
+  font-weight:var(--w-bold);
+  color:var(--paper);
+}
+.home-arcade-card p{
+  color:var(--muted-on-ink);
+  font:var(--t-small);
+}
+.home-arcade-foot{
+  margin-top:26px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 24px;
+}
+.home-arcade-acts{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 20px;
+}
+.home-arcade-next{
+  color:var(--muted-on-ink);
+  font:var(--t-small);
+}
+@media (prefers-reduced-motion:reduce){
+  .home-arcade-card{transition:none!important}
+  .home-arcade-card:hover{transform:none!important}
+}

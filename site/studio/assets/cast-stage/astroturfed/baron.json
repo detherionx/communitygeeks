@@ -1,0 +1,31 @@
+{
+  "id": "baron",
+  "image": "/shared/cast-stage/astroturfed/baron.webp",
+  "width": 360,
+  "height": 520,
+  "cols": 1,
+  "rows": 1,
+  "cellW": 360,
+  "cellH": 520,
+  "frames": [
+    {
+      "name": "idle",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 520
+    }
+  ],
+  "name": "Pressure Baron",
+  "role": "Boss",
+  "heightM": 2.34,
+  "anchorX": 180,
+  "anchorY": 496,
+  "standPx": 487,
+  "facing": -1,
+  "idle": [
+    "idle"
+  ],
+  "moves": []
+}

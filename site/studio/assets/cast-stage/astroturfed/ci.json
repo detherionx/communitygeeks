@@ -1,0 +1,146 @@
+{
+  "id": "ci",
+  "image": "/shared/cast-stage/astroturfed/ci.webp",
+  "width": 960,
+  "height": 960,
+  "cols": 3,
+  "rows": 3,
+  "cellW": 320,
+  "cellH": 320,
+  "frames": [
+    {
+      "name": "idle",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "jab",
+      "idx": 1,
+      "x": 320,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "teep",
+      "idx": 2,
+      "x": 640,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "cross_a",
+      "idx": 3,
+      "x": 0,
+      "y": 320,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "cross_b",
+      "idx": 4,
+      "x": 320,
+      "y": 320,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "plasma_a",
+      "idx": 5,
+      "x": 640,
+      "y": 320,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "plasma_b",
+      "idx": 6,
+      "x": 0,
+      "y": 640,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "fly_a",
+      "idx": 7,
+      "x": 320,
+      "y": 640,
+      "w": 320,
+      "h": 320
+    },
+    {
+      "name": "fly_b",
+      "idx": 8,
+      "x": 640,
+      "y": 640,
+      "w": 320,
+      "h": 320
+    }
+  ],
+  "name": "CI",
+  "role": "Hero",
+  "heightM": 1.55,
+  "anchorX": 160,
+  "anchorY": 296,
+  "standPx": 247,
+  "facing": 1,
+  "idle": [
+    "idle"
+  ],
+  "moves": [
+    {
+      "name": "Jab",
+      "frames": [
+        "idle",
+        "jab",
+        "jab",
+        "idle"
+      ],
+      "stepMs": 110
+    },
+    {
+      "name": "Cross",
+      "frames": [
+        "cross_a",
+        "cross_b",
+        "cross_b",
+        "idle"
+      ],
+      "stepMs": 110
+    },
+    {
+      "name": "Forward Teep",
+      "frames": [
+        "idle",
+        "teep",
+        "teep",
+        "idle"
+      ],
+      "stepMs": 115
+    },
+    {
+      "name": "Flying Kick",
+      "frames": [
+        "fly_a",
+        "fly_b",
+        "fly_b",
+        "idle"
+      ],
+      "stepMs": 120
+    },
+    {
+      "name": "Plasma Shot",
+      "frames": [
+        "plasma_a",
+        "plasma_b",
+        "plasma_b",
+        "idle"
+      ],
+      "stepMs": 120
+    }
+  ]
+}

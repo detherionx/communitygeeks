@@ -1,0 +1,105 @@
+{
+  "id": "warden",
+  "image": "/shared/cast-stage/astroturfed/warden.webp",
+  "width": 1500,
+  "height": 1120,
+  "cols": 3,
+  "rows": 2,
+  "cellW": 500,
+  "cellH": 560,
+  "frames": [
+    {
+      "name": "rest",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 560
+    },
+    {
+      "name": "aim",
+      "idx": 1,
+      "x": 500,
+      "y": 0,
+      "w": 500,
+      "h": 560
+    },
+    {
+      "name": "guns",
+      "idx": 2,
+      "x": 1000,
+      "y": 0,
+      "w": 500,
+      "h": 560
+    },
+    {
+      "name": "knee",
+      "idx": 3,
+      "x": 0,
+      "y": 560,
+      "w": 500,
+      "h": 560
+    },
+    {
+      "name": "turn",
+      "idx": 4,
+      "x": 500,
+      "y": 560,
+      "w": 500,
+      "h": 560
+    }
+  ],
+  "name": "The Warden",
+  "role": "Boss",
+  "heightM": 10.85,
+  "anchorX": 250,
+  "anchorY": 534,
+  "standPx": 500,
+  "facing": -1,
+  "idle": [
+    "rest"
+  ],
+  "moves": [
+    {
+      "name": "Cannon Aim",
+      "frames": [
+        "rest",
+        "aim",
+        "aim",
+        "rest"
+      ],
+      "stepMs": 170
+    },
+    {
+      "name": "Cannon Fire",
+      "frames": [
+        "aim",
+        "guns",
+        "guns",
+        "aim",
+        "rest"
+      ],
+      "stepMs": 160
+    },
+    {
+      "name": "Heavy Crouch",
+      "frames": [
+        "rest",
+        "knee",
+        "knee",
+        "rest"
+      ],
+      "stepMs": 190
+    },
+    {
+      "name": "Pivot Turn",
+      "frames": [
+        "rest",
+        "turn",
+        "turn",
+        "rest"
+      ],
+      "stepMs": 190
+    }
+  ]
+}

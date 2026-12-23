@@ -1,0 +1,153 @@
+{
+  "id": "bulldog",
+  "image": "/shared/cast-stage/astroturfed/bulldog.webp",
+  "width": 1120,
+  "height": 720,
+  "cols": 4,
+  "rows": 3,
+  "cellW": 280,
+  "cellH": 240,
+  "frames": [
+    {
+      "name": "hold_a",
+      "idx": 0,
+      "x": 0,
+      "y": 0,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "hold_b",
+      "idx": 1,
+      "x": 280,
+      "y": 0,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "walk_a",
+      "idx": 2,
+      "x": 560,
+      "y": 0,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "walk_b",
+      "idx": 3,
+      "x": 840,
+      "y": 0,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "walk_c",
+      "idx": 4,
+      "x": 0,
+      "y": 240,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "bite_open",
+      "idx": 5,
+      "x": 280,
+      "y": 240,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "bite_wide",
+      "idx": 6,
+      "x": 560,
+      "y": 240,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "bite_snap",
+      "idx": 7,
+      "x": 840,
+      "y": 240,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "bite_rec",
+      "idx": 8,
+      "x": 0,
+      "y": 480,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "strike_prep",
+      "idx": 9,
+      "x": 280,
+      "y": 480,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "strike_lunge",
+      "idx": 10,
+      "x": 560,
+      "y": 480,
+      "w": 280,
+      "h": 240
+    },
+    {
+      "name": "strike_end",
+      "idx": 11,
+      "x": 840,
+      "y": 480,
+      "w": 280,
+      "h": 240
+    }
+  ],
+  "name": "Clockwork Bulldog",
+  "role": "Boss",
+  "heightM": 1.28,
+  "anchorX": 140,
+  "anchorY": 220,
+  "standPx": 171,
+  "facing": -1,
+  "idle": [
+    "hold_a",
+    "hold_b"
+  ],
+  "moves": [
+    {
+      "name": "Snap Bite",
+      "frames": [
+        "bite_open",
+        "bite_wide",
+        "bite_snap",
+        "bite_rec",
+        "hold_a"
+      ],
+      "stepMs": 115
+    },
+    {
+      "name": "Furnace Lunge",
+      "frames": [
+        "strike_prep",
+        "strike_lunge",
+        "strike_lunge",
+        "strike_end",
+        "hold_a"
+      ],
+      "stepMs": 120
+    },
+    {
+      "name": "Stalking Stride",
+      "frames": [
+        "walk_a",
+        "walk_b",
+        "walk_c",
+        "hold_a"
+      ],
+      "stepMs": 125
+    }
+  ]
+}

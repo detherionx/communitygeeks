@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en" class="v2-page">
+<html lang="en" class="v2-page cg-arcade-html">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/arcade/">
-  <link rel="icon" href="data:,">
   <title>Chubby Boys Arcade · Curated indie browser games</title>
   <meta name="description" content="Play curated indie browser games inside the Chubby Boys Arcade workshop. Issue 01 features Betrayal Was Necessary by @Interprex, Talagaris: Thirteen Roads by Drake McTine, and 死: One Hit Kill by Chocopuff.">
   <meta property="og:type" content="website">
@@ -23,39 +22,69 @@
   <meta name="twitter:description" content="Play curated indie browser games inside the Chubby Boys Arcade workshop. Issue 01 features Betrayal Was Necessary by @Interprex, Talagaris: Thirteen Roads by Drake McTine, and 死: One Hit Kill by Chocopuff.">
   <meta name="twitter:image" content="https://communitygeeks.ai/arcade/social/og-arcade.jpg">
   <meta name="twitter:image:alt" content="Chubby Boys Arcade workshop cabinet with Betrayal Was Necessary on CRT 01, Talagaris: Thirteen Roads on CRT 02, 死: One Hit Kill on CRT 03, and Coming soon on CRTs 04 and 05.">
-  <link rel="preload" as="image" imagesrcset="/arcade/assets/v2/A-Close-all4-bg-960.webp 960w, /arcade/assets/v2/A-Close-all4-bg.webp 1672w" imagesizes="(max-width: 760px) 100vw, 1672px" fetchpriority="high">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" as="image" imagesrcset="/arcade/assets/v2/A-Close-all4-bg-studio-960.webp 960w, /arcade/assets/v2/A-Close-all4-bg-studio.webp 1672w" imagesizes="(max-width: 760px) 100vw, 1672px" fetchpriority="high">
   <link rel="preload" as="image" href="/arcade/media/betrayal-poster.webp">
   <link rel="preload" as="image" href="/arcade/media/talagaris-poster.webp">
   <link rel="preload" as="image" href="/arcade/media/one-hit-kill-poster.webp">
   <link rel="stylesheet" href="/assets/cg/tokens.css?v=c03493b1">
+  <link rel="stylesheet" href="/assets/cg/chrome.css?v=b843bd3d">
   <link rel="stylesheet" href="/assets/cg/arcade-v2.css?v=8b8c9500">
-<link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
+  <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
+<link rel="stylesheet" href="/assets/cg/integration.css?v=35920e87">
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
 <script defer src="/assets/cg/analytics.js"></script>
 </head>
-<body class="v2-body">
-  <a class="v2-skip" href="#v2-hit-crt-0">Skip to arcade cabinet</a>
+<body class="v2-body cg-arcade-page" data-cg-variant="b">
+<a class="cg-skip" href="#v2-hit-crt-0">Skip to content</a>
+<header class="cg-hdr"><div class="cg-w">
+  <a class="cg-brand" href="/"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</a>
+  <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav" data-menu="Menu" data-close="Close">Menu</button>
+  <nav class="cg-nav" id="cg-nav" aria-label="Primary">
+    <button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-services">Services<span aria-hidden="true"></span></button>
+    <div class="cg-mega cg-mega-md" id="cg-m-services" hidden>
+      <button class="cg-x" type="button">Close ×</button>
+      <div class="cg-mgrid">
+        <div class="cg-mlinks">
+          <div class="cg-tri"><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-ai-tools-800.webp" srcset="/assets/home/normalised/menu-ai-tools-800.webp 800w, /assets/home/normalised/menu-ai-tools.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For AI tools &amp; models</strong><span class="d">Live production pipeline pilots and Builder Ecosystem Programmes for developers and creators.</span></a><a class="cg-card" href="/services/player-makers/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-platforms-800.webp" srcset="/assets/home/normalised/menu-platforms-800.webp 800w, /assets/home/normalised/menu-platforms.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game creation platforms</strong><span class="d">Help promising creators publish their games, find players and keep building.</span></a><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-studios-800.avif 800w, /assets/home/normalised/menu-studios.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-studios-800.webp" srcset="/assets/home/normalised/menu-studios-800.webp 800w, /assets/home/normalised/menu-studios.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game studios &amp; publishers</strong><span class="d">Build your first player community or run recurring player panels.</span></a></div>
+          <a class="cg-all" href="/services/"><b>All services</b><span>Compare all three areas and how we work together</span></a>
+        </div>
+      </div>
+    </div>
+    <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/studio/">Studio</a>
+    <a href="/arcade/" aria-current="page">Arcade</a>
+    <a href="/research/articles/">Research</a>
+    <a class="cg-nojs" href="/events/">Events</a><button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-events">Events<span aria-hidden="true"></span></button>
+    <div class="cg-mega cg-mega-sm" id="cg-m-events" hidden>
+      <button class="cg-x" type="button">Close ×</button>
+      <div class="cg-mgrid">
+        <div class="cg-mlinks">
+          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan 2027 · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <a class="cg-all" href="/events/"><b>All events</b></a>
+        </div>
+      </div>
+    </div>
+    <a href="/about/">About</a>
+    
+    <a class="cg-btn" href="/contact/">Let’s talk</a>
+  </nav>
+</div></header>
 
-  <header class="v2-topbar" id="v2-topbar" aria-label="Workshop controls">
-    <nav class="v2-topbar-nav" aria-label="Workshop exit">
-      <a class="v2-top-exit" id="v2-mobile-exit" href="/studio/" aria-label="Exit arcade to Chubby Boys Studios">
-        <svg class="v2-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M8 3L3 8l5 5"/></svg>
-        <svg class="v2-ico" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="11" y="2" width="7" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.4" cy="4.4" r="1.6"/><path d="M5.2 9.4l2.2-1.8 2.4 1.1 1.7-1.1.8 1.2-2.2 1.5-1.1-.4-.6 2 2.4 2.4-1.2 1.2-2.3-2.3-1.4 3.4-1.5-.6 1.6-4.2-1.2-1.2.4-1.2z"/></svg>
-        <span class="v2-top-exit-label">EXIT</span>
-      </a>
-    </nav>
+
+  <main class="v2-stage" id="v2-stage" data-view="workshop">
     <button type="button" class="v2-sound-btn" id="v2-sound-btn" data-sound-toggle aria-pressed="false" aria-label="Toggle workshop sound">
-      <svg class="v2-ico" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11.2 5.4a3.6 3.6 0 0 1 0 5.2M13 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="v2-ico" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11.2 5.4a3.6 3.6 0 0 1 0 5.2M13 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <span class="v2-sound-dot" aria-hidden="true"></span>
       <span data-sound-label>Sound off</span>
     </button>
-  </header>
-
-  <main class="v2-stage" id="v2-stage" data-view="workshop">
     <div class="v2-left-wall-bleed" id="v2-left-wall-bleed" aria-hidden="true"></div>
 
     <div class="v2-cabinet" id="v2-cabinet" aria-label="Chubby Boys Arcade workshop cabinet">
-      <img class="v2-art v2-art-bg" id="v2-art-bg" src="/arcade/assets/v2/A-Close-all4-bg.webp" srcset="/arcade/assets/v2/A-Close-all4-bg-960.webp 960w, /arcade/assets/v2/A-Close-all4-bg.webp 1672w" sizes="(max-width: 760px) 100vw, 1672px" alt="Chubby Boys Arcade workshop cabinet with five CRT monitors, control deck, Founder TV, Mali, Nell, CI, and the Furnace Mastiff" width="1672" height="941" fetchpriority="high" decoding="async" draggable="false">
+      <img class="v2-art v2-art-bg" id="v2-art-bg" src="/arcade/assets/v2/A-Close-all4-bg-studio.webp" srcset="/arcade/assets/v2/A-Close-all4-bg-studio-960.webp 960w, /arcade/assets/v2/A-Close-all4-bg-studio.webp 1672w" sizes="(max-width: 760px) 100vw, 1672px" alt="Chubby Boys Arcade workshop cabinet with five CRT monitors, control deck, Founder TV, Studio wall sign, Mali, Nell, CI, and the Furnace Mastiff" width="1672" height="941" fetchpriority="high" decoding="async" draggable="false">
 
       <svg class="v2-defs" id="v2-defs" width="0" height="0" aria-hidden="true">
         <defs id="v2-svg-defs">
@@ -154,7 +183,7 @@
       <div class="v2-screen is-reserved" id="v2-screen-3" data-slot-index="3" aria-disabled="true" aria-label="Slot 04 coming soon" style="left: 650px; top: 478px; width: 373px; height: 281px; clip-path: url(#cut3);">
         <div class="v2-standby">
           <span class="v2-standby-slot" aria-hidden="true">Slot 04</span>
-          <span class="v2-standby-label">Coming soon</span>
+          <span class="v2-standby-label">Next issue · Sun 27 Dec</span>
         </div>
         <svg class="v2-glass" viewBox="650 478 373 281" width="373" height="281" aria-hidden="true">
           <path d="M695 486 Q837 474 977 486 C1002 488 1007 497 1011 518 Q1024 620 1012 719 C1010 740 1002 747 982 749 Q837 759 691 749 C670 747 663 742 661 718 Q649 613 663 516 C666 496 674 488 695 486Z" fill="url(#top)"/>
@@ -171,7 +200,7 @@
       <div class="v2-screen is-reserved" id="v2-screen-4" data-slot-index="4" aria-disabled="true" aria-label="Slot 05 coming soon" style="left: 1055px; top: 478px; width: 373px; height: 281px; clip-path: url(#cut4);">
         <div class="v2-standby">
           <span class="v2-standby-slot" aria-hidden="true">Slot 05</span>
-          <span class="v2-standby-label">Coming soon</span>
+          <span class="v2-standby-label">Submit your game below</span>
         </div>
         <svg class="v2-glass" viewBox="1055 478 373 281" width="373" height="281" aria-hidden="true">
           <path d="M1094 485 Q1236 474 1377 486 C1396 488 1402 495 1407 517 Q1430 614 1420 711 Q1419 719 1412 725 Q1398 739 1394 746 Q1370 754 1248 754 Q1167 754 1098 749 C1078 747 1071 741 1069 719 Q1053 613 1063 518 C1066 494 1072 487 1094 485Z" fill="url(#top)"/>
@@ -281,10 +310,10 @@
         </button>
       </div>
 
-      <nav class="v2-workshop-exits" id="v2-workshop-exits" aria-label="Workshop exit">
-        <a class="v2-exit-sign" id="v2-exit-studio" href="/studio/" aria-label="Exit arcade to Chubby Boys Studios" title="Exit to Chubby Boys Studios">
-          <img class="v2-exit-glow" src="/arcade/assets/v2/exit-sign-hover-glow.webp" alt="" aria-hidden="true" width="180" height="120" loading="lazy" decoding="async">
-          <span class="v2-sr">Exit to Chubby Boys Studios</span>
+      <nav class="v2-workshop-exits" id="v2-workshop-exits" aria-label="Workshop door to Chubby Boys Studios">
+        <a class="v2-exit-sign" id="v2-exit-studio" href="/studio/" aria-label="Go to Chubby Boys Studios" title="Go to Chubby Boys Studios">
+          <img class="v2-exit-glow" src="/arcade/assets/v2/exit-sign-hover-glow-studio.webp" alt="" aria-hidden="true" width="180" height="120" loading="lazy" decoding="async">
+          <span class="v2-sr">Go to Chubby Boys Studios</span>
         </a>
       </nav>
 
@@ -466,8 +495,8 @@
 
   <section class="v2-mobile-rail" id="v2-mobile-rail" aria-label="Issue 01 games and workshop controls">
     <div class="v2-mobile-heading">
-      <h2 class="v2-mobile-title">Issue 01</h2>
-      <span class="v2-mobile-sub" id="v2-mobile-sub">3 playable games</span>
+      <h2 class="v2-mobile-title">Issue 01 · Weekly</h2>
+      <span class="v2-mobile-sub" id="v2-mobile-sub" data-keep-label="1">Next issue: Sun 27 Dec</span>
     </div>
     <div class="v2-mobile-cards" id="v2-mobile-cards">
       <button type="button" class="v2-mcard" data-open-game="betrayal-was-necessary" aria-label="Open Betrayal Was Necessary by @Interprex">
@@ -506,14 +535,55 @@
       <button type="button" class="v2-maction" id="v2-m-ci">Ask CI</button>
       <button type="button" class="v2-maction" id="v2-m-mastiff">Pet Mastiff</button>
     </div>
-    <p class="v2-mobile-reserved" id="v2-mobile-reserved" aria-disabled="true">Slots 04 &amp; 05 · Coming soon</p>
+    <a class="v2-mobile-reserved-link" id="v2-mobile-reserved" data-keep-label="1" href="mailto:carmelito@communitygeeks.de?subject=Chubby%20Boys%20Arcade%20%E2%80%94%20Submit%20a%20game">Slots 04 &amp; 05 open · Submit your browser game</a>
   </section>
+
+  <section class="cg-arcade-weekly" id="arcade-weekly" aria-labelledby="weekly-title">
+    <div class="cg-w">
+      <div class="cg-weekly-grid">
+        <div class="cg-weekly-meta">
+          <p class="cg-weekly-kicker">Weekly Indie Showcase · Issue 01 (20 Dec 2026)</p>
+          <h2 class="cg-weekly-title" id="weekly-title">New browser games every Sunday · Next issue: Sunday, 27 Dec 2026</h2>
+          <p class="cg-weekly-note">Slots 04 &amp; 05 are open for browser-playable indie demos with zero download or login walls. Every featured maker gets a cabinet slot and a Founder TV interview.</p>
+        </div>
+        <div class="cg-weekly-acts">
+          <a class="cg-weekly-btn" href="mailto:carmelito@communitygeeks.de?subject=Chubby%20Boys%20Arcade%20%E2%80%94%20Submit%20a%20game">Submit your game</a>
+        </div>
+      </div>
+      <details class="cg-arcade-archive" id="arcade-archive">
+        <summary>Past issues &amp; archive (1 issue published)</summary>
+        <ul class="cg-archive-list">
+          <li class="cg-archive-item">
+            <strong>Issue 01 · 20 Dec 2026 (Current)</strong>
+            <span>Betrayal Was Necessary (@Interprex) · Talagaris: Thirteen Roads (Drake McTine) · 死: One Hit Kill (Chocopuff)</span>
+          </li>
+          <li class="cg-archive-item">
+            <strong>Issue 02 · Scheduled Sunday, 27 Dec 2026</strong>
+            <span>Previous weekly lineups remain archived and playable here as each new Sunday issue rotates onto the cabinet.</span>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+<footer class="cg-foot"><div class="cg-w">
+  <div class="cg-fgrid">
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Games built with AI, builder ecosystem programmes, and player communities, backed by Chubby Boys Studios.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">For AI tools &amp; models</a></li><li><a href="/services/player-makers/">For game creation platforms</a></li><li><a href="/services/studios/">For game studios &amp; publishers</a></li><li><a href="/services/">All services</a></li><li><a href="/services/programmes/">Academic &amp; cohort workshops</a></li></ul></nav>
+    <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
+    <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
+    <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
+  </div>
+  <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
+</div></footer>
+<script src="/assets/cg/site.js?v=24eab4ad" defer></script>
+
 
   <noscript>
     <div class="v2-noscript-list">
       <p>Chubby Boys Arcade requires JavaScript for the interactive workshop. Play Issue 01 directly:</p>
       <ul><li><a href="https://opengame.io/g/nkm2fptgip" target="_blank" rel="noopener">Betrayal Was Necessary</a> by @Interprex (OpenGame)</li><li><a href="https://drakemctine.itch.io/talagaris-thirteen-roads-demo" target="_blank" rel="noopener">Talagaris: Thirteen Roads</a> by Drake McTine (itch.io)</li><li><a href="https://www.spawn.co/@chocopuff/one-hit-kill" target="_blank" rel="noopener">死: One Hit Kill</a> by Chocopuff (Spawn)</li></ul>
-      <p><a href="/studio/">Exit to Chubby Boys Studios</a></p>
+      <p><a href="/studio/">Step into Chubby Boys Studios</a></p>
     </div>
   </noscript>
 
@@ -528,8 +598,9 @@
   </div>
 
   <script defer src="/assets/cg/arcade-analytics.js?v=7cef41af"></script>
-  <script defer src="/assets/cg/arcade-camera.js?v=38e7d1ca"></script>
+  <script defer src="/assets/cg/arcade-camera.js?v=4130baca"></script>
   <script defer src="/assets/cg/arcade-audio-feel.js?v=df3edfb1"></script>
-  <script defer src="/assets/cg/arcade-v2.js?v=34c3e9c5"></script>
+  <script defer src="/assets/cg/arcade-v2.js?v=389fadae"></script>
+  <script defer src="/assets/cg/integration-arcade.js?v=77eb6391"></script>
 </body>
 </html>

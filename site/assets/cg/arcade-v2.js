@@ -2205,8 +2205,10 @@
     }
 
     const live = getLiveGames();
-    if (dom.mobileSub) dom.mobileSub.textContent = live.length === 1 ? "1 playable game" : `${live.length} playable games`;
-    if (dom.mobileReserved) {
+    if (dom.mobileSub && !dom.mobileSub.hasAttribute("data-keep-label")) {
+      dom.mobileSub.textContent = live.length === 1 ? "1 playable game" : `${live.length} playable games`;
+    }
+    if (dom.mobileReserved && !dom.mobileReserved.hasAttribute("data-keep-label")) {
       const reservedSlots = [];
       for (let i = 0; i < 5; i++) {
         if (!isLiveGame(byPhys[i])) reservedSlots.push(String(i + 1).padStart(2, "0"));

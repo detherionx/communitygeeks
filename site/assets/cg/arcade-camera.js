@@ -34,8 +34,8 @@
   const SETTLE_AMPLITUDE = 0.008;
 
   const PARALLAX_MAX_X = 4;
-  const PARALLAX_MAX_Y = 3;
-  const PARALLAX_OVERSCAN_PX = 5;
+  const PARALLAX_MAX_Y = 2;
+  const PARALLAX_OVERSCAN_PX = 3;
   const PARALLAX_DAMPING = 10;
 
   // Exact Coin Lamp mounting coordinates on the illustrated steel rim directly beneath CRTs 01-05
@@ -382,19 +382,25 @@
   // =========================================================================
   function computeOverviewPose() {
     const { w: sw, h: sh } = getStageBox();
-    const sContain = Math.min(sw / WORLD_W, sh / WORLD_H);
+    const isPort = isPortraitActive();
+    // Reserve crisp vertical breathing room on desktop/landscape so the top of "CHUBBY BOYS ARCADE"
+    // never touches or clips under the 52px header while keeping the full control deck visible.
+    const topClear = isPort ? 0 : 14;
+    const botClear = isPort ? 0 : 4;
+    const availH = Math.max(1, sh - topClear - botClear);
+    const sContain = Math.min(sw / WORLD_W, availH / WORLD_H);
 
-    // Consistent slight overscan on desktop overview (independent of parallaxEnabled so toggling
-    // parallax NEVER causes a scale pop!) while keeping marquee, deck, TV, and all 4 cast framed.
     let s = sContain;
-    const useOverscan = !internal.reducedMotion && !isPortraitActive();
+    const useOverscan = !internal.reducedMotion && !isPort;
     if (useOverscan) {
       const fitMin = Math.max(1, Math.min(WORLD_W * sContain, WORLD_H * sContain));
       s = sContain * (1 + (PARALLAX_OVERSCAN_PX * 2) / fitMin);
     }
 
     let tx = (sw - WORLD_W * s) / 2;
-    let ty = (sh - WORLD_H * s) / 2;
+    let ty = isPort
+      ? (sh - WORLD_H * s) / 2
+      : Math.max(topClear, topClear + (availH - WORLD_H * s) / 2);
 
     if (!useOverscan) {
       tx = Math.round(tx);
