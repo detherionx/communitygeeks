@@ -1,19 +1,14 @@
 'use strict';
 
-// Chubby Boys Studios — Interactive PixiJS 8 Pop-Up Book (Variant B Integrated Production Candidate)
-// - Grounded, rock-solid Wartburg Castle & architectural structures (0% continuous wobble).
-// - Seamless full-width atmospheric sky bleed (zero hard vertical seams from 1280px to 1920px+).
-// - Visible accessible Play button on every chapter with a playable game (Soi 8 live on Spawn)
-//   and clear status lines on non-playable chapters.
-// - Shareable clean chapter URLs (/studio-b/<slug>/) with direct deep-link boot & browser Back/Forward.
-// - Preserves all approved character animations (Nell 13f side-wrench, Mali 16f Buakaw spear knee, CI 10f pure-black glasses).
+// Chubby Boys Studios — Interactive PixiJS 8 Pop-Up Book
+// Grounded Wartburg Castle, seamless twilight bleed, hanging cut-paper logo & ink subtitle,
+// closed-book opening intro, shareable /studio/<slug>/ chapters, and accessible controls.
 
-const ASSET_BASE = (typeof window !== 'undefined' && window.__STUDIO_ASSET_BASE__) || '/studio-assets/';
-const SHARED_BASE = (typeof window !== 'undefined' && window.__STUDIO_SHARED_BASE__) || '/shared/';
+const ASSET_BASE = (typeof window !== 'undefined' && window.__STUDIO_ASSET_BASE__) || '/studio/assets/';
+const SHARED_BASE = (typeof window !== 'undefined' && window.__STUDIO_SHARED_BASE__) || '/studio/assets/';
 const CG_VARIANT = (document.body && document.body.dataset && document.body.dataset.cgVariant) || 'b';
+const UI_FONT = '"Atkinson Hyperlegible Next", system-ui, sans-serif';
 
-// Chapter definitions with explicit authorship metadata.
-// AI-written blurbs originated in the initial prototype and are marked "TEXT: Carmelito" for founder rewrite.
 const CHAPTERS = [
   {
     id: 0,
@@ -22,21 +17,20 @@ const CHAPTERS = [
     title: 'The War of Songs',
     shortNext: 'The War of Songs',
     titleLines: 'The War\nof Songs',
-    titleAuthor: 'Carmelito (confirmed)',
     region: 'THURINGIA',
     mediaKey: 'wartburg',
+    posterDesktop: ASSET_BASE + 'assets/media/wartburg-poster.webp',
+    posterMobile: ASSET_BASE + 'assets/media/wartburg-poster-mob.webp',
     kind: 'Early gameplay',
     openBookPlayRibbon: false,
     defaultView: 'watch',
     views: null,
-    // TEXT: Carmelito (AI-written prototype blurb)
-    blurb: 'Cross the bridge with Nell.\nBeyond the gate, a water dragon\nwaits in the courtyard.',
-    blurbAuthor: 'AI — TEXT: Carmelito',
+    blurb: 'Cross the stone bridge with Nell.\nBeyond the gatehouse, a water dragon\nwaits in the courtyard.',
     castKey: 'nell',
     hasAudio: true,
     playUrl: null,
     playLabel: null,
-    statusText: 'In development · Early gameplay preview',
+    statusText: 'In development · Early gameplay',
     secondaryUrl: null,
     secondaryLabel: null,
   },
@@ -47,12 +41,12 @@ const CHAPTERS = [
     title: 'Astroturfed',
     shortNext: 'Astroturfed',
     titleLines: 'Astroturfed',
-    titleAuthor: 'Carmelito',
     region: 'THE FOUNDRY',
-    // Approved 13.8s Robot Assembly Giant Hall clip (loaded lazily only when Watch view is opened)
     mediaKey: null,
     mediaUrlDesktop: SHARED_BASE + 'media/astroturfed-assembly-hd.mp4',
     mediaUrlMobile: SHARED_BASE + 'media/astroturfed-assembly-mob.mp4',
+    posterDesktop: SHARED_BASE + 'media/astroturfed-assembly-poster.webp',
+    posterMobile: SHARED_BASE + 'media/astroturfed-assembly-poster-800.webp',
     kind: 'Co-op brawler',
     openBookPlayRibbon: false,
     defaultView: 'watch',
@@ -66,16 +60,14 @@ const CHAPTERS = [
     sliderAfter: SHARED_BASE + 'media/astroturfed-roomcheck-painted.webp',
     sliderBeforeMob: SHARED_BASE + 'media/astroturfed-roomcheck-grey-800.webp',
     sliderAfterMob: SHARED_BASE + 'media/astroturfed-roomcheck-painted-800.webp',
-    // TEXT: Carmelito (AI-written prototype blurb)
-    blurb: 'A tiny astronaut, a towering mech.\nFollow CI onto the factory floor\nto take on the Warden.',
-    blurbAuthor: 'AI — TEXT: Carmelito',
+    blurb: 'A small astronaut on a giant\nfactory floor. Guide CI past the\nsentries to face the Warden.',
     castKey: 'ci',
     hasAudio: true,
     playUrl: null,
     playLabel: null,
-    statusText: 'Flagship Godot 4 · Active production',
+    statusText: 'Flagship title · In production',
     secondaryUrl: '/research/blockout-to-paint-godot-spatial-contract/',
-    secondaryLabel: 'Read spatial teardown →',
+    secondaryLabel: 'How the world is built →',
   },
   {
     id: 2,
@@ -84,9 +76,10 @@ const CHAPTERS = [
     title: 'Soi 8: World Brawl',
     shortNext: 'Soi 8',
     titleLines: 'Soi 8\nWorld Brawl',
-    titleAuthor: 'Carmelito',
     region: 'BANGKOK',
     mediaKey: 'soi8',
+    posterDesktop: ASSET_BASE + 'assets/media/soi8-poster.webp',
+    posterMobile: ASSET_BASE + 'assets/media/soi8-poster-mob.webp',
     kind: 'Playable demo',
     openBookPlayRibbon: true,
     defaultView: 'watch',
@@ -95,11 +88,9 @@ const CHAPTERS = [
       { id: 'fighters', label: 'Fighters' },
     ],
     castGame: 'soi8',
-    // TEXT: Carmelito (AI-written prototype blurb)
-    blurb: 'Mali has a street full of rivals\nand very little room. One push\nkick buys her some space.',
-    blurbAuthor: 'AI — TEXT: Carmelito',
+    blurb: 'Mali takes on Bangkok’s backstreet\nbrawlers in tight neon alleys.\nOne clean push kick buys room.',
     castKey: 'mali',
-    hasAudio: true,
+    hasAudio: false,
     playUrl: 'https://www.spawn.co/@detherion/soi-8-world-brawl',
     playLabel: 'Play Soi 8 ↗',
     statusText: 'Playable in browser on Spawn',
@@ -110,24 +101,23 @@ const CHAPTERS = [
     id: 3,
     slug: 'noel',
     aliases: ['noel-fight-for-christmas'],
-    title: 'Nöel: The Fight for Christmas',
-    shortNext: 'Nöel',
-    titleLines: 'Nöel\nThe Fight for Christmas',
-    titleAuthor: 'Carmelito',
+    title: 'Noël: The Fight for Christmas',
+    shortNext: 'Noël',
+    titleLines: 'Noël\nThe Fight for Christmas',
     region: 'ALSACE',
     mediaKey: 'noel',
-    kind: 'Winter prototype',
+    posterDesktop: ASSET_BASE + 'assets/media/noel-poster.webp',
+    posterMobile: ASSET_BASE + 'assets/media/noel-poster-mob.webp',
+    kind: 'Winter game jam',
     openBookPlayRibbon: false,
     defaultView: 'watch',
     views: null,
-    // TEXT: Carmelito (AI-written prototype blurb)
-    blurb: 'Victor carries an oak staff\nthrough the snowy vineyards of\nHunawihr in search of Lash.',
-    blurbAuthor: 'AI — TEXT: Carmelito',
+    blurb: 'Victor walks the lantern-lit snow\nof Hunawihr with an oak staff,\nsearching the vines for Lash.',
     castKey: 'snow',
     hasAudio: false,
     playUrl: null,
     playLabel: null,
-    statusText: '3D prototype · Private preview on request',
+    statusText: 'Game jam submission · In development',
     secondaryUrl: null,
     secondaryLabel: null,
   },
@@ -172,8 +162,15 @@ const mix = (a, b, t) => a + (b - a) * t;
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
+const netConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+const saveData = Boolean((netConn && netConn.saveData) || params.get('save_data') === '1');
+const manualVideoOnly = reduced || saveData;
 
 const stageEl = document.getElementById('studio-stage') || document.body;
+
+function nextFrame() {
+  return new Promise(r => requestAnimationFrame(() => r()));
+}
 
 function measureStage() {
   const w = Math.max(320, Math.round(stageEl.clientWidth || innerWidth));
@@ -184,11 +181,10 @@ function measureStage() {
 function detectTier() {
   const forced = params.get('perf_tier');
   if (forced === 'full' || forced === 'mobile' || forced === 'constrained') return forced;
-  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
   const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
   const tinyScreen = Math.min(innerWidth, innerHeight) <= 380;
-  if ((conn && conn.saveData) || (tinyScreen && (lowMem || lowCpu))) return 'constrained';
+  if (saveData || (tinyScreen && (lowMem || lowCpu))) return 'constrained';
   const coarse = matchMedia('(pointer: coarse)').matches;
   const isPort = innerWidth / Math.max(1, innerHeight) < 1.04;
   if (isPort || innerWidth <= 900 || coarse) return 'mobile';
@@ -198,6 +194,8 @@ function detectTier() {
 const perfTier = detectTier();
 const assetScale = perfTier === 'full' ? 1 : 0.5;
 const isConstrained = perfTier === 'constrained';
+// Keep crisp full-res plates on standard phones (well under Safari GPU cap) and half-size only on constrained/Data-Saver devices
+const plateScale = isConstrained ? 0.5 : 1;
 const mediaSuffix = perfTier === 'full' ? '-hd.mp4' : '-mob.mp4';
 
 const app = new Application();
@@ -208,10 +206,11 @@ const sprite = (p, tx, x = 0, y = 0) => add(p, new Sprite(tx), x, y);
 const ink = 0x182f3a, red = 0x9e301c, ivory = 0xffe6b6;
 
 function type(p, value, x, y, size, color = ink, italic = false, spacing = 0) {
+  const textRes = perfTier === 'full' ? 1.5 : Math.min(2, devicePixelRatio || 1.5);
   const t = add(p, new Text({
     text: value,
     style: {
-      fontFamily: italic ? 'Book' : 'Caption',
+      fontFamily: italic ? 'Book' : UI_FONT,
       fontStyle: italic ? 'italic' : 'normal',
       fontWeight: italic ? 'normal' : '650',
       fontSize: size,
@@ -221,7 +220,7 @@ function type(p, value, x, y, size, color = ink, italic = false, spacing = 0) {
       lineHeight: Math.round(size * 1.24),
       padding: 9,
     },
-    resolution: perfTier === 'full' ? 1.5 : 1.25,
+    resolution: textRes,
   }), x, y);
   t.anchor.set(0.5);
   return t;
@@ -247,7 +246,7 @@ function assetUrl(rel) {
 }
 
 function plateUrl(name) {
-  return assetUrl(assetScale < 1 ? `assets/plates/${name}-half.webp` : `assets/plates/${name}.webp`);
+  return assetUrl(plateScale < 1 ? `assets/plates/${name}-half.webp` : `assets/plates/${name}.webp`);
 }
 
 async function loadGridAtlas(name) {
@@ -284,32 +283,28 @@ async function loadEnvAtlas() {
   return frames;
 }
 
-// Build seamless edge-matched atmospheric bleed strips directly from img.base so there are ZERO
-// vertical edges from 1280px to 1920px+ wide (even ultrawide) and CI's rocket plume floats cleanly!
+// Build seamless edge-matched atmospheric bleed strips by sampling ONLY tiny 12px edge strips (fast, zero main-thread spike)
 function makeSkyBleedTextures(baseImg) {
   const bw = baseImg.naturalWidth;
   const bh = baseImg.naturalHeight;
-  const sampleW = Math.max(4, Math.round(12 * assetScale));
+  const sampleW = Math.max(4, Math.round(12 * plateScale));
   const outW = 64;
 
-  // Read edge columns onto a small scratch canvas to average out any paper grain streaks
-  const srcCan = document.createElement('canvas');
-  srcCan.width = bw;
-  srcCan.height = bh;
-  const sctx = srcCan.getContext('2d');
-  sctx.drawImage(baseImg, 0, 0);
-
   function buildStrip(isLeft) {
+    const sx = isLeft ? 2 : Math.max(0, bw - sampleW - 2);
+    const stripCan = document.createElement('canvas');
+    stripCan.width = sampleW;
+    stripCan.height = bh;
+    const sctx = stripCan.getContext('2d', { willReadFrequently: true });
+    sctx.drawImage(baseImg, sx, 0, sampleW, bh, 0, 0, sampleW, bh);
+    const data = sctx.getImageData(0, 0, sampleW, bh).data;
+
     const can = document.createElement('canvas');
     can.width = outW;
     can.height = bh;
     const ctx = can.getContext('2d');
-    const sx = isLeft ? 2 : Math.max(0, bw - sampleW - 2);
-    const data = sctx.getImageData(sx, 0, sampleW, bh).data;
     const imgOut = ctx.createImageData(outW, bh);
     const out = imgOut.data;
-    // Clamp desk/cover bottom rows (below book cover line ~y=795 in 941 space) to calm deep teal
-    // sampled just above the golden book corners so book covers don't smear horizontally!
     const safeSkyRow = Math.min(bh - 1, Math.round((760 / H) * bh));
     const safeDeskRow = Math.min(bh - 1, Math.round((932 / H) * bh));
 
@@ -340,7 +335,6 @@ function makeSkyBleedTextures(baseImg) {
         ];
       }
       for (let x = 0; x < outW; x++) {
-        // Gentle vignette darkening as we move further outward from the painting edge
         const dist = isLeft ? (outW - 1 - x) / (outW - 1) : x / (outW - 1);
         const shade = 1 - dist * 0.12;
         const idx = (y * outW + x) * 4;
@@ -352,7 +346,6 @@ function makeSkyBleedTextures(baseImg) {
     }
     ctx.putImageData(imgOut, 0, 0);
 
-    // Subtle diagonal warm sunbeam continuation on the upper-left strip
     if (isLeft) {
       const grad = ctx.createLinearGradient(outW, 0, 0, bh * 0.34);
       grad.addColorStop(0, 'rgba(255, 224, 178, 0.20)');
@@ -362,16 +355,48 @@ function makeSkyBleedTextures(baseImg) {
       ctx.fillRect(0, 0, outW, bh * 0.42);
     }
 
-    const source = new ImageSource({ resource: can, resolution: assetScale });
+    // Light bottom edge feather for tall viewports
+    const botF = Math.max(8, Math.round(16 * plateScale));
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    const gBot = ctx.createLinearGradient(0, bh - botF, 0, bh);
+    gBot.addColorStop(0, 'rgba(0,0,0,0)');
+    gBot.addColorStop(1, 'rgba(0,0,0,1)');
+    ctx.fillStyle = gBot;
+    ctx.fillRect(0, bh - botF, outW, botF);
+    ctx.restore();
+
+    const source = new ImageSource({ resource: can, resolution: plateScale });
     gpuTextureBytes += outW * bh * 4;
+    return new Texture({ source });
+  }
+
+  function buildPortraitSkyVeil() {
+    // Unified twilight veil placed above bleedL, bleedR, and base.webp on portrait so top sky melts seamlessly with 0 alpha-overlap seam
+    const can = document.createElement('canvas');
+    can.width = 64;
+    can.height = 512;
+    const ctx = can.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 512);
+    // Sprite spans world y=-720..+180 (height 900), so world y=0 sits at 0.80; keep alpha=1 past y=0 then fade smoothly to y=+180
+    grad.addColorStop(0, 'rgba(13, 62, 87, 1)');
+    grad.addColorStop(0.805, 'rgba(13, 62, 87, 1)');
+    grad.addColorStop(0.875, 'rgba(13, 62, 87, 0.56)');
+    grad.addColorStop(0.945, 'rgba(13, 62, 87, 0.16)');
+    grad.addColorStop(1, 'rgba(13, 62, 87, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 512);
+    const source = new ImageSource({ resource: can });
+    gpuTextureBytes += 64 * 512 * 4;
     return new Texture({ source });
   }
 
   tex.bleedLeft = buildStrip(true);
   tex.bleedRight = buildStrip(false);
+  tex.portraitSkyVeil = buildPortraitSkyVeil();
 }
 
-// Feather outer horizontal edges of the sky in base.webp while keeping book covers & gold corners crisp
+// Smoothly feather outer sky & book edges in base.webp so wide screens never show hard side cuts
 function makeFeatheredBaseTex(baseImg) {
   const bw = baseImg.naturalWidth;
   const bh = baseImg.naturalHeight;
@@ -381,82 +406,74 @@ function makeFeatheredBaseTex(baseImg) {
   const ctx = can.getContext('2d');
   ctx.drawImage(baseImg, 0, 0);
 
-  // Feather ONLY the upper sky portion (y = 0 .. 768) along leftmost & rightmost 28px into the seamless bleed
-  const featherW = Math.max(8, Math.round(30 * assetScale));
+  const featherW = Math.max(12, Math.round(36 * plateScale));
+  const cornerW = Math.max(10, Math.round(28 * plateScale));
+  const botFeatherH = Math.max(8, Math.round(14 * plateScale));
   const skyEndY = Math.round((768 / H) * bh);
 
   ctx.save();
-  ctx.globalCompositeOperation = 'destination-in';
-  // Solid full mask everywhere first
-  const maskCan = document.createElement('canvas');
-  maskCan.width = bw;
-  maskCan.height = bh;
-  const mctx = maskCan.getContext('2d');
-  mctx.fillStyle = '#ffffff';
-  mctx.fillRect(0, 0, bw, bh);
+  ctx.globalCompositeOperation = 'destination-out';
 
-  // Softly fade left & right sky bands so any slight color/grain transition is invisible
-  mctx.clearRect(0, 0, featherW, skyEndY);
-  const gL = mctx.createLinearGradient(0, 0, featherW, 0);
-  gL.addColorStop(0, 'rgba(255,255,255,0)');
-  gL.addColorStop(1, 'rgba(255,255,255,1)');
-  mctx.fillStyle = gL;
-  mctx.fillRect(0, 0, featherW, skyEndY);
+  const gL = ctx.createLinearGradient(0, 0, featherW, 0);
+  gL.addColorStop(0, 'rgba(0,0,0,1)');
+  gL.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gL;
+  ctx.fillRect(0, 0, featherW, skyEndY);
 
-  mctx.clearRect(bw - featherW, 0, featherW, skyEndY);
-  const gR = mctx.createLinearGradient(bw - featherW, 0, bw, 0);
-  gR.addColorStop(0, 'rgba(255,255,255,1)');
-  gR.addColorStop(1, 'rgba(255,255,255,0)');
-  mctx.fillStyle = gR;
-  mctx.fillRect(bw - featherW, 0, featherW, skyEndY);
+  const gR = ctx.createLinearGradient(bw - featherW, 0, bw, 0);
+  gR.addColorStop(0, 'rgba(0,0,0,0)');
+  gR.addColorStop(1, 'rgba(0,0,0,1)');
+  ctx.fillStyle = gR;
+  ctx.fillRect(bw - featherW, 0, featherW, skyEndY);
 
-  // Soft transition around the bottom-outermost 8px edge next to the book corners
-  const tiny = Math.max(3, Math.round(8 * assetScale));
-  mctx.clearRect(0, skyEndY, tiny, bh - skyEndY);
-  const gLb = mctx.createLinearGradient(0, 0, tiny, 0);
-  gLb.addColorStop(0, 'rgba(255,255,255,0)');
-  gLb.addColorStop(1, 'rgba(255,255,255,1)');
-  mctx.fillStyle = gLb;
-  mctx.fillRect(0, skyEndY, tiny, bh - skyEndY);
+  const gLb = ctx.createLinearGradient(0, 0, cornerW, 0);
+  gLb.addColorStop(0, 'rgba(0,0,0,1)');
+  gLb.addColorStop(0.55, 'rgba(0,0,0,0.42)');
+  gLb.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gLb;
+  ctx.fillRect(0, skyEndY, cornerW, bh - skyEndY);
 
-  mctx.clearRect(bw - tiny, skyEndY, tiny, bh - skyEndY);
-  const gRb = mctx.createLinearGradient(bw - tiny, 0, bw, 0);
-  gRb.addColorStop(0, 'rgba(255,255,255,1)');
-  gRb.addColorStop(1, 'rgba(255,255,255,0)');
-  mctx.fillStyle = gRb;
-  mctx.fillRect(bw - tiny, skyEndY, tiny, bh - skyEndY);
+  const gRb = ctx.createLinearGradient(bw - cornerW, 0, bw, 0);
+  gRb.addColorStop(0, 'rgba(0,0,0,0)');
+  gRb.addColorStop(0.45, 'rgba(0,0,0,0.42)');
+  gRb.addColorStop(1, 'rgba(0,0,0,1)');
+  ctx.fillStyle = gRb;
+  ctx.fillRect(bw - cornerW, skyEndY, cornerW, bh - skyEndY);
 
-  ctx.drawImage(maskCan, 0, 0);
+  const gB = ctx.createLinearGradient(0, bh - botFeatherH, 0, bh);
+  gB.addColorStop(0, 'rgba(0,0,0,0)');
+  gB.addColorStop(1, 'rgba(0,0,0,1)');
+  ctx.fillStyle = gB;
+  ctx.fillRect(0, bh - botFeatherH, bw, botFeatherH);
   ctx.restore();
 
-  const source = new ImageSource({ resource: can, resolution: assetScale });
+  const source = new ImageSource({ resource: can, resolution: plateScale });
   gpuTextureBytes += bw * bh * 4;
   return (tex.base = new Texture({ source }));
 }
 
 function patch(name, srcKey, x, y, w, h, holes = [], featherEdges = { left: false, right: false }) {
-  const pw = Math.max(1, Math.round(w * assetScale));
-  const ph = Math.max(1, Math.round(h * assetScale));
+  const pw = Math.max(1, Math.round(w * plateScale));
+  const ph = Math.max(1, Math.round(h * plateScale));
   const canvas = document.createElement('canvas');
   canvas.width = pw;
   canvas.height = ph;
   const c = canvas.getContext('2d');
-  c.scale(assetScale, assetScale);
+  c.scale(plateScale, plateScale);
   c.translate(-x, -y);
   c.clip(new Path2D(cuts[name]));
   c.drawImage(img[srcKey], 0, 0, W, H);
   c.globalCompositeOperation = 'destination-out';
   for (const path of holes) c.fill(new Path2D(path));
 
-  // Gently feather outer left/right world-edge cuts so palm tips & snowy pines dissolve smoothly into twilight sky
   if (featherEdges.left || featherEdges.right) {
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.globalCompositeOperation = 'destination-out';
-    const fw = Math.max(6, Math.round(28 * assetScale));
+    const fw = Math.max(8, Math.round(30 * plateScale));
     if (featherEdges.left) {
       const g = c.createLinearGradient(0, 0, fw, 0);
-      g.addColorStop(0, 'rgba(0,0,0,0.92)');
-      g.addColorStop(0.55, 'rgba(0,0,0,0.28)');
+      g.addColorStop(0, 'rgba(0,0,0,0.96)');
+      g.addColorStop(0.55, 'rgba(0,0,0,0.34)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g;
       c.fillRect(0, 0, fw, ph);
@@ -464,33 +481,37 @@ function patch(name, srcKey, x, y, w, h, holes = [], featherEdges = { left: fals
     if (featherEdges.right) {
       const g = c.createLinearGradient(pw - fw, 0, pw, 0);
       g.addColorStop(0, 'rgba(0,0,0,0)');
-      g.addColorStop(0.45, 'rgba(0,0,0,0.28)');
-      g.addColorStop(1, 'rgba(0,0,0,0.92)');
+      g.addColorStop(0.45, 'rgba(0,0,0,0.34)');
+      g.addColorStop(1, 'rgba(0,0,0,0.96)');
       c.fillStyle = g;
       c.fillRect(pw - fw, 0, fw, ph);
     }
   }
 
-  const source = new ImageSource({ resource: canvas, resolution: assetScale });
+  const source = new ImageSource({ resource: canvas, resolution: plateScale });
   gpuTextureBytes += pw * ph * 4;
   return (tex[name] = new Texture({ source }));
 }
 
 function makePlateTex(name, imageObj) {
-  const source = new ImageSource({ resource: imageObj, resolution: assetScale });
+  const source = new ImageSource({ resource: imageObj, resolution: plateScale });
   gpuTextureBytes += imageObj.naturalWidth * imageObj.naturalHeight * 4;
   return (tex[name] = new Texture({ source }));
 }
 
-function buildPlates() {
+async function buildPlates() {
   makeSkyBleedTextures(img.base);
+  await nextFrame();
   makeFeatheredBaseTex(img.base);
   if (img.leaf) makePlateTex('leaf', img.leaf);
   if (img.pocket) makePlateTex('pocket', img.pocket);
+  await nextFrame();
 
   cuts.edge = 'M0 780 L253 826 Q440 782 565 806 Q731 821 790 881 Q835 823 1030 805 L1108 789 Q1190 801 1345 811 Q1540 809 1672 789 L1672 941 L0 941Z';
-  patch('edge', 'woods', 0, 780, 1672, 161, [], { left: false, right: false });
+  patch('edge', 'woods', 0, 780, 1672, 161, [], { left: true, right: true });
+  await nextFrame();
   patch('landscape', 'woods', 0, 70, W, 815, [cuts.siam, cuts.snow], { left: true, right: true });
+  await nextFrame();
   patch('siam', 'woods', 0, 350, 655, 488, [], { left: true, right: false });
   patch('snow', 'woods', 1030, 408, 642, 424, [], { left: false, right: true });
 
@@ -631,6 +652,14 @@ function makeSpread(parent) {
 
   sprite(stage, tex.base);
 
+  // Unified portrait top-sky twilight veil (sits above bleedL/bleedR/base and strictly below skyLayer/hill/CI/hanging logo)
+  const portraitSkyVeilSp = tex.portraitSkyVeil ? sprite(stage, tex.portraitSkyVeil, -1400, -720) : null;
+  if (portraitSkyVeilSp) {
+    portraitSkyVeilSp.width = W + 2800;
+    portraitSkyVeilSp.height = 900;
+    portraitSkyVeilSp.visible = false;
+  }
+
   const skyLayer = box(stage);
   const envF = atlases.env.frames;
   const sun = sprite(skyLayer, envF.sun, 1040, 129);
@@ -703,6 +732,40 @@ function makeSpread(parent) {
   bookmarkHint.visible = false;
 
   const soundSeal = buildSoundSeal(stage);
+
+  // Hanging paper-cutout Chubby Boys Studios logo on two strings + Nano Banana hand-inked subtitle in open sky (desktop/landscape)
+  const hangingDesk = box(stage);
+  const hangingStrings = add(hangingDesk, new Graphics());
+  const hangingLogoSp = tex.hangingLogo ? add(hangingDesk, new Sprite(tex.hangingLogo)) : null;
+  const hangingSubSp = tex.hangingSubtitle ? add(hangingDesk, new Sprite(tex.hangingSubtitle)) : null;
+  const hLogoW = 224;
+  const hLogoH = hangingLogoSp ? Math.round(hLogoW * (hangingLogoSp.texture.height / hangingLogoSp.texture.width)) : 113;
+  if (hangingLogoSp) {
+    hangingLogoSp.anchor.set(0.5);
+    hangingLogoSp.width = hLogoW;
+    hangingLogoSp.height = hLogoH;
+    hangingLogoSp.position.set(0, 0);
+  }
+  if (hangingSubSp) {
+    hangingSubSp.anchor.set(0.5);
+    const subW = 254;
+    const subH = Math.round(subW * (hangingSubSp.texture.height / hangingSubSp.texture.width));
+    hangingSubSp.width = subW;
+    hangingSubSp.height = subH;
+    hangingSubSp.position.set(0, hLogoH * 0.5 + subH * 0.5 + 1);
+  }
+  // Draw two fine warm-cream twine strings from sky top directly into the brass eyelets (0.288, 0.058) and (0.774, 0.152)
+  if (hangingLogoSp) {
+    const lx0 = -hLogoW * 0.5 + hLogoW * 0.288;
+    const ly0 = -hLogoH * 0.5 + hLogoH * 0.058;
+    const rx0 = -hLogoW * 0.5 + hLogoW * 0.774;
+    const ry0 = -hLogoH * 0.5 + hLogoH * 0.152;
+    hangingStrings
+      .moveTo(lx0, -240).lineTo(lx0, ly0)
+      .moveTo(rx0, -240).lineTo(rx0, ry0)
+      .stroke({ color: 0xf4e3be, width: 1.5, alpha: 0.68 });
+  }
+  hangingDesk.position.set(1544, 68);
 
   // Permanent open-book notched parchment title banners for all 4 worlds (uniform style/size, zero "In development" / "3D prototype" labels).
   // Soi 8 carries the crimson-red "▶ Play now" swallowtail ribbon directly attached beneath its title banner as one unified sign.
@@ -809,7 +872,7 @@ function makeSpread(parent) {
   let lastSpot = -2;
   let wasOpen = opening >= 0.99;
 
-  function update(t, fold, dt, h, spot, x, y, zoom) {
+  function update(t, fold, dt, h, spot, x, y, zoom, logoDrop = 1) {
     if (!reduced) {
       if (fold >= 0.995 && !wasOpen) {
         wasOpen = true;
@@ -838,6 +901,10 @@ function makeSpread(parent) {
     const fgParY = y * 2.8 * parWeight;
     lastCastleParX = hillParX;
     lastCastleParY = hillParY;
+
+    if (portraitSkyVeilSp) {
+      portraitSkyVeilSp.visible = portrait;
+    }
 
     skyLayer.alpha = f;
     skyLayer.x = skyParX;
@@ -912,6 +979,24 @@ function makeSpread(parent) {
     const badgeAlpha = foldActive ? 0 : (ease((fold - 0.80) / 0.18) * (1 - ease((zoom - 0.05) / 0.22)));
     worldBadges.visible = badgeAlpha > 0.01 && !mode;
     worldBadges.alpha = badgeAlpha;
+
+    // Hanging paper-cutout logo + Nano Banana ink subtitle (desktop & landscape): drops in LAST after worlds rise, drifts gently with sky, fades into chapter
+    const hangDrop = ease(logoDrop);
+    const hangAlpha = foldActive || portrait ? 0 : (hangDrop * (1 - ease((zoom - 0.04) / 0.22)));
+    hangingDesk.visible = hangAlpha > 0.01 && !mode && !portrait;
+    hangingDesk.alpha = hangAlpha;
+    if (hangingDesk.visible) {
+      const swayX = reduced ? 0 : (sin(t * 0.62) * 3.5 + wSky * 2.2);
+      const swayRot = reduced ? 0 : (sin(t * 0.54 + 0.4) * 0.011 + wSky * 0.004);
+      const dropY = (1 - hangDrop) * -170;
+      hangingDesk.position.set(1544 + skyParX * 1.2 + swayX, 68 + skyParY + dropY);
+      hangingDesk.rotation = swayRot;
+      if (hangingSubSp) {
+        // On short landscape phone viewports (e.g. 844x390), show ONLY the hanging logo
+        hangingSubSp.visible = viewH > 460;
+      }
+    }
+
     if (worldBadges.visible) {
       for (const item of openBookBadgeItems) {
         let px = 0, py = 0;
@@ -927,8 +1012,12 @@ function makeSpread(parent) {
         if (item.playGlowG) {
           const pulse = reduced ? 0.85 : (0.68 + 0.32 * sin(t * 3.0));
           item.playGlowG.alpha = clamp(pulse * (active ? 1.25 : 1.0), 0, 1);
+          // Sync real accessible direct Play link cleanly over the crimson-gold "Play now" ribbon
+          syncOpenPlayRibbonLink(item.holder, badgeAlpha);
         }
       }
+    } else {
+      hideOpenPlayRibbonLink();
     }
 
     bookmarkHint.visible = !foldActive && fold > 0.96 && !mode && (spot === 4 || (pull && pull.ribbon));
@@ -974,25 +1063,137 @@ let hoverNell = false, chosen = 0, focus = -1, keyFocus = -1, pull = null;
 let pointerX = 0, pointerY = 0, cameraX = 0, cameraY = 0, pan = 0;
 let viewW = 1280, viewH = 720, bookScale = 1, portrait = false, maxPan = 0;
 let opening = reduced ? 1 : 0, goal = 1, progress = 0, mode = 0, replay = false, time = 0;
+let logoDropT = reduced ? 1 : 0;
+let introActive = false, introSkipRequested = false, introRestTimer = null, waveBReady = false;
+let lastPointerTouch = false;
 let clickLead = 0, clickLeadMax = 0;
+
+function isTouchPrimary() {
+  return lastPointerTouch || Boolean(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+}
 let contextLost = false;
 let isPausedOffscreen = false;
 let resizeCount = 0;
 let lastResizedW = 0, lastResizedH = 0;
-let spread, story, scene, book, stageHint, touchArrows, mobileSoundSeal, foldShow;
+let spread, story, scene, book, hangingMob, touchArrows, mobileSoundSeal, foldShow;
 
 const clickLeadDur = [0.42, 0.24, 0.54, 0.18];
 
-// Single reused zero-leak HTML5 <video> mounted inside #studio-stage
+// Direct accessible link synced over the painted crimson-gold open-book "Play now" swallowtail ribbon
+const openPlayLinkEl = document.createElement('a');
+openPlayLinkEl.id = 'open-book-play-now';
+openPlayLinkEl.className = 'studio-open-play-hit';
+openPlayLinkEl.href = CHAPTERS[2].playUrl;
+openPlayLinkEl.target = '_blank';
+openPlayLinkEl.rel = 'noopener';
+openPlayLinkEl.textContent = 'Play Soi 8: World Brawl now';
+openPlayLinkEl.setAttribute('aria-label', 'Play Soi 8: World Brawl in browser on Spawn (opens in a new tab)');
+openPlayLinkEl.hidden = true;
+stageEl.appendChild(openPlayLinkEl);
+
+function hideOpenPlayRibbonLink() {
+  if (!openPlayLinkEl.hidden) {
+    openPlayLinkEl.hidden = true;
+    openPlayLinkEl.inert = true;
+    openPlayLinkEl.dataset.box = '';
+  }
+}
+
+function syncOpenPlayRibbonLink(badgeHolder, alphaVal) {
+  if (!badgeHolder || alphaVal < 0.5 || mode || (foldShow && foldShow.isActive())) {
+    hideOpenPlayRibbonLink();
+    return;
+  }
+  const pTL = badgeHolder.toGlobal({ x: -78, y: 15 });
+  const pBR = badgeHolder.toGlobal({ x: 78, y: 51 });
+  const w = Math.max(44, pBR.x - pTL.x);
+  const h = Math.max(32, pBR.y - pTL.y);
+  // Hide if swiped off-screen on mobile portrait
+  if (pBR.x < 4 || pTL.x > viewW - 4 || pBR.y < 4 || pTL.y > viewH - 4) {
+    hideOpenPlayRibbonLink();
+    return;
+  }
+  openPlayLinkEl.hidden = false;
+  openPlayLinkEl.inert = false;
+  const k = `${pTL.x.toFixed(1)},${pTL.y.toFixed(1)},${w.toFixed(1)},${h.toFixed(1)}`;
+  if (k !== openPlayLinkEl.dataset.box) {
+    openPlayLinkEl.dataset.box = k;
+    openPlayLinkEl.style.left = pTL.x + 'px';
+    openPlayLinkEl.style.top = pTL.y + 'px';
+    openPlayLinkEl.style.width = w + 'px';
+    openPlayLinkEl.style.height = h + 'px';
+  }
+}
+
+// Single reused zero-leak HTML5 <video> + WebP poster + manual gate (for reduced-motion / Data Saver)
+const videoPosterEl = document.createElement('img');
+videoPosterEl.id = 'chapter-video-poster';
+videoPosterEl.className = 'studio-video-poster';
+videoPosterEl.alt = '';
+videoPosterEl.decoding = 'async';
+videoPosterEl.hidden = true;
+stageEl.appendChild(videoPosterEl);
+
 const video = document.createElement('video');
 video.id = 'chapter-video';
 video.playsInline = true;
 video.preload = 'none';
 video.muted = true;
 video.loop = true;
-video.setAttribute('aria-label', 'Studio gameplay');
+video.setAttribute('aria-label', 'Studio gameplay preview');
 video.hidden = true;
+video.addEventListener('click', () => {
+  if (mode && video.hasAttribute('src')) toggleVideo();
+});
 stageEl.appendChild(video);
+
+const videoGateEl = document.createElement('div');
+videoGateEl.id = 'chapter-video-gate';
+videoGateEl.className = 'studio-video-gate';
+videoGateEl.hidden = true;
+videoGateEl.innerHTML =
+  '<button type="button" id="chapter-video-gate-btn" class="studio-video-gate-btn">' +
+    '<span class="studio-play-cta-tri" aria-hidden="true"></span><span>Watch preview</span>' +
+  '</button>';
+stageEl.appendChild(videoGateEl);
+const videoGateBtnEl = videoGateEl.querySelector('#chapter-video-gate-btn');
+videoGateBtnEl.addEventListener('click', () => {
+  const ch = CHAPTERS[chosen];
+  if (ch) loadChapterVideoIfNeeded(ch, true);
+});
+
+// Real accessible HTML video controls replacing canvas-only buttons
+const videoCtrlEl = document.createElement('div');
+videoCtrlEl.id = 'chapter-video-controls';
+videoCtrlEl.className = 'studio-video-controls';
+videoCtrlEl.hidden = true;
+videoCtrlEl.innerHTML =
+  '<button type="button" id="chapter-vid-toggle" class="studio-vid-btn" aria-label="Pause video" aria-pressed="false">Pause</button>' +
+  '<span id="chapter-vid-time" class="studio-vid-time">0:00 / 0:00</span>' +
+  '<input type="range" id="chapter-vid-seek" class="studio-vid-seek" min="0" max="1000" value="0" aria-label="Seek video timeline">' +
+  '<button type="button" id="chapter-vid-sound" class="studio-vid-sound" aria-label="Unmute video" aria-pressed="false">Sound off</button>';
+stageEl.appendChild(videoCtrlEl);
+const vidToggleBtn = videoCtrlEl.querySelector('#chapter-vid-toggle');
+const vidTimeEl = videoCtrlEl.querySelector('#chapter-vid-time');
+const vidSeekEl = videoCtrlEl.querySelector('#chapter-vid-seek');
+const vidSoundBtn = videoCtrlEl.querySelector('#chapter-vid-sound');
+
+vidToggleBtn.addEventListener('click', () => {
+  const ch = CHAPTERS[chosen];
+  if (!video.hasAttribute('src') && ch) {
+    loadChapterVideoIfNeeded(ch, true);
+  } else {
+    toggleVideo();
+  }
+});
+vidSeekEl.addEventListener('input', () => {
+  if (video.duration && Number.isFinite(video.duration)) {
+    video.currentTime = (Number(vidSeekEl.value) / 1000) * video.duration;
+  }
+});
+vidSoundBtn.addEventListener('click', () => {
+  video.muted = !video.muted;
+});
 
 // Accessible HTML Top-Left "‹ All worlds" & Top-Right Named "Next ›" Storybook Navigation Buttons (>=44x44px, NO pills)
 const backBtnEl = document.createElement('button');
@@ -1016,32 +1217,23 @@ nextBtnEl.addEventListener('click', () => {
 });
 stageEl.appendChild(nextBtnEl);
 
-// Accessible HTML Status Line & Secondary Link (quiet storybook ink, NO pill tags, single status occurrence)
+// Accessible HTML Play CTA, Status Line & Secondary Link (unobstructed, NEVER covering center of video)
 const actionBar = document.createElement('div');
 actionBar.id = 'chapter-actions';
 actionBar.className = 'studio-chapter-actions';
 actionBar.hidden = true;
 actionBar.innerHTML =
+  '<a class="studio-play-cta" id="chapter-play-btn" target="_blank" rel="noopener" hidden>' +
+    '<span class="studio-play-cta-tri" aria-hidden="true"></span><span id="chapter-play-btn-label">Play Soi 8 ↗</span>' +
+  '</a>' +
   '<span class="studio-status-line" id="chapter-status-line"></span>' +
   '<a class="studio-secondary-link" id="chapter-secondary-link" href="#" hidden></a>';
 stageEl.appendChild(actionBar);
 
+const chapterPlayBtnEl = actionBar.querySelector('#chapter-play-btn');
+const chapterPlayLabelEl = actionBar.querySelector('#chapter-play-btn-label');
 const statusLineEl = actionBar.querySelector('#chapter-status-line');
 const secondaryLinkEl = actionBar.querySelector('#chapter-secondary-link');
-
-// Whole-video clickable Play overlay for playable chapters (Soi 8 Watch view -> Spawn; NO duplicate status subline!)
-const videoLaunchEl = document.createElement('a');
-videoLaunchEl.id = 'chapter-video-launch';
-videoLaunchEl.className = 'studio-video-launch';
-videoLaunchEl.target = '_blank';
-videoLaunchEl.rel = 'noopener';
-videoLaunchEl.hidden = true;
-videoLaunchEl.innerHTML =
-  '<span class="studio-video-play-plaque">' +
-    '<span class="studio-video-play-main"><span class="studio-video-play-tri" aria-hidden="true"></span><span id="chapter-video-launch-label">Play Soi 8 ↗</span></span>' +
-  '</span>';
-stageEl.appendChild(videoLaunchEl);
-const videoLaunchLabelEl = videoLaunchEl.querySelector('#chapter-video-launch-label');
 
 // =========================================================================
 // RIGHT-PAGE GAME-SCALE INTERACTIVE CHARACTER SHOWCASES (STRICT LAZY-LOAD)
@@ -1053,10 +1245,10 @@ const CAST_GAMES = {
     pxPerMetre: 148,
     entries: [
       { id: 'mali', tabLabel: 'Mali', name: 'Mali', role: 'Playable', actors: [{ id: 'mali', builtin: 'mali' }] },
-      { id: 'mishy', tabLabel: 'Diya', name: 'Diya', role: 'Playable', actors: [{ id: 'mishy', manifestUrl: SHARED_BASE + 'cast-stage/soi8/mishy.json' }] },
-      { id: 'petch', tabLabel: 'Boon', name: 'Boon', role: 'Playable', actors: [{ id: 'petch', manifestUrl: SHARED_BASE + 'cast-stage/soi8/petch.json' }] },
+      { id: 'diya', tabLabel: 'Diya', name: 'Diya', role: 'Playable', actors: [{ id: 'diya', manifestUrl: SHARED_BASE + 'cast-stage/soi8/diya.json' }] },
+      { id: 'boon', tabLabel: 'Boon', name: 'Boon', role: 'Playable', actors: [{ id: 'boon', manifestUrl: SHARED_BASE + 'cast-stage/soi8/boon.json' }] },
       { id: 'lash', tabLabel: 'Lash', name: 'Lash', role: 'Rival', actors: [{ id: 'lash', manifestUrl: SHARED_BASE + 'cast-stage/soi8/lash.json' }] },
-      { id: 'han', tabLabel: 'Bull', name: 'Bull', role: 'Rival', actors: [{ id: 'han', manifestUrl: SHARED_BASE + 'cast-stage/soi8/han.json' }] },
+      { id: 'bull', tabLabel: 'Bull', name: 'Bull', role: 'Rival', actors: [{ id: 'bull', manifestUrl: SHARED_BASE + 'cast-stage/soi8/bull.json' }] },
       { id: 'orchid', tabLabel: 'Madame Orchid', name: 'Madame Orchid', role: 'Boss', actors: [{ id: 'orchid', manifestUrl: SHARED_BASE + 'cast-stage/soi8/orchid.json' }] },
     ],
   },
@@ -1067,7 +1259,7 @@ const CAST_GAMES = {
     entries: [
       {
         id: 'ci-warden',
-        tabLabel: 'CI & The Warden',
+        tabLabel: 'CI & Warden',
         name: 'CI & The Warden',
         role: 'Hero & Boss',
         floorUrl: SHARED_BASE + 'cast-stage/astroturfed-warden-arena.webp',
@@ -1336,11 +1528,11 @@ function syncCastReadout(entry, moveLabel) {
   castNameEl.textContent = entry.name;
   castRoleEl.textContent = entry.role;
   if (entryAllVisibleStill(entry)) {
-    castMoveEl.textContent = 'Still';
+    castMoveEl.textContent = 'Character study';
   } else if (moveLabel) {
     castMoveEl.textContent = moveLabel;
   } else {
-    castMoveEl.textContent = 'Idle';
+    castMoveEl.textContent = isTouchPrimary() ? 'Tap for moves' : 'Click for moves';
   }
 }
 
@@ -1351,21 +1543,23 @@ function selectCastMember(gameKey, entryId, triggerIntro = false) {
   castSelection[gameKey] = entry.id;
   castStageState.gameKey = gameKey;
   castStageState.entryId = entry.id;
-  castStageState.lastMoveLabel = entry.isStill ? 'Still' : '';
+  castStageState.lastMoveLabel = entry.isStill ? 'Character study' : '';
   castStageState.dirty = true;
 
-  // Reset per-actor anim states for this selection
   castStageState.actorAnim = {};
   for (const a of entry.actors) {
     castStageState.actorAnim[a.id] = { moveIdx: -1, activeMove: null, elapsed: 0, idleElapsed: 0 };
   }
 
   castRosterEl.querySelectorAll('.studio-cast-tab').forEach(btn => {
-    btn.setAttribute('aria-pressed', btn.dataset.castId === entry.id ? 'true' : 'false');
+    const on = btn.dataset.castId === entry.id;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on && typeof btn.scrollIntoView === 'function') {
+      try { btn.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch {}
+    }
   });
-  syncCastReadout(entry, entryAllVisibleStill(entry) ? 'Still' : 'Idle');
+  syncCastReadout(entry, entryAllVisibleStill(entry) ? 'Character study' : '');
 
-  // Strict lazy-loading: ONLY fetch this entry's floor + the currently visible actors for this selected entry!
   const floorUrl = entry.floorUrl || g.floorUrl;
   ensureCastFloor(floorUrl).then(() => { castStageState.dirty = true; }).catch(err => console.error(err));
   const actorsToLoad = entry.actors.filter(a => !(portrait && a.deskOnly));
@@ -1374,8 +1568,8 @@ function selectCastMember(gameKey, entryId, triggerIntro = false) {
       castStageState.dirty = true;
       if (castStageState.gameKey === gameKey && castStageState.entryId === entry.id) {
         if (entryAllVisibleStill(entry)) {
-          castStageState.lastMoveLabel = 'Still';
-          syncCastReadout(entry, 'Still');
+          castStageState.lastMoveLabel = 'Character study';
+          syncCastReadout(entry, 'Character study');
         } else if (triggerIntro) {
           triggerCastMove(null);
         }
@@ -1628,6 +1822,11 @@ function chapterVideoUrl(ch) {
   return ch.mediaKey ? assetUrl(`assets/media/${ch.mediaKey}${mediaSuffix}`) : null;
 }
 
+function chapterPosterUrl(ch) {
+  if (!ch) return null;
+  return perfTier === 'full' ? (ch.posterDesktop || ch.posterMobile || null) : (ch.posterMobile || ch.posterDesktop || null);
+}
+
 const sliderEl = document.createElement('div');
 sliderEl.id = 'chapter-slider';
 sliderEl.className = 'studio-slider';
@@ -1678,19 +1877,35 @@ function ensureAstroturfedSliderImages(ch) {
   sliderAfterImg.src = useMob ? ch.sliderAfterMob : ch.sliderAfter;
 }
 
-function loadChapterVideoIfNeeded(ch) {
+let videoGated = false;
+
+function loadChapterVideoIfNeeded(ch, userInitiated = false) {
   const vUrl = chapterVideoUrl(ch);
   if (!vUrl) return;
+  const pUrl = chapterPosterUrl(ch);
+  if (pUrl) {
+    video.poster = pUrl;
+    if (videoPosterEl.getAttribute('src') !== pUrl) videoPosterEl.src = pUrl;
+  }
+  // Under prefers-reduced-motion or Save-Data, NEVER auto-download or autoplay video until user clicks Watch preview!
+  if (manualVideoOnly && !userInitiated) {
+    unload();
+    videoGated = true;
+    return;
+  }
+  videoGated = false;
   const wantedName = vUrl.split('/').pop();
   if (activeMediaName === wantedName && video.hasAttribute('src')) {
     video.play().catch(() => {});
     return;
   }
   unload();
+  videoGated = false;
   const key = request;
   video.muted = true;
   video.loop = true;
   video.controls = false;
+  video.preload = 'metadata';
   video.onloadeddata = () => {
     if (request !== key || frameReady) return;
     frameReady = true;
@@ -1728,13 +1943,9 @@ function setChapterView(slug, nextView) {
   if ((valid === 'characters' || valid === 'fighters') && ch.castGame) {
     rebuildCastRosterBar(ch.castGame);
     selectCastMember(ch.castGame, castSelection[ch.castGame], false);
-    if (ch.playUrl) {
-      castPlayEl.href = ch.playUrl;
-      castPlayEl.hidden = false;
-    } else {
-      castPlayEl.hidden = true;
-      castPlayEl.removeAttribute('href');
-    }
+    // Avoid duplicating Play Soi 8 button (left page / actionBar already displays the primary Play CTA cleanly!)
+    castPlayEl.hidden = true;
+    castPlayEl.removeAttribute('href');
   }
 }
 
@@ -1753,8 +1964,12 @@ function hideInteractiveOverlays() {
   backBtnEl.style.opacity = '0';
   nextBtnEl.hidden = true;
   nextBtnEl.style.opacity = '0';
-  videoLaunchEl.hidden = true;
-  videoLaunchEl.style.opacity = '0';
+  videoPosterEl.hidden = true;
+  videoPosterEl.style.opacity = '0';
+  videoGateEl.hidden = true;
+  videoGateEl.style.opacity = '0';
+  videoCtrlEl.hidden = true;
+  videoCtrlEl.style.opacity = '0';
   castStageEl.hidden = true;
   castStageEl.style.opacity = '0';
   castRosterEl.hidden = true;
@@ -1786,14 +2001,15 @@ function syncChapterActionsContent(ch) {
   nextBtnEl.setAttribute('aria-label', `Next chapter: ${nextCh.title}`);
 
   if (ch.playUrl) {
-    videoLaunchEl.href = ch.playUrl;
-    videoLaunchLabelEl.textContent = ch.playLabel || 'Play demo ↗';
-    videoLaunchEl.setAttribute('aria-label', `Play ${ch.title} in browser (opens in a new tab)`);
-    castPlayEl.href = ch.playUrl;
-    castPlayEl.hidden = false;
+    chapterPlayBtnEl.href = ch.playUrl;
+    chapterPlayLabelEl.textContent = ch.playLabel || 'Play demo ↗';
+    chapterPlayBtnEl.setAttribute('aria-label', `Play ${ch.title} in browser (opens in a new tab)`);
+    chapterPlayBtnEl.hidden = false;
+    castPlayEl.hidden = true;
+    castPlayEl.removeAttribute('href');
   } else {
-    videoLaunchEl.hidden = true;
-    videoLaunchEl.removeAttribute('href');
+    chapterPlayBtnEl.hidden = true;
+    chapterPlayBtnEl.removeAttribute('href');
     castPlayEl.hidden = true;
     castPlayEl.removeAttribute('href');
   }
@@ -1867,6 +2083,12 @@ function buildChapter(parent) {
   let lastStampStr = '';
   let lastSoundStr = '';
   let lastStatusStr = '';
+  let lastPlayState = null;
+
+  // Hide legacy canvas-drawn video buttons so semantic HTML #chapter-video-controls is the single crisp accessible control bar
+  ctrlBox.visible = false;
+  sound.visible = false;
+  stamp.visible = false;
 
   function format() {
     const ch = CHAPTERS[chosen];
@@ -1881,22 +2103,17 @@ function buildChapter(parent) {
       }
     }
 
-    figure.visible = !hasRightCast;
-    if (!hasRightCast) {
-      const castTex = chapterCastTexture(ch.castKey);
-      figure.texture = castTex;
-      const s = Math.min(280 / castTex.width, 255 / castTex.height);
-      figure.scale.set(s);
-      figure.position.set(287, 326);
-      chap.position.set(287, 152);
-      title.position.set(287, 540);
-      copy.position.set(287, 668);
-    } else {
-      // Showcase chapters place full-scale characters on the right page — give the left page calm balanced editorial hierarchy!
-      chap.position.set(287, 168);
-      title.position.set(287, 360);
-      copy.position.set(287, 514);
-    }
+    // Balance ALL four chapters with cohesive left-page editorial art (eliminating empty gaps on Astroturfed & Soi 8!)
+    figure.visible = true;
+    const castTex = chapterCastTexture(ch.castKey);
+    figure.texture = castTex;
+    const maxFigH = ch.playUrl ? 200 : 250;
+    const s = Math.min(265 / castTex.width, maxFigH / castTex.height);
+    figure.scale.set(s);
+    figure.position.set(287, ch.playUrl ? 290 : 326);
+    chap.position.set(287, 150);
+    title.position.set(287, ch.playUrl ? 474 : 532);
+    copy.position.set(287, ch.playUrl ? 588 : 656);
 
     chap.text = 'CHAPTER  ' + ['I', 'II', 'III', 'IV'][chosen];
     title.text = ch.titleLines;
@@ -1907,18 +2124,15 @@ function buildChapter(parent) {
     layout();
 
     const showVideo = activeV === 'watch' && Boolean(chapterVideoUrl(ch));
-    ctrlBox.visible = showVideo;
-    stamp.visible = showVideo;
-    sound.visible = showVideo && ch.hasAudio;
-    lastStatusStr = showVideo ? 'Loading film…' : '';
+    lastStatusStr = showVideo && !videoGated ? '' : '';
     status.text = lastStatusStr;
     lastStampStr = '';
     lastSoundStr = '';
+    lastPlayState = null;
   }
 
   function layout() {
     const ch = CHAPTERS[chosen];
-    const hasRightCast = Boolean(ch.castGame);
     ensureChapterPlate(portrait).then(() => {
       if (portrait) ensurePocketHinge();
       else ensureLeafHinge();
@@ -1926,57 +2140,39 @@ function buildChapter(parent) {
     if (smallPage) smallPage.group.visible = portrait;
     if (landscapePage) landscapePage.m.visible = !portrait && c.visible;
 
-    // Region-only heading above the picture (zero status clutter!)
     heading.text = ch.region;
     heading.style.fontSize = portrait ? 34 : 29;
     heading.position.set(portrait ? 1084 : 1081, portrait ? 114 : 111);
 
     portraitText.visible = mobileCopy.visible = portrait;
-    mobileCast.visible = portrait && !hasRightCast;
+    // Show character emblem cleanly on ALL four chapters in portrait mode too
+    mobileCast.visible = portrait;
     portraitText.text = ch.title;
-    portraitText.style.fontSize = 61;
+    portraitText.style.fontSize = 58;
     portraitText.scale.set(1);
-    portraitText.scale.set(Math.min(1, 930 / portraitText.width));
+    portraitText.scale.set(Math.min(1, 920 / portraitText.width));
     mobileCopy.text = ch.blurb;
     mobileCopy.scale.set(1);
     mobileCopy.scale.set(Math.min(1, 920 / mobileCopy.width));
 
-    if (hasRightCast) {
-      portraitText.y = -210;
-      mobileCopy.position.set(1084, -66);
-    } else {
-      const castTex = chapterCastTexture(ch.castKey);
-      mobileCast.texture = castTex;
-      mobileCast.position.set(1084, -172);
-      mobileCast.scale.set(Math.min(360 / castTex.width, 250 / castTex.height));
-      portraitText.y = 22;
-      mobileCopy.position.set(1084, 956);
-    }
+    const castTex = chapterCastTexture(ch.castKey);
+    mobileCast.texture = castTex;
+    mobileCast.position.set(1084, -224);
+    mobileCast.scale.set(Math.min(295 / castTex.width, 200 / castTex.height));
+    portraitText.y = -48;
+    mobileCopy.style.fontSize = 28;
+    mobileCopy.style.lineHeight = 32;
+    mobileCopy.position.set(1084, ch.views ? 970 : 960);
 
-    const ctrlY = portrait ? 802 : 768;
-    sound.scale.set(portrait ? 1.44 : 1);
-    sound.position.set(portrait ? 1456 : 1478, ctrlY);
-    stamp.scale.set(portrait ? 1.36 : 1);
-    stamp.position.set(portrait ? 758 : 832, ctrlY);
     left.visible = !portrait;
 
-    const px = portrait ? 604 : 696;
-    const iconScale = portrait ? 1.56 : 1.0;
-    playIcon.position.set(px, ctrlY);
-    playIcon.scale.set(iconScale);
-    pauseIcon.position.set(px, ctrlY);
-    pauseIcon.scale.set(iconScale);
-    const sx = portrait ? 892 : 950;
-    scrubTrack.position.set(sx, ctrlY - 3);
-    scrubFill.position.set(sx, ctrlY - 3);
-    scrubKnob.y = ctrlY - 0.5;
-    scrubKnob.scale.set(portrait ? 1.42 : 1.0);
-
     video.dataset.box = '';
+    videoPosterEl.dataset.box = '';
+    videoGateEl.dataset.box = '';
+    videoCtrlEl.dataset.box = '';
     backBtnEl.dataset.box = '';
     nextBtnEl.dataset.box = '';
     actionBar.dataset.box = '';
-    videoLaunchEl.dataset.box = '';
     castStageEl.dataset.box = '';
     castRosterEl.dataset.box = '';
     viewBarEl.dataset.box = '';
@@ -1989,6 +2185,9 @@ function buildChapter(parent) {
     const size = c.scale.x;
     const vw = film.w * size;
     const vh = film.h * size;
+    // Expose current right-page frame width & scale to CSS for collision-proof responsive bars
+    stageEl.style.setProperty('--frame-w', `${Math.round(vw)}px`);
+    stageEl.style.setProperty('--page-scale', size.toFixed(4));
     const boxKey = `${p.x.toFixed(1)},${p.y.toFixed(1)},${vw.toFixed(1)},${vh.toFixed(1)},${portrait ? 1 : 0}`;
     if (boxKey !== el.dataset.box) {
       el.dataset.box = boxKey;
@@ -2006,7 +2205,6 @@ function buildChapter(parent) {
   }
 
   function syncTopNavRects(alphaVal) {
-    // Same exact top-left ("‹ All worlds") & top-right ("Next ›") positions in every chapter!
     const bx = portrait ? 586 : 68;
     const by = portrait ? -388 : 74;
     const pBack = printing.toGlobal({ x: bx, y: by });
@@ -2032,33 +2230,52 @@ function buildChapter(parent) {
     nextBtnEl.style.opacity = String(alphaVal);
   }
 
-  function syncActionBarRect(alphaVal) {
+  function syncActionBarRect(alphaVal, minTopPx = 0) {
     const ch = CHAPTERS[chosen];
-    const hasRightCast = Boolean(ch && ch.castGame);
     const anchorX = portrait ? 1084 : 287;
-    const anchorY = portrait ? (hasRightCast ? 1220 : 1170) : 810;
+    const anchorY = portrait
+      ? (ch && ch.playUrl ? 1175 : 1190)
+      : (ch && ch.playUrl ? (viewH <= 480 ? 730 : 754) : 782);
     const maxW = portrait ? 900 : 410;
     const p = printing.toGlobal({ x: anchorX, y: anchorY });
     const s = c.scale.x;
     const wPx = Math.max(180, maxW * s);
-    const boxKey = `${p.x.toFixed(1)},${p.y.toFixed(1)},${wPx.toFixed(1)},${portrait ? 1 : 0}`;
+    let topPx = p.y;
+    const halfH = (actionBar.offsetHeight || 40) * 0.5;
+    if (portrait) {
+      // Keep cleanly below mobileCopy AND above the bottom gold book rim (world y <= 1298)
+      const rimBottom = printing.toGlobal({ x: 1084, y: 1298 }).y;
+      const maxTopPx = Math.min(viewH - halfH - 8, rimBottom - halfH);
+      if (minTopPx > 0) topPx = Math.max(topPx, minTopPx + halfH);
+      topPx = Math.min(topPx, maxTopPx);
+    } else {
+      // Keep cleanly above the left page's bottom gold border even at compact landscape heights (844x390)
+      const leafRimBot = printing.toGlobal({ x: 287, y: 814 }).y;
+      topPx = Math.min(topPx, Math.min(viewH - halfH - 6, leafRimBot - halfH));
+    }
+    const boxKey = `${p.x.toFixed(1)},${topPx.toFixed(1)},${wPx.toFixed(1)},${portrait ? 1 : 0}`;
     if (boxKey !== actionBar.dataset.box) {
       actionBar.dataset.box = boxKey;
       actionBar.style.left = p.x + 'px';
-      actionBar.style.top = p.y + 'px';
+      actionBar.style.top = topPx + 'px';
       actionBar.style.width = wPx + 'px';
       actionBar.classList.toggle('is-portrait', portrait);
     }
     actionBar.style.opacity = String(alphaVal);
   }
 
-  function syncBottomBarRect(el, yWorld, alphaVal) {
+  function syncBottomBarRect(el, yWorld, alphaVal, minTopPx = 0) {
     const p = right.toGlobal({ x: portrait ? 1084 : 1081, y: yWorld });
-    const barKey = `${p.x.toFixed(1)},${p.y.toFixed(1)},${portrait ? 1 : 0}`;
+    let topPx = p.y;
+    if (minTopPx > 0) {
+      const halfH = el.classList.contains('is-portrait') && el === castRosterEl ? 0 : (el.offsetHeight || 32) * 0.5;
+      topPx = Math.max(topPx, minTopPx + halfH);
+    }
+    const barKey = `${p.x.toFixed(1)},${topPx.toFixed(1)},${portrait ? 1 : 0}`;
     if (barKey !== el.dataset.box) {
       el.dataset.box = barKey;
       el.style.left = p.x + 'px';
-      el.style.top = p.y + 'px';
+      el.style.top = topPx + 'px';
       el.classList.toggle('is-portrait', portrait);
     }
     el.style.opacity = String(alphaVal);
@@ -2095,13 +2312,19 @@ function buildChapter(parent) {
     const showCast = Boolean(ch.castGame) && (activeV === 'characters' || activeV === 'fighters');
     const showSlider = activeV === 'room-check';
     const showVideo = activeV === 'watch' && Boolean(chapterVideoUrl(ch));
+    const stageRect = stageEl.getBoundingClientRect();
+
+    // Update --frame-w and --page-scale continuously so all bars stay strictly within right page width
+    const frameOrigin = right.toGlobal({ x: film.x, y: film.y });
+    const frameW = film.w * c.scale.x;
+    stageEl.style.setProperty('--frame-w', `${Math.round(frameW)}px`);
+    stageEl.style.setProperty('--page-scale', c.scale.x.toFixed(4));
 
     if (mode) {
       backBtnEl.hidden = false;
       nextBtnEl.hidden = false;
       actionBar.hidden = false;
       syncTopNavRects(printing.alpha);
-      syncActionBarRect(printing.alpha);
     } else {
       backBtnEl.hidden = true;
       nextBtnEl.hidden = true;
@@ -2109,31 +2332,21 @@ function buildChapter(parent) {
       actionBar.style.opacity = '0';
     }
 
-    // Bottom-row plain-text view tabs (Watch · Fighters / Characters · Watch · Room check)
-    if (mode && ch.views) {
-      viewBarEl.hidden = false;
-      const viewY = portrait ? (showCast ? 1052 : 908) : 836;
-      syncBottomBarRect(viewBarEl, viewY, printing.alpha);
-    } else {
-      viewBarEl.hidden = true;
-      viewBarEl.style.opacity = '0';
-    }
-
-    // Whole-video clickable Play overlay on playable chapters (Watch view only)
-    if (mode && showVideo && ch.playUrl) {
-      videoLaunchEl.hidden = false;
-      syncFilmOverlay(videoLaunchEl, printing.alpha);
-    } else {
-      videoLaunchEl.hidden = true;
-      videoLaunchEl.style.opacity = '0';
-    }
+    let primaryBarBottomLocal = 0;
 
     // Right-page game-scale interactive Character Showcase
     if (mode && showCast) {
       castStageEl.hidden = false;
       castRosterEl.hidden = false;
       syncFilmOverlay(castStageEl, printing.alpha);
-      syncBottomBarRect(castRosterEl, portrait ? 756 : 772, printing.alpha);
+      const csRect = castStageEl.getBoundingClientRect();
+      const stageBotLocal = csRect.bottom - stageRect.top;
+      syncBottomBarRect(castRosterEl, portrait ? 744 : 770, printing.alpha, stageBotLocal + 1);
+      // Detect horizontal overflow on narrow screens (e.g. 844x390 / 360x640) so leftmost tab is NEVER cut off!
+      const isScroll = castRosterEl.scrollWidth > castRosterEl.clientWidth + 2;
+      castRosterEl.classList.toggle('is-scrollable', isScroll);
+      const rRect = castRosterEl.getBoundingClientRect();
+      primaryBarBottomLocal = rRect.bottom - stageRect.top;
       drawCastStage(dt);
     } else {
       castStageEl.hidden = true;
@@ -2147,7 +2360,9 @@ function buildChapter(parent) {
       sliderEl.hidden = false;
       sliderBarEl.hidden = false;
       syncFilmOverlay(sliderEl, printing.alpha);
-      syncBottomBarRect(sliderBarEl, portrait ? 804 : 768, printing.alpha);
+      syncBottomBarRect(sliderBarEl, portrait ? 786 : 762, printing.alpha);
+      const sRect = sliderBarEl.getBoundingClientRect();
+      primaryBarBottomLocal = sRect.bottom - stageRect.top;
     } else {
       sliderEl.hidden = true;
       sliderEl.style.opacity = '0';
@@ -2155,50 +2370,120 @@ function buildChapter(parent) {
       sliderBarEl.style.opacity = '0';
     }
 
-    if (showVideo && frameReady && mode) {
-      video.hidden = false;
-      syncVideoRect(printing.alpha);
-      if (lastStatusStr !== '') {
-        lastStatusStr = '';
+    // Watch view: poster + video + reduced-motion/Save-Data gate + real semantic HTML video controls
+    if (mode && showVideo) {
+      const hasPoster = Boolean(chapterPosterUrl(ch));
+      if (hasPoster) {
+        videoPosterEl.hidden = false;
+        syncFilmOverlay(videoPosterEl, frameReady ? 0 : printing.alpha);
+      } else {
+        videoPosterEl.hidden = true;
+      }
+
+      if (videoGated) {
+        videoGateEl.hidden = false;
+        syncFilmOverlay(videoGateEl, printing.alpha);
+        video.hidden = true;
         status.text = '';
+      } else {
+        videoGateEl.hidden = true;
+        videoGateEl.style.opacity = '0';
+        if (frameReady) {
+          video.hidden = false;
+          syncVideoRect(printing.alpha);
+          if (lastStatusStr !== '') {
+            lastStatusStr = '';
+            status.text = '';
+          }
+        } else {
+          video.hidden = true;
+          const wanted = failed ? errorText : (hasPoster ? '' : 'Loading preview…');
+          if (lastStatusStr !== wanted) {
+            lastStatusStr = wanted;
+            status.text = wanted;
+          }
+        }
       }
-    } else {
-      video.hidden = true;
-      const wanted = showVideo ? (failed ? errorText : 'Loading film…') : '';
-      if (lastStatusStr !== wanted) {
-        lastStatusStr = wanted;
-        status.text = wanted;
+
+      videoCtrlEl.hidden = false;
+      syncBottomBarRect(videoCtrlEl, portrait ? 784 : 764, printing.alpha);
+      const vcRect = videoCtrlEl.getBoundingClientRect();
+      primaryBarBottomLocal = vcRect.bottom - stageRect.top;
+
+      const isPaused = videoGated || video.paused;
+      if (isPaused !== lastPlayState) {
+        lastPlayState = isPaused;
+        vidToggleBtn.textContent = isPaused ? 'Play' : 'Pause';
+        vidToggleBtn.setAttribute('aria-label', isPaused ? 'Play video' : 'Pause video');
+        vidToggleBtn.setAttribute('aria-pressed', isPaused ? 'false' : 'true');
       }
-    }
-
-    ctrlBox.visible = showVideo;
-    stamp.visible = showVideo;
-    sound.visible = showVideo && ch.hasAudio;
-
-    if (showVideo) {
-      playIcon.visible = video.paused;
-      pauseIcon.visible = !video.paused;
 
       const ticks = video.currentTime || 0;
-      const duration = video.duration || 0;
+      const duration = Number.isFinite(video.duration) ? video.duration : 0;
       const secCur = Math.floor(ticks);
       const secDur = Math.floor(duration);
       const stampStr = `0:${String(secCur).padStart(2, '0')} / 0:${String(secDur).padStart(2, '0')}`;
       if (stampStr !== lastStampStr) {
         lastStampStr = stampStr;
-        stamp.text = stampStr;
+        vidTimeEl.textContent = stampStr;
+      }
+      if (document.activeElement !== vidSeekEl) {
+        const ratio = duration > 0 ? clamp(ticks / duration) : 0;
+        vidSeekEl.value = String(Math.round(ratio * 1000));
+        vidSeekEl.setAttribute('aria-valuetext', stampStr);
       }
 
-      const ratio = clamp(ticks / (duration || 1));
-      const sx = portrait ? 892 : 950;
-      scrubFill.scale.x = Math.max(0.0001, ratio);
-      scrubKnob.x = sx + 389 * ratio;
-
-      const soundStr = video.muted ? 'Sound off' : 'Sound on';
-      if (soundStr !== lastSoundStr) {
-        lastSoundStr = soundStr;
-        sound.text = soundStr;
+      vidSoundBtn.hidden = !ch.hasAudio;
+      if (ch.hasAudio) {
+        const soundStr = video.muted ? 'Sound off' : 'Sound on';
+        if (soundStr !== lastSoundStr) {
+          lastSoundStr = soundStr;
+          vidSoundBtn.textContent = soundStr;
+          vidSoundBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+          vidSoundBtn.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
+        }
       }
+    } else {
+      video.hidden = true;
+      videoPosterEl.hidden = true;
+      videoPosterEl.style.opacity = '0';
+      videoGateEl.hidden = true;
+      videoGateEl.style.opacity = '0';
+      videoCtrlEl.hidden = true;
+      videoCtrlEl.style.opacity = '0';
+      if (lastStatusStr !== '') {
+        lastStatusStr = '';
+        status.text = '';
+      }
+    }
+
+    // Bottom-row plain-text view tabs positioned STRICTLY below castRoster/videoCtrl/sliderBar
+    let viewBarBottomLocal = primaryBarBottomLocal;
+    if (mode && ch.views) {
+      viewBarEl.hidden = false;
+      const viewY = portrait ? 854 : 822;
+      const vGap = portrait ? 1 : ((!portrait && viewH <= 460) ? 3 : 7);
+      syncBottomBarRect(viewBarEl, viewY, printing.alpha, primaryBarBottomLocal > 0 ? primaryBarBottomLocal + vGap : 0);
+      const vbRect = viewBarEl.getBoundingClientRect();
+      viewBarBottomLocal = vbRect.bottom - stageRect.top;
+      // On portrait, dynamically place Pixi mobileCopy cleanly below viewBarEl with clear margin above Play CTA & gold rim
+      if (portrait) {
+        const vbWorld = printing.toLocal({ x: viewW / 2, y: viewBarBottomLocal + 4 });
+        mobileCopy.position.set(1084, Math.max(ch.playUrl ? 954 : 990, vbWorld.y + 38));
+      }
+    } else {
+      viewBarEl.hidden = true;
+      viewBarEl.style.opacity = '0';
+    }
+
+    // Position left-page actionBar (or portrait footer actionBar strictly below mobileCopy and above bottom gold rim!)
+    if (mode) {
+      let minActTop = 0;
+      if (portrait) {
+        const copyGlobal = printing.toGlobal({ x: 1084, y: mobileCopy.y + 50 });
+        minActTop = Math.max(viewBarBottomLocal + 8, copyGlobal.y + 10);
+      }
+      syncActionBarRect(printing.alpha, minActTop);
     }
   }
 
@@ -2206,9 +2491,26 @@ function buildChapter(parent) {
 }
 
 function syncFocusChrome() {
+  const inChapter = Boolean(mode);
   if (document.body) {
-    document.body.classList.toggle('cg-focus-active', Boolean(mode));
+    document.body.classList.toggle('cg-focus-active', inChapter);
   }
+  // Prevent retracted global header from trapping keyboard Tab stops while inside a chapter!
+  const hdr = document.querySelector('.cg-hdr');
+  if (hdr) {
+    hdr.inert = inChapter;
+    hdr.setAttribute('aria-hidden', inChapter ? 'true' : 'false');
+  }
+  const foot = document.querySelector('.cg-foot');
+  if (foot) {
+    foot.inert = inChapter;
+    foot.setAttribute('aria-hidden', inChapter ? 'true' : 'false');
+  }
+  if (app && app.canvas) {
+    const folded = Boolean(foldShow && foldShow.isActive());
+    app.canvas.tabIndex = (inChapter || folded) ? -1 : 0;
+  }
+  if (inChapter) hideOpenPlayRibbonLink();
 }
 
 function toggleVideo() {
@@ -2312,7 +2614,7 @@ function computeOverviewBookScale(w, h, isPort) {
   const safeTop = getVariantBSafeTop();
   const availH = Math.max(200, h - safeTop);
   return isPort
-    ? Math.min(availH * 0.78 / H, w * 2.85 / W)
+    ? Math.min(availH * 0.67 / H, w * 2.55 / W)
     : Math.min(w / W, availH / H);
 }
 
@@ -2335,27 +2637,36 @@ function viewport() {
   maxPan = Math.max(0, (W - viewW / bookScale) / 2);
   pan = clamp(pan, -maxPan, maxPan);
 
-  story.c.pivot.set(portrait ? 1084 : 836, 470.5);
-  story.c.position.set(viewW / 2, viewH / 2);
-  story.c.scale.set(Math.min(viewW / (portrait ? 1090 : W), viewH / (portrait ? 1938 : H)));
-  video.dataset.box = '';
-  backBtnEl.dataset.box = '';
-  nextBtnEl.dataset.box = '';
-  actionBar.dataset.box = '';
-  videoLaunchEl.dataset.box = '';
-  castStageEl.dataset.box = '';
-  castRosterEl.dataset.box = '';
-  viewBarEl.dataset.box = '';
-  sliderEl.dataset.box = '';
-  sliderBarEl.dataset.box = '';
-  if (was !== portrait && mode) story.layout();
+  if (story) {
+    story.c.pivot.set(portrait ? 1084 : 836, 470.5);
+    story.c.position.set(viewW / 2, viewH / 2);
+    story.c.scale.set(Math.min(viewW / (portrait ? 1090 : W), viewH / (portrait ? 1938 : H)));
+    video.dataset.box = '';
+    videoPosterEl.dataset.box = '';
+    videoGateEl.dataset.box = '';
+    videoCtrlEl.dataset.box = '';
+    backBtnEl.dataset.box = '';
+    nextBtnEl.dataset.box = '';
+    actionBar.dataset.box = '';
+    castStageEl.dataset.box = '';
+    castRosterEl.dataset.box = '';
+    viewBarEl.dataset.box = '';
+    sliderEl.dataset.box = '';
+    sliderBarEl.dataset.box = '';
+    if (was !== portrait && mode) story.layout();
+  }
 
   const safeTop = getVariantBSafeTop();
   const availH = Math.max(200, viewH - safeTop);
-  stageHint.position.set(viewW / 2, safeTop + availH * 0.068);
-  touchArrows.position.set(viewW / 2, safeTop + availH * 0.94);
-  stageHint.scale.set(Math.min(1, viewW / 460));
-  touchArrows.scale.set(Math.min(1, viewW / 460));
+  if (hangingMob) {
+    const mobScale = clamp(Math.min(viewW / 410, availH / 760), 0.68, 0.96);
+    hangingMob.scale.set(mobScale);
+    hangingMob.position.set(viewW / 2, safeTop + Math.max(36, availH * 0.068));
+  }
+  if (touchArrows) {
+    touchArrows.position.set(viewW / 2, safeTop + availH * 0.945);
+    touchArrows.scale.set(Math.min(1, viewW / 460));
+  }
   if (mobileSoundSeal) {
     mobileSoundSeal.g.position.set(viewW - 34, viewH - 34);
     mobileSoundSeal.g.scale.set(0.86);
@@ -2375,6 +2686,8 @@ function hit(x, y) {
   if (y > H || y < 0 || x < 0 || x > W) return -1;
   if (Math.hypot(x - 1586, y - 886) <= 30) return 5;
   if (y > 837 && x > 831 && x < 1005) return 4;
+  // Direct "Play now" crimson-gold ribbon under Soi 8 title banner launches Spawn directly
+  if (x >= 256 && x <= 416 && y >= 798 && y <= 840) return 6;
   if (y < 360 && x < 496 && y > 20) return 1;
   if (x < 573 && y >= 361 && y < 824) return 2;
   if ((x > 1065 && y > 480 && y < 821) || (x > 1414 && y > 421 && y < 801)) return 3;
@@ -2388,34 +2701,38 @@ function pageAction(e) {
   const activeV = getActiveView(ch);
   const hasVideo = activeV === 'watch' && Boolean(chapterVideoUrl(ch));
   if (!hasVideo) return '';
-  if (portrait) {
-    if (y > 744 && y < 860 && x >= 1310 && ch.hasAudio) return 'sound';
-    if (y > 744 && y < 860 && x > 880 && x < 1310) return 'seek';
-    if (ch.playUrl) {
-      if (y > 744 && y < 860 && x <= 880) return 'toggle';
-      return '';
-    }
-    if (y >= 168 && y < 860) return 'toggle';
-    return '';
-  }
-  if (y > 736 && y < 816 && x > 1400 && ch.hasAudio) return 'sound';
-  if (y > 736 && y < 816 && x > 940 && x < 1350) return 'seek';
-  if (ch.playUrl) {
-    if (x >= 660 && x <= 940 && y > 736 && y < 816) return 'toggle';
-    return '';
-  }
-  if (x >= 573 && x < 1595 && y > 167 && y < 816) return 'toggle';
+  if (x >= film.x && x <= film.x + film.w && y >= film.y && y <= film.y + film.h) return 'toggle';
   return '';
 }
 
+function skipIntroNow() {
+  introSkipRequested = true;
+  if (introRestTimer) {
+    clearTimeout(introRestTimer);
+    introRestTimer = null;
+  }
+  if (!introActive && !(foldShow && foldShow.isActive())) return;
+  introActive = false;
+  try { sessionStorage.setItem('cg_studio_intro_seen', '1'); } catch {}
+  if (!waveBReady) return;
+  if (foldShow && foldShow.isActive()) {
+    foldShow.skipToOpen();
+  }
+  opening = 1;
+  goal = 1;
+  replay = false;
+  logoDropT = 1;
+  syncFocusChrome();
+}
+
 function activate(e) {
+  if (introActive) {
+    skipIntroNow();
+    return;
+  }
   if (mode) {
     const cmd = pageAction(e);
-    if (cmd === 'sound') video.muted = !video.muted;
-    if (cmd === 'toggle') toggleVideo();
-    if (cmd === 'seek' && video.duration) {
-      video.currentTime = clamp((story.c.toLocal(canvasPoint(e)).x - (portrait ? 892 : 950)) / 389) * video.duration;
-    }
+    if (cmd === 'toggle' && video.hasAttribute('src')) toggleVideo();
     return;
   }
   const pt = canvasPoint(e);
@@ -2431,6 +2748,10 @@ function activate(e) {
   const id = hit(p.x, p.y);
   if (id === 5) {
     bookAudio.toggle();
+    return;
+  }
+  if (id === 6) {
+    window.open(CHAPTERS[2].playUrl, '_blank', 'noopener');
     return;
   }
   if (id === 4) {
@@ -2469,7 +2790,13 @@ function aim(e) {
     focus = -1;
     return;
   }
-  if (e.pointerType === 'touch') return;
+  if (e.pointerType === 'touch') {
+    lastPointerTouch = true;
+    return;
+  }
+  if (e.pointerType === 'mouse') {
+    lastPointerTouch = false;
+  }
   pointerX = clamp(pt.x / Math.max(1, viewW) * 2 - 1, -1, 1);
   pointerY = clamp(pt.y / Math.max(1, viewH) * 2 - 1, -1, 1);
   if (foldShow && foldShow.isActive()) {
@@ -2488,7 +2815,7 @@ function aim(e) {
 
 function isChromeFocused(target) {
   if (!target || typeof target.closest !== 'function') return false;
-  return Boolean(target.closest('.cg-hdr, .cg-foot, .cg-nav, .cg-mega, .studio-nav-btn, .studio-chapter-actions, .studio-video-launch, .studio-view-bar, .studio-cast-roster, .studio-cast-stage, .studio-slider, .studio-slider-bar, .studio-fold-controls'));
+  return Boolean(target.closest('.cg-hdr, .cg-foot, .cg-nav, .cg-mega, .studio-nav-btn, .studio-chapter-actions, .studio-video-controls, .studio-video-gate, .studio-open-play-hit, .studio-view-bar, .studio-cast-roster, .studio-cast-stage, .studio-slider, .studio-slider-bar, .studio-fold-controls'));
 }
 
 function bindEvents() {
@@ -2496,6 +2823,13 @@ function bindEvents() {
   cv.onpointermove = aim;
   cv.onpointerleave = () => { focus = -1; pointerX = pointerY = 0; };
   cv.onpointerdown = e => {
+    if (e.pointerType === 'touch') lastPointerTouch = true;
+    else if (e.pointerType === 'mouse') lastPointerTouch = false;
+    if (introActive) {
+      e.preventDefault();
+      skipIntroNow();
+      return;
+    }
     if (e.button !== 0 || pull) return;
     const p = locate(e);
     const isRibbon = !mode && !(foldShow && foldShow.isActive()) && hit(p.x, p.y) === 4;
@@ -2538,6 +2872,12 @@ function bindEvents() {
   document.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (document.body.classList.contains('cg-menu-open')) return;
+    // Escape, Enter, Space skip straight to the open book during the opening intro!
+    if (introActive && (e.key === 'Escape' || e.key === 'Enter' || e.code === 'Space')) {
+      e.preventDefault();
+      skipIntroNow();
+      return;
+    }
     // Escape MUST return to the open book from any chapter or closed-book fold state!
     if (e.key === 'Escape') {
       if (mode) {
@@ -2653,6 +2993,8 @@ function exposeInspectionApi() {
         tier: perfTier,
         assetScale,
         opening: Number(opening.toFixed(3)),
+        logoDropT: Number(logoDropT.toFixed(3)),
+        introActive,
         mode,
         chosen,
         currentSlug: mode ? ch.slug : null,
@@ -2661,8 +3003,12 @@ function exposeInspectionApi() {
         activeView: mode ? getActiveView(ch) : null,
         backBtnLabel: backBtnEl.textContent,
         nextBtnLabel: nextBtnEl.textContent,
-        videoLaunchVisible: Boolean(mode && !videoLaunchEl.hidden),
-        videoLaunchHref: !videoLaunchEl.hidden ? videoLaunchEl.href : null,
+        openPlayHref: !openPlayLinkEl.hidden ? openPlayLinkEl.href : null,
+        chapterPlayVisible: Boolean(mode && !chapterPlayBtnEl.hidden),
+        chapterPlayHref: !chapterPlayBtnEl.hidden ? chapterPlayBtnEl.href : null,
+        videoGated,
+        saveData,
+        reduced,
         castStage: {
           visible: Boolean(mode && !castStageEl.hidden),
           gameKey: castStageState.gameKey,
@@ -2738,9 +3084,7 @@ function exposeInspectionApi() {
     chapters: CHAPTERS.map(c => ({
       slug: c.slug,
       title: c.title,
-      titleAuthor: c.titleAuthor,
       blurb: c.blurb.replace(/\n/g, ' '),
-      blurbAuthor: c.blurbAuthor,
       playUrl: c.playUrl,
       statusText: c.statusText,
     })),
@@ -2791,7 +3135,9 @@ function tick(clock) {
   const totalZoom = Math.min(1, zoom + leadAntic);
 
   const safeTopNow = getVariantBSafeTop() * (1 - totalZoom);
-  const centerY = safeTopNow + (viewH - safeTopNow) / 2;
+  const availHNow = viewH - safeTopNow;
+  // On mobile portrait, rest the open book slightly lower so the hanging logo + Nano Banana ink subtitle sit in clear sky ABOVE CI's rocket!
+  const centerY = safeTopNow + availHNow * (portrait ? mix(0.585, 0.5, totalZoom) : 0.5);
 
   const openScaleNow = bookScale * (1 + extra + totalZoom * 1.83);
   const halfW = W / (2 * (1 + extra + totalZoom * 1.83));
@@ -2818,15 +3164,39 @@ function tick(clock) {
   const hideLiveBook = Boolean(foldShow && foldShow.hidesOpenScene());
   scene.alpha = 1 - ease((progress - 0.32) / 0.44);
   scene.visible = !hideLiveBook && scene.alpha > 0;
-  if (scene.visible) {
-    spread.update(time, opening, dt, focus, focus, cameraX, cameraY, progress);
+
+  if (foldActive || opening < 0.5) {
+    logoDropT = 0;
+  } else if (!mode && opening >= 0.88) {
+    logoDropT = reduced ? 1 : Math.min(1, logoDropT + dt / 0.36);
+  }
+
+  if (spread && scene.visible) {
+    spread.update(time, opening, dt, focus, focus, cameraX, cameraY, progress, logoDropT);
   }
   if (!mode && progress < 0.65 && video.hasAttribute('src')) {
     unload();
   }
-  story.update(progress, dt);
+  if (story) {
+    story.update(progress, dt);
+  }
   const showMobHud = portrait && !mode && !foldActive && progress < 0.15;
-  stageHint.visible = touchArrows.visible = showMobHud;
+  if (hangingMob) {
+    const mobDrop = ease(logoDropT);
+    hangingMob.visible = showMobHud && mobDrop > 0.01;
+    hangingMob.alpha = mobDrop * (1 - ease(progress / 0.15));
+    if (hangingMob.visible) {
+      const safeTop = getVariantBSafeTop();
+      const availH = Math.max(200, viewH - safeTop);
+      const mobSwayX = reduced ? 0 : sin(time * 0.62) * 2.5;
+      const mobRot = reduced ? 0 : sin(time * 0.54 + 0.4) * 0.009;
+      hangingMob.position.set(viewW / 2 + mobSwayX, safeTop + Math.max(36, availH * 0.068) - (1 - mobDrop) * 90);
+      hangingMob.rotation = mobRot;
+    }
+  }
+  if (touchArrows) {
+    touchArrows.visible = showMobHud;
+  }
   if (mobileSoundSeal) {
     mobileSoundSeal.g.visible = showMobHud && opening > 0.95;
     mobileSoundSeal.sync(bookAudio.enabled, false);
@@ -2834,45 +3204,102 @@ function tick(clock) {
   }
 }
 
+function buildMobileHangingHud(parent) {
+  const g = box(parent);
+  const strings = add(g, new Graphics());
+  const logoW = 166;
+  const logoSp = tex.hangingLogo ? add(g, new Sprite(tex.hangingLogo)) : null;
+  const logoH = logoSp ? Math.round(logoW * (logoSp.texture.height / logoSp.texture.width)) : 84;
+  if (logoSp) {
+    logoSp.anchor.set(0.5);
+    logoSp.width = logoW;
+    logoSp.height = logoH;
+    logoSp.position.set(0, 0);
+    const lx0 = -logoW * 0.5 + logoW * 0.288;
+    const ly0 = -logoH * 0.5 + logoH * 0.058;
+    const rx0 = -logoW * 0.5 + logoW * 0.774;
+    const ry0 = -logoH * 0.5 + logoH * 0.152;
+    strings
+      .moveTo(lx0, -180).lineTo(lx0, ly0)
+      .moveTo(rx0, -180).lineTo(rx0, ry0)
+      .stroke({ color: 0xf4e3be, width: 1.4, alpha: 0.68 });
+  }
+  if (tex.hangingSubtitle) {
+    const subSp = add(g, new Sprite(tex.hangingSubtitle));
+    subSp.anchor.set(0.5);
+    const subW = 204;
+    const subH = Math.round(subW * (subSp.texture.height / subSp.texture.width));
+    subSp.width = subW;
+    subSp.height = subH;
+    subSp.position.set(0, logoH * 0.5 + subH * 0.5 + 2);
+  }
+  g.visible = false;
+  return g;
+}
+
 async function start() {
   const initDims = measureStage();
   const initPortrait = initDims.w / Math.max(1, initDims.h) < 1.04;
+  const initialChapter = readChapterIndexFromLocation();
+  const foldSuffix = perfTier === 'full' ? '' : '-half';
+
+  // Mark static SR catalogue inert while interactive Pixi stage is active so hidden links never trap Tab focus
+  const srCat = stageEl.querySelector('.studio-sr-catalogue');
+  if (srCat) {
+    srCat.inert = true;
+    srCat.setAttribute('aria-hidden', 'true');
+  }
+
+  // First-visit closed-book 3D opening intro (skipped on direct chapter links, reduced-motion, data-saver, constrained, or repeat session visits)
+  let introSeen = false;
+  try { introSeen = sessionStorage.getItem('cg_studio_intro_seen') === '1'; } catch {}
+  const wantIntro = initialChapter < 0 && !reduced && !saveData && !isConstrained &&
+    params.get('skip_intro') !== '1' && (params.get('show_intro') === '1' || !introSeen);
+
+  const bootEl = document.querySelector('#boot');
+  if (wantIntro && bootEl) {
+    bootEl.hidden = true;
+  }
+
+  // Early skip listeners active throughout intro boot & rest so click/tap/Enter/Space/Escape always skips cleanly
+  function onEarlyPointerSkip(e) {
+    if (e.pointerType === 'touch') lastPointerTouch = true;
+    else if (e.pointerType === 'mouse') lastPointerTouch = false;
+    if (introActive || wantIntro) {
+      skipIntroNow();
+    }
+  }
+  function onEarlyKeySkip(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((introActive || wantIntro) && (e.key === 'Escape' || e.key === 'Enter' || e.code === 'Space')) {
+      e.preventDefault();
+      skipIntroNow();
+    }
+  }
+  if (wantIntro) {
+    stageEl.addEventListener('pointerdown', onEarlyPointerSkip);
+    document.addEventListener('keydown', onEarlyKeySkip);
+  }
+
   const maxDpr = perfTier === 'full'
     ? Math.min(1.75, devicePixelRatio || 1, 2100 / Math.max(320, initDims.w))
     : perfTier === 'mobile'
-      ? Math.min(1.5, devicePixelRatio || 1)
-      : Math.min(1.25, devicePixelRatio || 1);
+      ? Math.min(2.25, devicePixelRatio || 1)
+      : Math.min(1.5, devicePixelRatio || 1);
 
-  const plateKeys = ['base', 'woods-clean', initPortrait ? 'pocket' : 'leaf'];
-
-  await Promise.all([
-    app.init({
-      width: initDims.w,
-      height: initDims.h,
-      backgroundAlpha: 0,
-      resolution: maxDpr,
-      autoDensity: true,
-      antialias: false,
-      preference: 'webgl',
-      autoStart: false,
-    }),
-    document.fonts.load('italic 40px Book').catch(() => {}),
-    document.fonts.load('650 25px Caption').catch(() => {}),
-    ...plateKeys.map(async key => {
-      const im = await loadImage(plateUrl(key));
-      img[key === 'woods-clean' ? 'woods' : key] = im;
-    }),
-    loadGridAtlas('nell'),
-    loadGridAtlas('mali'),
-    loadGridAtlas('ci'),
-    loadGridAtlas('plume'),
-    loadEnvAtlas(),
-  ]);
+  await app.init({
+    width: initDims.w,
+    height: initDims.h,
+    backgroundAlpha: 0,
+    resolution: maxDpr,
+    autoDensity: true,
+    antialias: false,
+    preference: 'webgl',
+    autoStart: false,
+  });
 
   lastResizedW = initDims.w;
   lastResizedH = initDims.h;
-
-  buildPlates();
   stageEl.prepend(app.canvas);
   app.canvas.className = 'studio-canvas';
   app.canvas.tabIndex = 0;
@@ -2883,44 +3310,119 @@ async function start() {
   book = box(scene);
   book.pivot.set(W / 2, H / 2);
 
-  spread = makeSpread(book);
   if (typeof window.createFoldShow === 'function') {
     foldShow = window.createFoldShow({
       PIXI,
       app,
       stageEl,
       parent: app.stage,
-      bleedLeftTex: tex.bleedLeft,
-      bleedRightTex: tex.bleedRight,
+      bleedLeftTex: null,
+      bleedRightTex: null,
+      bleedTopTex: null,
       bookAudio,
       reduced,
       isConstrained,
       getAssetTier: () => perfTier,
       onUnfolded: () => {
+        introActive = false;
         goal = 1;
         opening = 1;
         replay = false;
+        syncFocusChrome();
       },
       onFoldAborted: () => {
+        introActive = false;
         goal = 1;
         replay = false;
+        syncFocusChrome();
       },
     });
   }
+
+  let tickerAdded = false;
+  let introClosedAt = 0;
+
+  // Wave A: preload core fold assets (omitting painter-hand-quill) with bounded 2200ms timeout
+  const waveA = (wantIntro && foldShow)
+    ? foldShow.preload(2200, { includeHand: false }).then(ok => {
+        if (!ok || introSkipRequested) return false;
+        viewport();
+        if (!foldShow.startClosed()) return false;
+        introActive = true;
+        opening = 0;
+        goal = 1;
+        logoDropT = 0;
+        introClosedAt = performance.now();
+        if (!tickerAdded) {
+          app.ticker.maxFPS = 60;
+          app.ticker.add(tick);
+          tickerAdded = true;
+        }
+        tick({ deltaMS: 16 });
+        app.renderer.render(app.stage);
+        if (!document.hidden && !isPausedOffscreen) app.start();
+        return true;
+      }).catch(() => false)
+    : Promise.resolve(false);
+
+  // Wave B: load open-book plates, character atlases, env atlas, and hanging logo/subtitle in parallel
+  const plateKeys = initialChapter >= 0
+    ? ['base', 'woods-clean', initPortrait ? 'pocket' : 'leaf']
+    : ['base', 'woods-clean'];
+
+  const waveB = Promise.all([
+    document.fonts.load('italic 40px Book').catch(() => {}),
+    document.fonts.load('650 25px "Atkinson Hyperlegible Next"').catch(() => {}),
+    ...plateKeys.map(async key => {
+      const im = await loadImage(plateUrl(key));
+      img[key === 'woods-clean' ? 'woods' : key] = im;
+    }),
+    loadImage(`${SHARED_BASE}studio-fold/hanging-logo${foldSuffix}.webp`).then(im => {
+      const res = im.naturalWidth / 240;
+      tex.hangingLogo = new Texture({ source: new ImageSource({ resource: im, resolution: res }) });
+      gpuTextureBytes += im.naturalWidth * im.naturalHeight * 4;
+    }).catch(() => {}),
+    loadImage(`${SHARED_BASE}studio-fold/hanging-subtitle${foldSuffix}.webp`).then(im => {
+      const res = im.naturalWidth / 266;
+      tex.hangingSubtitle = new Texture({ source: new ImageSource({ resource: im, resolution: res }) });
+      gpuTextureBytes += im.naturalWidth * im.naturalHeight * 4;
+    }).catch(() => {}),
+    loadGridAtlas('nell'),
+    loadGridAtlas('mali'),
+    loadGridAtlas('ci'),
+    loadGridAtlas('plume'),
+    loadEnvAtlas(),
+  ]);
+
+  const [introStarted] = await Promise.all([waveA, waveB]);
+
+  await buildPlates();
+  if (foldShow) {
+    foldShow.setBleedTextures(tex.bleedLeft, tex.bleedRight, tex.portraitSkyVeil);
+  }
+  spread = makeSpread(book);
   story = buildChapter(app.stage);
-  stageHint = type(app.stage, 'Chubby Boys Studios', 0, 0, 29, ivory, true);
+  hangingMob = buildMobileHangingHud(app.stage);
   touchArrows = type(app.stage, '‹     Swipe to explore the book     ›', 0, 0, 20, ivory);
   mobileSoundSeal = buildSoundSeal(app.stage);
   mobileSoundSeal.g.visible = false;
 
+  waveBReady = true;
   viewport();
+  // On mobile portrait root visits, open centered on Soi 8: World Brawl (the playable game!)
+  if (portrait && initialChapter < 0) {
+    pan = clamp(-500, -maxPan, maxPan);
+  }
+  if (wantIntro) {
+    stageEl.removeEventListener('pointerdown', onEarlyPointerSkip);
+    document.removeEventListener('keydown', onEarlyKeySkip);
+  }
   bindEvents();
   exposeInspectionApi();
 
-  // Support direct deep-linked chapter URLs (e.g. /studio-b/soi-8/) immediately on boot,
-  // seeding BASE_MOUNT behind it in history so the browser's Back button returns cleanly to the open book!
-  const initialChapter = readChapterIndexFromLocation();
   if (initialChapter >= 0) {
+    logoDropT = 1;
+    opening = 1;
     try {
       const chInit = CHAPTERS[initialChapter];
       history.replaceState({ chapter: null }, '', BASE_MOUNT);
@@ -2928,13 +3430,49 @@ async function start() {
     } catch {}
     play(initialChapter, { pushHistory: false, instant: true });
     story.update(1);
+  } else {
+    syncFocusChrome();
   }
 
-  app.ticker.maxFPS = 60;
-  app.ticker.add(tick);
-  const boot = document.querySelector('#boot');
-  if (boot) boot.remove();
-  if (!document.hidden && !isPausedOffscreen) app.start();
+  if (!tickerAdded) {
+    app.ticker.maxFPS = 60;
+    app.ticker.add(tick);
+    tickerAdded = true;
+  }
+  if (bootEl) bootEl.remove();
+
+  if (introStarted && foldShow) {
+    try { sessionStorage.setItem('cg_studio_intro_seen', '1'); } catch {}
+    if (introSkipRequested || !introActive) {
+      skipIntroNow();
+    } else {
+      const restLeft = Math.max(0, 600 - (performance.now() - introClosedAt));
+      introRestTimer = setTimeout(() => {
+        introRestTimer = null;
+        if (introActive && !introSkipRequested && foldShow) {
+          foldShow.startUnfold({ silent: true });
+        }
+      }, restLeft);
+    }
+    if (!document.hidden && !isPausedOffscreen) app.start();
+  } else {
+    // Fallback / non-intro boot: normal pop-up open (or instant for reduced motion / chapter link / early skip)
+    introActive = false;
+    if (introSkipRequested) {
+      opening = 1;
+      goal = 1;
+      logoDropT = 1;
+    } else if (reduced || initialChapter >= 0) {
+      opening = 1;
+      goal = 1;
+      logoDropT = 1;
+    } else {
+      opening = 0;
+      goal = 1;
+      logoDropT = 0;
+    }
+    if (!document.hidden && !isPausedOffscreen) app.start();
+  }
 }
 
 start().catch(e => {

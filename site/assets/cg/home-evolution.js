@@ -69,6 +69,8 @@
           pauseAtStart();
           return;
         }
+        const proofVideo = document.querySelector('#godot-proof video.godot-proof-video');
+        if (proofVideo && !proofVideo.paused) proofVideo.pause();
         syncPlayButton(true);
       });
       video.addEventListener('pause', () => syncPlayButton(false));
@@ -198,9 +200,9 @@
       });
     }
 
-    // Rectangular 2-Game Switcher (.hero-pick[data-reel="soi8"|"astroturfed"])
+    // Rectangular 3-Game Switcher (.hero-pick[data-reel="wartburg"|"soi8"|"astroturfed"])
     const selectReel = (btn) => {
-      const reelKey = btn.dataset.reel || btn.dataset.heroReel || 'soi8';
+      const reelKey = btn.dataset.reel || btn.dataset.heroReel || 'wartburg';
       stage.dataset.reel = reelKey;
 
       pickButtons.forEach((item) => {
@@ -595,8 +597,127 @@
     });
   };
 
+  // 1b. Visual Godot Production Proof Staircase Loop (#godot-proof)
+  const initGodotProofVideo = () => {
+    const proof = document.getElementById('godot-proof');
+    if (!proof) return;
+
+    const video = proof.querySelector('video.godot-proof-video');
+    const playBtn = proof.querySelector('.godot-proof-play');
+    if (!video) return;
+
+    const playLabel = playBtn ? playBtn.querySelector('[data-play-label]') : null;
+    const isMobileViewport = () => window.matchMedia('(max-width: 760px)').matches;
+    let userPaused = false;
+    let userExplicitPlay = false;
+    let inView = false;
+
+    const syncBtn = (isPlaying) => {
+      if (!playBtn) return;
+      const pauseText = playBtn.dataset.labelPause || 'Pause loop';
+      const playText = playBtn.dataset.labelPlay || 'Play loop';
+      playBtn.dataset.state = isPlaying ? 'playing' : 'paused';
+      playBtn.setAttribute('aria-pressed', String(!isPlaying));
+      playBtn.setAttribute('aria-label', isPlaying ? pauseText : playText);
+      if (playLabel) playLabel.textContent = isPlaying ? pauseText : playText;
+    };
+
+    const pauseHeroIfPlaying = () => {
+      const heroVid = document.querySelector('#hero-stage video');
+      if (heroVid && !heroVid.paused) heroVid.pause();
+    };
+
+    const startPlayback = () => {
+      pauseHeroIfPlaying();
+      hydrateVideo(video, { forcePlay: false });
+      video.play().then(() => syncBtn(true)).catch(() => syncBtn(false));
+    };
+
+    const pauseAtStart = () => {
+      video.removeAttribute('autoplay');
+      video.autoplay = false;
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch {
+        // Ignore seek errors before metadata loads.
+      }
+      syncBtn(false);
+    };
+
+    // Always start unhydrated (preload="none" poster-only) until scrolled into view on desktop or tapped.
+    video.preload = 'none';
+    syncBtn(false);
+
+    video.addEventListener('play', () => {
+      if (reducedMotion && !userExplicitPlay) {
+        pauseAtStart();
+        return;
+      }
+      pauseHeroIfPlaying();
+      syncBtn(true);
+    });
+    video.addEventListener('pause', () => syncBtn(false));
+
+    const togglePlay = () => {
+      if (!video.getAttribute('src') && video.dataset.src) {
+        userPaused = false;
+        userExplicitPlay = true;
+        startPlayback();
+        return;
+      }
+      if (video.paused) {
+        userPaused = false;
+        userExplicitPlay = true;
+        startPlayback();
+      } else {
+        userPaused = true;
+        userExplicitPlay = false;
+        video.pause();
+        syncBtn(false);
+      }
+    };
+
+    video.addEventListener('click', togglePlay);
+    if (playBtn) playBtn.addEventListener('click', togglePlay);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          const visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+          inView = visible;
+          if (!visible) {
+            if (!video.paused) video.pause();
+          } else if (!userPaused && !reducedMotion) {
+            if (isMobileViewport()) {
+              if (userExplicitPlay && video.getAttribute('src')) {
+                startPlayback();
+              }
+            } else {
+              startPlayback();
+            }
+          }
+        },
+        { threshold: [0, 0.25, 0.5] }
+      );
+      observer.observe(proof);
+    }
+
+    motionQuery.addEventListener('change', (event) => {
+      reducedMotion = event.matches;
+      if (reducedMotion) {
+        pauseAtStart();
+      } else if (inView && !userPaused && (!isMobileViewport() || userExplicitPlay)) {
+        startPlayback();
+      }
+    });
+  };
+
   const boot = () => {
     initHeroStage();
+    initGodotProofVideo();
     initCraftScrubber();
     initArcadeCabinet();
   };

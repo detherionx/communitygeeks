@@ -40,7 +40,16 @@ html {
 
 /* =========================================================================
    STUDIO POP-UP BOOK INTEGRATION (.cg-studio-page)
+   Documented typography exception (24 Dec 2026): /studio/* uses Fraunces italic
+   ("Book") titles and spaced uppercase region kickers strictly inside the
+   illustrated pop-up storybook stage; all UI controls use Atkinson Hyperlegible Next
+   via var(--font) from tokens.css with zero duplicate font downloads.
    ========================================================================= */
+html.cg-studio-html {
+  scrollbar-gutter: auto;
+  background: #0d3b54;
+}
+
 html.cg-studio-html,
 body.cg-studio-page {
   margin: 0;
@@ -50,7 +59,7 @@ body.cg-studio-page {
   min-height: 100dvh;
   overflow-x: clip;
   overflow-y: auto;
-  background: var(--ink);
+  background: #0d3b54;
   color: var(--paper);
 }
 
@@ -107,22 +116,219 @@ html:not(.js) .studio-sr-catalogue {
 #boot {
   position: relative;
   z-index: 3;
-  font: italic 32px Book, Georgia, serif;
+  font: italic 28px Book, Georgia, serif;
   color: #f8dfaf;
   text-align: center;
   padding: 24px;
   letter-spacing: 0.01em;
 }
 
+/* Direct accessible link synced over the painted open-book "Play now" crimson-gold ribbon */
+.studio-open-play-hit {
+  position: absolute;
+  z-index: 6;
+  display: block;
+  background: transparent;
+  color: transparent;
+  font-size: 1px;
+  line-height: 1;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.studio-open-play-hit:focus-visible {
+  outline: 3px solid #ffe97d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(13, 59, 84, 0.72);
+}
+
+/* Video poster & reduced-motion / Data-Saver manual playback gate (zero video download until clicked) */
+.studio-video-poster {
+  position: absolute;
+  z-index: 1;
+  object-fit: cover;
+  background: #101b22;
+  pointer-events: none;
+  border-radius: 1px;
+  transition: opacity 140ms ease;
+}
+
+.studio-video-gate {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 24, 32, 0.34);
+  transition: opacity 140ms ease;
+}
+
+.studio-video-gate-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: 1.5px solid #f5c371;
+  background: rgba(16, 32, 42, 0.90);
+  color: #fff4dc;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(6, 14, 22, 0.5);
+}
+
+.studio-video-gate-btn:hover,
+.studio-video-gate-btn:focus-visible {
+  background: rgba(158, 48, 28, 0.95);
+  border-color: #ffe97d;
+  outline: 2.5px solid #ffe97d;
+  outline-offset: 2px;
+}
+
 #chapter-video {
   position: absolute;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   object-fit: contain;
-  background: #101b22;
+  background: transparent;
   opacity: 0;
   z-index: 2;
   border-radius: 1px;
   will-change: opacity;
+}
+
+/* Real semantic HTML video controls synced cleanly below the video frame */
+.studio-video-controls {
+  position: absolute;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  width: var(--frame-w, 560px);
+  max-width: min(var(--frame-w, 560px), calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  box-sizing: border-box;
+  padding: 0 4px;
+  pointer-events: auto;
+  transition: opacity 140ms ease;
+}
+
+.studio-vid-btn,
+.studio-vid-sound {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(147, 84, 43, 0.55);
+  background: rgba(249, 236, 207, 0.78);
+  color: #182f3a;
+  font-family: var(--font);
+  font-size: clamp(12.5px, calc(16px * var(--page-scale, 1)), 16px);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+
+.studio-vid-btn:hover,
+.studio-vid-sound:hover {
+  color: #9e301c;
+  border-color: #9e301c;
+  background: #fff3d6;
+}
+
+.studio-vid-btn:focus-visible,
+.studio-vid-sound:focus-visible {
+  outline: 2.5px solid #182f3a;
+  outline-offset: 2px;
+  color: #9e301c;
+  background: #fff3d6;
+}
+
+.studio-vid-time {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(12px, calc(15px * var(--page-scale, 1)), 15px);
+  font-weight: 600;
+  color: #182f3a;
+  white-space: nowrap;
+  flex: none;
+}
+
+.studio-vid-seek {
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 28px;
+  margin: 0;
+  accent-color: #9e301c;
+  cursor: pointer;
+}
+
+.studio-vid-seek:focus-visible {
+  outline: 2.5px solid #182f3a;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.studio-video-controls.is-portrait .studio-vid-btn,
+.studio-video-controls.is-portrait .studio-vid-sound {
+  min-height: 40px;
+  font-size: 13.5px;
+  padding: 4px 8px;
+}
+
+.studio-video-controls.is-portrait .studio-vid-time {
+  font-size: 12.5px;
+}
+
+/* Prominent Play CTA placed cleanly on the chapter page (NEVER obstructing center of video) */
+.studio-play-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 4px;
+  border: 2px solid #ffe074;
+  background: linear-gradient(180deg, rgba(182, 46, 26, 0.96) 0%, rgba(134, 29, 16, 0.96) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 232, 148, 0.78), 0 0 18px rgba(255, 214, 78, 0.45), 0 4px 14px rgba(10, 20, 28, 0.36);
+  color: #fff4dc;
+  font-family: var(--font);
+  font-size: clamp(14.5px, calc(19px * var(--page-scale, 1)), 18px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.studio-play-cta:hover,
+.studio-play-cta:focus-visible {
+  transform: scale(1.03);
+  filter: brightness(1.07);
+  outline: 2.5px solid #182f3a;
+  outline-offset: 2px;
+}
+
+.studio-play-cta-tri {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent #ffe6b6;
 }
 
 #chapter-video:fullscreen {
@@ -233,11 +439,17 @@ html:not(.js) .studio-sr-catalogue {
 }
 
 .studio-chapter-actions.is-portrait {
-  gap: 4px;
+  gap: 3px;
+}
+
+.studio-chapter-actions.is-portrait .studio-play-cta {
+  min-height: 40px;
+  padding: 6px 18px;
+  font-size: 14.5px;
 }
 
 .studio-chapter-actions.is-portrait .studio-status-line {
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 /* Whole-video clickable Play launch overlay (Soi 8 Watch view) with centred crimson-gold storybook plaque */
@@ -326,10 +538,11 @@ html:not(.js) .studio-sr-catalogue {
 /* Bottom-row plain-text underlined storybook ink controls (views, cast roster, slider presets — NO pill tags) */
 .studio-ink-sep {
   color: #93542b;
-  font-family: Caption, var(--font);
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-family: var(--font);
+  font-size: clamp(12px, calc(16px * var(--page-scale, 1)), 17px);
   user-select: none;
-  padding: 0 2px;
+  padding: 0 1px;
+  flex: none;
 }
 
 .studio-view-tab,
@@ -338,22 +551,24 @@ html:not(.js) .studio-sr-catalogue {
   appearance: none;
   background: transparent;
   border: 0;
-  border-radius: 0;
-  min-height: 44px;
-  padding: 4px 10px;
-  font-family: Caption, var(--font);
-  font-size: clamp(16px, 1.35vw, 20px);
+  border-radius: 2px;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-family: var(--font);
+  font-size: clamp(13px, calc(18px * var(--page-scale, 1)), 19px);
   font-weight: 700;
   line-height: 1.2;
   color: #5b3822;
   cursor: pointer;
   white-space: nowrap;
+  flex: none;
   transition: color 120ms ease;
 }
 
 .studio-cast-tab {
-  font-size: clamp(16px, 1.28vw, 20px);
-  padding: 4px 6px;
+  font-size: clamp(12.5px, calc(16.5px * var(--page-scale, 1)), 17.5px);
+  padding: 4px 5px;
+  scroll-snap-align: center;
 }
 
 .studio-view-tab:hover,
@@ -365,9 +580,10 @@ html:not(.js) .studio-sr-catalogue {
 .studio-view-tab:focus-visible,
 .studio-cast-tab:focus-visible,
 .studio-slider-preset:focus-visible {
-  outline: 2px solid #182f3a;
-  outline-offset: -2px;
+  outline: 2.5px solid #182f3a;
+  outline-offset: -1px;
   color: #9e301c;
+  background: rgba(255, 243, 214, 0.7);
 }
 
 .studio-view-tab[aria-pressed="true"],
@@ -384,6 +600,8 @@ html:not(.js) .studio-sr-catalogue {
   position: absolute;
   z-index: 6;
   transform: translate(-50%, -50%);
+  max-width: min(var(--frame-w, 720px), calc(100vw - 20px));
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -394,33 +612,85 @@ html:not(.js) .studio-sr-catalogue {
   transition: opacity 140ms ease;
 }
 
+/* Strictly bounded single-row strip so tabs NEVER spill onto the left page or wrap onto view tabs */
+.studio-cast-roster {
+  display: flex;
+  width: min(var(--frame-w, 720px), calc(100vw - 20px));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding: 0 4px;
+}
+
+.studio-cast-roster::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-cast-roster.is-scrollable {
+  justify-content: flex-start;
+  mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+}
+
 .studio-cast-roster.is-portrait {
   transform: translate(-50%, 0);
-  width: min(366px, calc(100vw - 24px));
-  max-width: min(366px, calc(100vw - 24px));
-  flex-wrap: wrap;
-  justify-content: center;
-  row-gap: 4px;
-  column-gap: 2px;
-  white-space: normal;
-  line-height: 1.15;
+  width: min(var(--frame-w, 344px), calc(100vw - 20px));
+  max-width: min(var(--frame-w, 344px), calc(100vw - 20px));
 }
 
 .studio-view-bar.is-portrait .studio-view-tab,
 .studio-slider-bar.is-portrait .studio-slider-preset {
-  font-size: 15px;
-  padding: 4px 9px;
+  min-height: 38px;
+  font-size: 14.5px;
+  padding: 4px 8px;
 }
 
 .studio-cast-roster.is-portrait .studio-cast-tab {
-  min-height: 36px;
-  font-size: 15px;
-  padding: 4px 5px;
+  min-height: 38px;
+  font-size: 14px;
+  padding: 4px 6px;
 }
 
 .studio-cast-roster.is-portrait .studio-ink-sep {
-  font-size: 14px;
-  padding: 0 2px;
+  font-size: 13px;
+  padding: 0 1px;
+}
+
+/* Compact landscape phone (e.g. 844x390): keep every button/tab legible with zero vertical collision */
+@media (max-height: 480px) and (orientation: landscape) {
+  .studio-nav-btn {
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 13.5px;
+  }
+  .studio-cast-tab,
+  .studio-view-tab,
+  .studio-slider-preset {
+    min-height: 30px;
+    font-size: 12px;
+    padding: 2px 5px;
+  }
+  .studio-vid-btn,
+  .studio-vid-sound {
+    min-height: 30px;
+    min-width: 34px;
+    font-size: 12px;
+    padding: 2px 7px;
+  }
+  .studio-vid-time {
+    font-size: 11.5px;
+  }
+  .studio-status-line,
+  .studio-secondary-link {
+    font-size: 11.5px;
+  }
+  .studio-play-cta {
+    min-height: 34px;
+    padding: 5px 14px;
+    font-size: 13px;
+  }
 }
 
 /* Right-page game-scale interactive Character Showcase stage (pixel-exact inside the gold chapter frame) */
@@ -475,7 +745,7 @@ html:not(.js) .studio-sr-catalogue {
 }
 
 .studio-cast-role {
-  font-family: Caption, var(--font);
+  font-family: var(--font);
   font-size: clamp(13px, 1.0vw, 15px);
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -484,7 +754,7 @@ html:not(.js) .studio-sr-catalogue {
 }
 
 .studio-cast-move {
-  font-family: Caption, var(--font);
+  font-family: var(--font);
   font-size: clamp(15px, 1.25vw, 18px);
   font-weight: 600;
   color: #ffe6b6;
@@ -508,7 +778,7 @@ html:not(.js) .studio-sr-catalogue {
   background: linear-gradient(180deg, rgba(182, 46, 26, 0.96) 0%, rgba(134, 29, 16, 0.96) 100%);
   box-shadow: 0 0 18px rgba(255, 214, 78, 0.54), 0 0 32px rgba(255, 196, 46, 0.28), 0 4px 14px rgba(10, 20, 28, 0.48);
   color: #fff4dc;
-  font-family: Caption, var(--font);
+  font-family: var(--font);
   font-size: clamp(15px, 1.2vw, 18px);
   font-weight: 700;
   text-decoration: none;
@@ -546,7 +816,7 @@ html:not(.js) .studio-sr-catalogue {
   border: 1px solid rgba(245, 195, 113, 0.48);
   background: rgba(14, 24, 32, 0.62);
   color: #ffe6b6;
-  font-family: Caption, var(--font);
+  font-family: var(--font);
   font-size: 24px;
   line-height: 1;
   display: grid;
@@ -667,7 +937,7 @@ html:not(.js) .studio-sr-catalogue {
   box-shadow: 0 3px 12px rgba(10, 20, 28, 0.55);
   display: grid;
   place-items: center;
-  font-family: Caption, var(--font);
+  font-family: var(--font);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -684,7 +954,7 @@ html:not(.js) .studio-sr-catalogue {
   border: 1px solid rgba(245, 195, 113, 0.58);
   background: rgba(20, 43, 53, 0.84);
   color: #ffe6b6;
-  font-family: Caption, var(--font);
+  font-family: var(--font);
   font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 700;
   line-height: 1.2;
@@ -1097,7 +1367,7 @@ body.cg-studio-page[data-cg-variant="b"] .studio-stage {
 
 .studio-fold-sep {
   color: rgba(245, 195, 113, 0.62);
-  font-family: Caption, var(--font);
+  font-family: var(--font);
   font-size: 16px;
   user-select: none;
 }

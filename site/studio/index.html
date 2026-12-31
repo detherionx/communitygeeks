@@ -6,15 +6,15 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/studio/">
 <title>Chubby Boys Studios · Communitygeeks</title>
-<meta name="description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Nöel: The Fight for Christmas.">
+<meta name="description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Noël: The Fight for Christmas.">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/assets/cg/tokens.css?v=c03493b1">
-<link rel="stylesheet" href="/assets/cg/chrome.css?v=b843bd3d">
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=040631a9">
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=b61e014c">
 <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
-<link rel="stylesheet" href="/assets/cg/integration.css?v=35920e87">
+<link rel="stylesheet" href="/assets/cg/integration.css?v=ca2568a6">
 <style>
-@font-face{font-family:Book;src:url(/studio/assets/fraunces.woff2) format('woff2');font-style:italic;font-display:swap}
-@font-face{font-family:Caption;src:url(/studio/assets/atkinson.woff2) format('woff2');font-weight:100 900;font-display:swap}
+/* Storybook typography exception (Chubby Boys Studios /studio/* only): shares the site's Fraunces italic file with weight range 300-700; running UI uses Atkinson Hyperlegible Next from tokens.css with zero duplicate font downloads. */
+@font-face{font-family:Book;src:url(/assets/fonts/fraunces/Fraunces-Italic-latin.woff2) format('woff2');font-style:italic;font-weight:300 700;font-display:swap}
 </style>
 <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -22,18 +22,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
 <meta property="og:title" content="Chubby Boys Studios">
-<meta property="og:description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Nöel: The Fight for Christmas.">
+<meta property="og:description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Noël: The Fight for Christmas.">
 <meta property="og:url" content="https://communitygeeks.ai/studio/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/studio-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Isometric Chubby Boys Studios showcase uniting Mali, Madame Orchid, Coach Han, Skater, the Communitygeeks astronaut, The Pressure Baron, the Clockwork Bulldog, and The Warden.">
+<meta property="og:image:alt" content="Chubby Boys Studios interactive pop-up book opened across four illustrated worlds: The War of Songs, Astroturfed, Soi 8: World Brawl, and Noël: The Fight for Christmas.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chubby Boys Studios">
-<meta name="twitter:description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Nöel: The Fight for Christmas.">
+<meta name="twitter:description" content="Explore four original game worlds inside the Chubby Boys Studios interactive pop-up book: Soi 8: World Brawl, Astroturfed, The War of Songs, and Noël: The Fight for Christmas.">
 <meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/studio-og.jpg">
-<meta name="twitter:image:alt" content="Isometric Chubby Boys Studios showcase uniting Mali, Madame Orchid, Coach Han, Skater, the Communitygeeks astronaut, The Pressure Baron, the Clockwork Bulldog, and The Warden.">
+<meta name="twitter:image:alt" content="Chubby Boys Studios interactive pop-up book opened across four illustrated worlds: The War of Songs, Astroturfed, Soi 8: World Brawl, and Noël: The Fight for Christmas.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
 <script defer src="/assets/cg/analytics.js"></script>
 </head>
@@ -43,17 +43,7 @@
   <a class="cg-brand" href="/"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</a>
   <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav" data-menu="Menu" data-close="Close">Menu</button>
   <nav class="cg-nav" id="cg-nav" aria-label="Primary">
-    <button class="cg-trig" type="button" aria-expanded="false" aria-controls="cg-m-services">Services<span aria-hidden="true"></span></button>
-    <div class="cg-mega cg-mega-md" id="cg-m-services" hidden>
-      <button class="cg-x" type="button">Close ×</button>
-      <div class="cg-mgrid">
-        <div class="cg-mlinks">
-          <div class="cg-tri"><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-ai-tools-800.webp" srcset="/assets/home/normalised/menu-ai-tools-800.webp 800w, /assets/home/normalised/menu-ai-tools.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For AI tools &amp; models</strong><span class="d">Live production pipeline pilots and Builder Ecosystem Programmes for developers and creators.</span></a><a class="cg-card" href="/services/player-makers/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-platforms-800.webp" srcset="/assets/home/normalised/menu-platforms-800.webp 800w, /assets/home/normalised/menu-platforms.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game creation platforms</strong><span class="d">Help promising creators publish their games, find players and keep building.</span></a><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-studios-800.avif 800w, /assets/home/normalised/menu-studios.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-studios-800.webp" srcset="/assets/home/normalised/menu-studios-800.webp 800w, /assets/home/normalised/menu-studios.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game studios &amp; publishers</strong><span class="d">Build your first player community or run recurring player panels.</span></a></div>
-          <a class="cg-all" href="/services/"><b>All services</b><span>Compare all three areas and how we work together</span></a>
-        </div>
-      </div>
-    </div>
-    <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/services/">Services</a>
     <a href="/studio/" aria-current="page">Studio</a>
     <a href="/arcade/">Arcade</a>
     <a href="/research/articles/">Research</a>
@@ -69,53 +59,53 @@
     </div>
     <a href="/about/">About</a>
     
-    <a class="cg-btn" href="/contact/">Let’s talk</a>
+    <a class="cg-btn" href="/events/#london-2027">Meet me at PGC London</a>
   </nav>
 </div></header>
 
 <main id="main" class="studio-main">
   <section class="studio-stage" id="studio-stage" aria-label="Chubby Boys Studios interactive pop-up book">
-    <div id="boot">Chubby Boys Studios</div>
-    <div id="hint">Choose a game with the arrow keys and press Enter. Press Space to pause, M for sound, Escape to return. Click or pull the red bookmark to fold the book.</div>
-    <div class="studio-sr-catalogue" aria-label="Chubby Boys Studios game catalogue">
+    <div id="boot" aria-live="polite">Opening Chubby Boys Studios…</div>
+    <div id="hint">Choose a game with the arrow keys and press Enter. Press Escape to return to all worlds, or click the red bookmark to fold the book.</div>
+    <div class="studio-sr-catalogue" aria-label="Chubby Boys Studios game details">
       <h1>Chubby Boys Studios</h1>
-      <p>Interactive pop-up book showcasing four original game worlds built by Chubby Boys Studios.</p>
+      <p>Four original game worlds inside an interactive pop-up book by Chubby Boys Studios.</p>
       <article>
         <h2>Soi 8: World Brawl</h2>
-        <p>Bangkok · Playable demo. Playable in browser on Spawn.</p>
-        <p>Mali has a street full of rivals and very little room. One push kick buys her some space.</p>
-        <p><a href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">Play Soi 8: World Brawl demo on Spawn</a> · <a href="/studio/soi-8/">Open Soi 8 chapter</a></p>
+        <p>Bangkok · Playable demo · Playable in browser on Spawn.</p>
+        <p>Mali takes on Bangkok’s backstreet brawlers in tight neon alleys. One clean push kick buys room.</p>
+        <p><a href="https://www.spawn.co/@detherion/soi-8-world-brawl" target="_blank" rel="noopener">Play Soi 8: World Brawl on Spawn</a> · <a href="/studio/soi-8/">Open Soi 8 chapter</a></p>
       </article>
       <article>
         <h2>The War of Songs</h2>
         <p>Thuringia · In development · Early gameplay preview.</p>
-        <p>Cross the bridge with Nell. Beyond the gate, a water dragon waits in the courtyard.</p>
+        <p>Cross the stone bridge with Nell. Beyond the gatehouse, a water dragon waits in the courtyard.</p>
         <p><a href="/studio/war-of-songs/">Open The War of Songs chapter</a></p>
       </article>
       <article>
         <h2>Astroturfed</h2>
-        <p>The Foundry · Flagship Godot 4 · Active production.</p>
-        <p>A tiny astronaut, a towering mech. Follow CI onto the factory floor to take on the Warden.</p>
-        <p><a href="/studio/astroturfed/">Open Astroturfed chapter</a> · <a href="/research/blockout-to-paint-godot-spatial-contract/">Read spatial teardown</a></p>
+        <p>The Foundry · Flagship title · In production.</p>
+        <p>A small astronaut on a giant factory floor. Guide CI past the sentries to face the Warden.</p>
+        <p><a href="/studio/astroturfed/">Open Astroturfed chapter</a> · <a href="/research/blockout-to-paint-godot-spatial-contract/">How the world is built</a></p>
       </article>
       <article>
-        <h2>Nöel: The Fight for Christmas</h2>
-        <p>Alsace · 3D prototype · Private preview on request.</p>
-        <p>Victor carries an oak staff through the snowy vineyards of Hunawihr in search of Lash.</p>
-        <p><a href="/studio/noel/">Open Nöel chapter</a></p>
+        <h2>Noël: The Fight for Christmas</h2>
+        <p>Alsace · Game jam submission · In development.</p>
+        <p>Victor walks the lantern-lit snow of Hunawihr with an oak staff, searching the vines for Lash.</p>
+        <p><a href="/studio/noel/">Open Noël chapter</a></p>
       </article>
     </div>
   </section>
 </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Games built with AI, builder ecosystem programmes, and player communities, backed by Chubby Boys Studios.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">For AI tools &amp; models</a></li><li><a href="/services/player-makers/">For game creation platforms</a></li><li><a href="/services/studios/">For game studios &amp; publishers</a></li><li><a href="/services/">All services</a></li><li><a href="/services/programmes/">Academic &amp; cohort workshops</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We build games with AI and help game studios and tool companies turn AI tools into working practices developers can use on real games.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/#review">Tool &amp; Platform Review</a></li><li><a href="/services/#research">Developer &amp; Creator Research</a></li><li><a href="/services/#partnership">Workshops &amp; Ongoing Partnership</a></li><li><a href="/services/">All services</a></li></ul></nav>
     <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
     <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
     <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
   </div>
-  <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
+  <div class="cg-legal"><span>© 2027 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
 </div></footer>
 <script src="/assets/cg/site.js?v=24eab4ad" defer></script>
 
@@ -125,7 +115,7 @@
 <script src="/studio/assets/audio.js?v=932cc7c8"></script>
 <script src="/studio/assets/director.js?v=d4db483c"></script>
 <script src="/studio/assets/env.js?v=f99ff02e"></script>
-<script src="/studio/assets/fold-show.js?v=244c3a9d"></script>
-<script src="/studio/assets/book.js?v=f0172d11"></script>
+<script src="/studio/assets/fold-show.js?v=b0532267"></script>
+<script src="/studio/assets/book.js?v=0d8630ca"></script>
 </body>
 </html>

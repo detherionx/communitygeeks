@@ -205,6 +205,7 @@
     parent,
     bleedLeftTex,
     bleedRightTex,
+    bleedTopTex,
     bookAudio,
     reduced,
     isConstrained,
@@ -215,7 +216,7 @@
     const { Container, Graphics, Sprite, Texture, ImageSource, MeshPlane } = PIXI;
     const foldAudio = createFoldAudio(bookAudio);
 
-    // State machine: open | folding_scenery | folding_cover | painting | closed_idle | unfolding_cover | unfolding_scenery
+    // State machine: open | intro_closed | folding_scenery | folding_cover | painting | closed_idle | unfolding_cover | unfolding_scenery
     let phase = 'open';
     let sceneryOpening = 1;
     let foldShut = 0; // 0 = flat open spread cutouts, 0.5 = closed thin side-view, 1.0 = closed book tipped upright
@@ -229,11 +230,16 @@
     // Lazy-loading & timeout safety state
     let assetsLoaded = false;
     let assetsPromise = null;
+    let handLoaded = false;
+    let handPromise = null;
     let activeAbort = null;
     let loadGen = 0;
     let pendingFold = null; // null | { gen, startOpening }
     let meta = null;
     let imgs = null;
+    let curBleedLeft = bleedLeftTex || null;
+    let curBleedRight = bleedRightTex || null;
+    let curBleedTop = bleedTopTex || null;
 
     // Scene graph root mounted on app.stage (above scene, below story)
     const root = new Container();
@@ -259,6 +265,9 @@
     world.addChild(skyLayer, deskBgLayer, openFoldLayer, closedBookGroup, inkFxLayer, handLayer);
 
     // Layer elements built once assets load
+    let bleedTopSp = null;
+    let bleedLSp = null;
+    let bleedRSp = null;
     let openSkySp = null;
     let closedDeskBgSp = null;
     let closedBookShadow = null;
@@ -378,7 +387,7 @@
     }
 
     function makeFeatheredOpenSkyTex(im) {
-      // Match book.js makeFeatheredBaseTex() so bleedL/bleedR join seamlessly with 0% brightness jump!
+      // Match book.js makeFeatheredBaseTex() so bleedL/bleedR/bleedTop join seamlessly with 0% brightness jump!
       const bw = im.naturalWidth || W;
       const bh = im.naturalHeight || H;
       const can = document.createElement('canvas');
@@ -388,6 +397,7 @@
       c.drawImage(im, 0, 0);
 
       const fw = Math.max(8, Math.round(30 * (bw / W)));
+      const botF = Math.max(8, Math.round(18 * (bh / H)));
       c.save();
       c.globalCompositeOperation = 'destination-out';
       const gL = c.createLinearGradient(0, 0, fw, 0);
@@ -401,6 +411,12 @@
       gR.addColorStop(1, 'rgba(0,0,0,1)');
       c.fillStyle = gR;
       c.fillRect(bw - fw, 0, fw, bh);
+
+      const gB = c.createLinearGradient(0, bh - botF, 0, bh);
+      gB.addColorStop(0, 'rgba(0,0,0,0)');
+      gB.addColorStop(1, 'rgba(0,0,0,1)');
+      c.fillStyle = gB;
+      c.fillRect(0, bh - botF, bw, botF);
       c.restore();
 
       return new Texture({ source: new ImageSource({ resource: can, resolution: bw / W }) });
@@ -478,64 +494,122 @@
       closedBookGroup.addChild(inkMesh);
     }
 
-    function makeSoftShadowTex(w, h) {
+    function makeSilhouetteShadowTex(cutoutImg, targetW, targetH) {
       const pad = shadowPad;
-      const can = document.createElement('canvas');
-      can.width = Math.round(w + pad * 2);
-      can.height = Math.round(h + pad * 2);
-      const c = can.getContext('2d');
-      c.save();
-      c.shadowColor = 'rgba(4, 14, 22, 0.72)';
-      c.shadowBlur = 32;
-      c.fillStyle = 'rgba(4, 14, 22, 0.58)';
-      const r = 20;
-      c.beginPath();
-      c.moveTo(pad + r, pad);
-      c.lineTo(pad + w - r, pad);
-      c.quadraticCurveTo(pad + w, pad, pad + w, pad + r);
-      c.lineTo(pad + w, pad + h - r);
-      c.quadraticCurveTo(pad + w, pad + h, pad + w - r, pad + h);
-      c.lineTo(pad + r, pad + h);
-      c.quadraticCurveTo(pad, pad + h, pad, pad + h - r);
-      c.lineTo(pad, pad + r);
-      c.quadraticCurveTo(pad, pad, pad + r, pad);
-      c.closePath();
-      c.fill();
-      c.restore();
-      return new Texture({ source: new ImageSource({ resource: can }) });
+      const cw = Math.round(targetW + pad * 2);
+      const ch = Math.round(targetH + pad * 2);
+      // Build soft silhouette strictly from closed-book cutout alpha (ZERO dark rectangular box!)
+      const maskCan = document.createElement('canvas');
+      maskCan.width = cw;
+      maskCan.height = ch;
+      const mc = maskCan.getContext('2d');
+      mc.drawImage(cutoutImg, pad, pad, targetW, targetH);
+      mc.globalCompositeOperation = 'source-in';
+      mc.fillStyle = 'rgba(4, 14, 22, 0.56)';
+      mc.fillRect(0, 0, cw, ch);
+
+      const outCan = document.createElement('canvas');
+      outCan.width = cw;
+      outCan.height = ch;
+      const oc = outCan.getContext('2d');
+      oc.save();
+      if (typeof oc.filter === 'string') {
+        oc.filter = 'blur(16px)';
+        oc.drawImage(maskCan, 0, 0);
+      } else {
+        // Fallback soft multi-offset stamp when Canvas filter is unavailable
+        oc.globalAlpha = 0.22;
+        for (let oy = -8; oy <= 8; oy += 4) {
+          for (let ox = -8; ox <= 8; ox += 4) {
+            oc.drawImage(maskCan, ox, oy);
+          }
+        }
+      }
+      oc.restore();
+      return new Texture({ source: new ImageSource({ resource: outCan }) });
+    }
+
+    function syncSkyBleeds() {
+      if (curBleedLeft) {
+        if (!bleedLSp) {
+          bleedLSp = new Sprite(curBleedLeft);
+          bleedLSp.position.set(-1400, 0);
+          bleedLSp.width = 1432;
+          bleedLSp.height = H;
+          const idx = openSkySp ? skyLayer.getChildIndex(openSkySp) : 0;
+          skyLayer.addChildAt(bleedLSp, idx);
+        } else {
+          bleedLSp.texture = curBleedLeft;
+        }
+      }
+      if (curBleedRight) {
+        if (!bleedRSp) {
+          bleedRSp = new Sprite(curBleedRight);
+          bleedRSp.position.set(W - 32, 0);
+          bleedRSp.width = 1432;
+          bleedRSp.height = H;
+          const idx = openSkySp ? skyLayer.getChildIndex(openSkySp) : 0;
+          skyLayer.addChildAt(bleedRSp, idx);
+        } else {
+          bleedRSp.texture = curBleedRight;
+        }
+      }
+      if (curBleedTop) {
+        if (!bleedTopSp) {
+          bleedTopSp = new Sprite(curBleedTop);
+          bleedTopSp.position.set(-1400, -720);
+          bleedTopSp.width = W + 2800;
+          bleedTopSp.height = 900;
+          skyLayer.addChild(bleedTopSp);
+        } else {
+          bleedTopSp.texture = curBleedTop;
+        }
+      }
+    }
+
+    function setBleedTextures(leftTex, rightTex, topTex) {
+      if (leftTex) curBleedLeft = leftTex;
+      if (rightTex) curBleedRight = rightTex;
+      if (topTex) curBleedTop = topTex;
+      if (openSkySp) syncSkyBleeds();
+    }
+
+    function attachHandSprites() {
+      if (handSp || !imgs || !imgs.hand || !meta) return;
+      const handRes = imgs.hand.naturalWidth / meta.nib.w;
+      const handTex = new Texture({ source: new ImageSource({ resource: imgs.hand, resolution: handRes }) });
+      const ax = meta.nib.x / meta.nib.w;
+      const ay = meta.nib.y / meta.nib.h;
+
+      handShadowSp = new Sprite(handTex);
+      handShadowSp.anchor.set(ax, ay);
+      handShadowSp.tint = 0x061018;
+      handShadowSp.alpha = 0;
+
+      handSp = new Sprite(handTex);
+      handSp.anchor.set(ax, ay);
+      handSp.alpha = 0;
+
+      handLayer.addChild(handShadowSp, handSp);
     }
 
     function buildFoldScene() {
       if (openSkySp || !imgs || !meta) return;
 
-      // 1. Unmoving sky layer (100% pixel-identical to spread's sky + ultra-wide bleed strips)
-      if (bleedLeftTex) {
-        const bL = new Sprite(bleedLeftTex);
-        bL.position.set(-1400, 0);
-        bL.width = 1432;
-        bL.height = H;
-        skyLayer.addChild(bL);
-      }
-      if (bleedRightTex) {
-        const bR = new Sprite(bleedRightTex);
-        bR.position.set(W - 32, 0);
-        bR.width = 1432;
-        bR.height = H;
-        skyLayer.addChild(bR);
-      }
+      // 1. Unmoving sky layer (100% pixel-identical to spread's sky + ultra-wide & top bleed strips)
       openSkySp = new Sprite(makeFeatheredOpenSkyTex(imgs.openSky));
       openSkySp.position.set(0, 0);
       skyLayer.addChild(openSkySp);
+      syncSkyBleeds();
 
       // 2. Book-free desk light + glass inkwell background (strictly ZERO book pixels!)
       closedDeskBgSp = new Sprite(makeFeatheredEdgeTex(imgs.closedDeskBg, W, H, 0.055, 0.075));
       closedDeskBgSp.position.set(0, 0);
       closedDeskBgSp.alpha = 0;
 
-      const [cx0, cy0, cx1] = meta.closedCutoutRect;
-      const hingeY = meta.closedHingeY;
+      const [cx0, cy0, cx1, cy1] = meta.closedCutoutRect;
       closedBookShadow = new MeshPlane({
-        texture: makeSoftShadowTex(cx1 - cx0, hingeY - cy0),
+        texture: makeSilhouetteShadowTex(imgs.closedCutout, cx1 - cx0, cy1 - cy0),
         verticesX: 10,
         verticesY: 10,
       });
@@ -585,22 +659,10 @@
 
       prepareCalligraphyCanvases();
 
-      // 5. Artist's right hand + goose-feather quill anchored at exact steel nib tip (nib.x, nib.y)
-      const handRes = imgs.hand.naturalWidth / meta.nib.w;
-      const handTex = new Texture({ source: new ImageSource({ resource: imgs.hand, resolution: handRes }) });
-      const ax = meta.nib.x / meta.nib.w;
-      const ay = meta.nib.y / meta.nib.h;
-
-      handShadowSp = new Sprite(handTex);
-      handShadowSp.anchor.set(ax, ay);
-      handShadowSp.tint = 0x061018;
-      handShadowSp.alpha = 0;
-
-      handSp = new Sprite(handTex);
-      handSp.anchor.set(ax, ay);
-      handSp.alpha = 0;
-
-      handLayer.addChild(handShadowSp, handSp);
+      // 5. Artist's right hand + goose-feather quill anchored at exact steel nib tip (attached lazily when hand loads)
+      if (imgs.hand) {
+        attachHandSprites();
+      }
 
       // Paint the Chubby Boys Studios logo onto the closed cover immediately so it is already visible as the book closes!
       renderInkCanvas(0);
@@ -692,10 +754,10 @@
           closedBookShadow,
           10,
           10,
-          cx0 - shadowPad + 14,
-          cy0 - shadowPad + 18,
+          cx0 - shadowPad + 10,
+          cy0 - shadowPad + 14,
           (cx1 - cx0) + shadowPad * 2,
-          (hingeY - cy0) + shadowPad * 2,
+          (cy1 - cy0) + shadowPad * 2,
           phi
         );
       }
@@ -704,10 +766,50 @@
       poseBottomHingeRect(inkMesh, 8, 8, px0, py0, px1 - px0, py1 - py0, phi);
     }
 
-    // Strict lazy-loading with hard 4000ms timeout and clean retry on failure
-    function preload(timeoutMs = LOAD_TIMEOUT_MS) {
-      if (assetsLoaded) return Promise.resolve(true);
-      if (assetsPromise) return assetsPromise;
+    function ensureHandAsset(timeoutMs = LOAD_TIMEOUT_MS) {
+      if (handLoaded) return Promise.resolve(true);
+      if (handPromise) return handPromise;
+      const suffix = getAssetTier() === 'full' ? '' : '-half';
+      const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const signal = ac ? ac.signal : null;
+      let timerId = null;
+      const foldBase = SHARED_BASE + 'studio-fold/';
+      const loadP = loadImgWithSignal(`${foldBase}painter-hand-quill${suffix}.webp`, signal);
+      const timeoutP = new Promise((_, reject) => {
+        timerId = setTimeout(() => {
+          if (ac) { try { ac.abort(); } catch {} }
+          reject(new Error('Fold hand asset timed out after ' + timeoutMs + 'ms'));
+        }, timeoutMs);
+      });
+      handPromise = Promise.race([loadP, timeoutP])
+        .then(hand => {
+          if (timerId) clearTimeout(timerId);
+          if (!imgs) imgs = {};
+          imgs.hand = hand;
+          handLoaded = true;
+          if (assetsLoaded) attachHandSprites();
+          return true;
+        })
+        .catch(err => {
+          if (timerId) clearTimeout(timerId);
+          handPromise = null;
+          console.warn('Fold hand asset unavailable:', err && err.message ? err.message : err);
+          return false;
+        });
+      return handPromise;
+    }
+
+    // Strict lazy-loading with hard timeout and clean retry on failure; omits painter-hand-quill when includeHand=false
+    function preload(timeoutMs = LOAD_TIMEOUT_MS, opts = {}) {
+      const includeHand = !opts || opts.includeHand !== false;
+      if (assetsLoaded) {
+        return includeHand ? ensureHandAsset(timeoutMs).then(() => true) : Promise.resolve(true);
+      }
+      if (assetsPromise) {
+        return includeHand
+          ? assetsPromise.then(ok => (ok ? ensureHandAsset(timeoutMs).then(() => true) : false))
+          : assetsPromise;
+      }
 
       const suffix = getAssetTier() === 'full' ? '' : '-half';
       const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -716,7 +818,7 @@
       let timerId = null;
 
       const foldBase = SHARED_BASE + 'studio-fold/';
-      const loadAll = Promise.all([
+      const loadCore = Promise.all([
         fetchJsonWithSignal(foldBase + 'fold-meta.json', signal),
         loadImgWithSignal(`${foldBase}open-sky${suffix}.webp`, signal),
         loadImgWithSignal(`${foldBase}open-book-left${suffix}.webp`, signal),
@@ -724,7 +826,6 @@
         loadImgWithSignal(`${foldBase}open-book-right-back${suffix}.webp`, signal),
         loadImgWithSignal(`${foldBase}closed-book-cutout${suffix}.webp`, signal),
         loadImgWithSignal(`${foldBase}closed-desk-bg${suffix}.webp`, signal),
-        loadImgWithSignal(`${foldBase}painter-hand-quill${suffix}.webp`, signal),
         loadImgWithSignal(`${foldBase}chubby-boys-logo${suffix}.webp`, signal),
         document.fonts ? document.fonts.load('italic 600 42px Book').catch(() => {}) : Promise.resolve(),
       ]);
@@ -738,12 +839,13 @@
         }, timeoutMs);
       });
 
-      assetsPromise = Promise.race([loadAll, timeoutP])
-        .then(([m, openSky, openLeft, openRight, openRightBack, closedCutout, closedDeskBg, hand, logo]) => {
+      assetsPromise = Promise.race([loadCore, timeoutP])
+        .then(([m, openSky, openLeft, openRight, openRightBack, closedCutout, closedDeskBg, logo]) => {
           if (timerId) clearTimeout(timerId);
           activeAbort = null;
           meta = m;
-          imgs = { openSky, openLeft, openRight, openRightBack, closedCutout, closedDeskBg, hand, logo };
+          const prevHand = imgs && imgs.hand ? imgs.hand : null;
+          imgs = { openSky, openLeft, openRight, openRightBack, closedCutout, closedDeskBg, hand: prevHand, logo };
           assetsLoaded = true;
           buildFoldScene();
           return true;
@@ -756,6 +858,10 @@
           return false;
         });
 
+      if (includeHand) {
+        const handP = ensureHandAsset(timeoutMs);
+        return assetsPromise.then(ok => (ok ? handP.then(() => true) : false));
+      }
       return assetsPromise;
     }
 
@@ -818,12 +924,36 @@
       }
     }
 
+    // Start directly in the closed collector's-book pose for the first-visit opening intro (no controls, no quill)
+    function startClosed() {
+      if (!assetsLoaded) return false;
+      buildFoldScene();
+      pendingFold = null;
+      phase = 'intro_closed';
+      sceneryOpening = 0;
+      foldShut = 1;
+      inkT = 1;
+      settleBounceT = 1;
+      restingTime = 0;
+      closeThudPlayed = true;
+      dipCuePlayed = true;
+      colophonSparksSpawned = true;
+      sparks.length = 0;
+      renderInkCanvas(1);
+      poseClosedBookTip(0);
+      controlsEl.hidden = true;
+      controlsEl.style.opacity = '0';
+      root.visible = true;
+      return true;
+    }
+
     // Start fold ONLY once assets are ready; on failure or 4s timeout, leave book open & usable and retry next click!
     function startFold(startOpening = 1) {
       if (phase !== 'open' && phase !== 'unfolding_scenery' && phase !== 'unfolding_cover') return;
       const clampedStart = clamp(Number.isFinite(startOpening) ? startOpening : 1, 0, 1);
 
       if (assetsLoaded) {
+        if (!handLoaded) ensureHandAsset(LOAD_TIMEOUT_MS);
         pendingFold = null;
         beginFoldNow(clampedStart);
         return;
@@ -831,7 +961,7 @@
 
       const myGen = ++loadGen;
       pendingFold = { gen: myGen, startOpening: clampedStart };
-      preload(LOAD_TIMEOUT_MS).then(ok => {
+      preload(LOAD_TIMEOUT_MS, { includeHand: true }).then(ok => {
         if (!pendingFold || pendingFold.gen !== myGen) return;
         const fromOpening = pendingFold.startOpening;
         pendingFold = null;
@@ -849,7 +979,7 @@
       });
     }
 
-    function startUnfold() {
+    function startUnfold(opts = {}) {
       // Cancel any in-flight pending load
       if (pendingFold) {
         loadGen++;
@@ -859,7 +989,7 @@
       if (phase === 'open' || phase === 'unfolding_cover' || phase === 'unfolding_scenery') return;
       controlsEl.hidden = true;
       controlsEl.style.opacity = '0';
-      foldAudio.playBookOpenSwell();
+      if (!opts || !opts.silent) foldAudio.playBookOpenSwell();
 
       if (reduced) {
         resetToOpenClean();
@@ -871,6 +1001,15 @@
         return;
       }
       phase = 'unfolding_cover';
+    }
+
+    function skipToOpen() {
+      if (pendingFold) {
+        loadGen++;
+        pendingFold = null;
+      }
+      resetToOpenClean();
+      if (onUnfolded) onUnfolded();
     }
 
     function cancelOrUnfold() {
@@ -1172,6 +1311,7 @@
 
     function hidesOpenScene() {
       return assetsLoaded && (
+        phase === 'intro_closed' ||
         phase === 'folding_cover' ||
         phase === 'painting' ||
         phase === 'closed_idle' ||
@@ -1187,7 +1327,10 @@
       }
 
       // Advance state machine cleanly
-      if (phase === 'folding_scenery') {
+      if (phase === 'intro_closed') {
+        settleBounceT = 1;
+        restingTime += dt;
+      } else if (phase === 'folding_scenery') {
         sceneryOpening = Math.max(0, sceneryOpening - dt * 1.85);
         if (sceneryOpening <= 0) {
           sceneryOpening = 0;
@@ -1225,14 +1368,14 @@
         settleBounceT = 1;
         restingTime += dt;
       } else if (phase === 'unfolding_cover') {
-        foldShut = Math.max(0, foldShut - dt / 0.80);
+        foldShut = Math.max(0, foldShut - dt / 1.02);
         if (foldShut <= 0) {
           foldShut = 0;
           phase = 'unfolding_scenery';
           if (bookAudio) bookAudio.playPaperRustle(0.65);
         }
       } else if (phase === 'unfolding_scenery') {
-        sceneryOpening = Math.min(1, sceneryOpening + dt * 1.25);
+        sceneryOpening = Math.min(1, sceneryOpening + dt / 0.72);
         if (sceneryOpening >= 1) {
           resetToOpenClean();
           if (onUnfolded) onUnfolded();
@@ -1248,6 +1391,7 @@
       }
 
       updateBackdrop(viewW, viewH);
+      if (bleedTopSp) bleedTopSp.visible = portrait;
 
       // Camera transform:
       // - On desktop during Phase 1 (foldShut 0..0.50), world matches open-book transform 1:1 so the sky NEVER moves!
@@ -1280,8 +1424,10 @@
       world.scale.set(mix(openScale, closedScale, camT) * bounceMul);
 
       // Strict, non-overlapping opaque two-stage 3D fold (ZERO double books, ZERO see-through books!)
+      // Eased to slow the tip and cover turn while passing rapidly through the thin edge-on strip at foldShut=0.50.
       if (foldShut < 0.50) {
-        const p1 = easeInOutCubic(foldShut / 0.50);
+        const v = clamp(foldShut / 0.50); // 1 = closed on left (right off thin strip), 0 = flat open
+        const p1 = Math.pow(v, 1.85);
         openFoldLayer.visible = true;
         openFoldLayer.alpha = 1;
         poseOpenBookFold(p1);
@@ -1295,15 +1441,15 @@
         handLayer.visible = false;
         inkFxLayer.visible = false;
       } else {
-        const p2 = easeOutCubic((foldShut - 0.50) / 0.50);
-        const phi = (1 - p2) * 1.40; // ~80.2 deg thin side-view -> 0 deg flat facing viewer!
+        const u = clamp((foldShut - 0.50) / 0.50); // 1 = upright closed book, 0 = thin edge-on strip
+        const phi = Math.pow(1 - u, 2.2) * 1.40; // Slow graceful tip start, rapid pass through 80 deg edge-on strip!
 
         openFoldLayer.visible = false;
         closedBookGroup.visible = true;
         closedBookGroup.alpha = 1; // ALWAYS 100% opaque!
 
-        // Desk light & glass inkwell fade in ONLY behind and beside the tipping closed book!
-        const deskAlpha = ease((foldShut - 0.50) / 0.45);
+        // Desk light & glass inkwell fade in/out cleanly ONLY behind and beside the tipping closed book!
+        const deskAlpha = ease(u / 0.85);
         if (closedDeskBgSp) closedDeskBgSp.alpha = deskAlpha;
         if (closedBookShadow) {
           closedBookShadow.visible = deskAlpha > 0.01;
@@ -1317,7 +1463,7 @@
       }
 
       // Live ink-painter calligraphy & artist's hand choreography
-      if (phase === 'painting' || phase === 'closed_idle') {
+      if (phase === 'painting' || phase === 'closed_idle' || phase === 'intro_closed') {
         renderInkCanvas(inkT);
         inkFxLayer.visible = true;
 
@@ -1427,8 +1573,11 @@
 
     return {
       preload,
+      setBleedTextures,
+      startClosed,
       startFold,
       startUnfold,
+      skipToOpen,
       cancelOrUnfold,
       replayInk,
       update,
@@ -1445,6 +1594,7 @@
         inkT: Number(inkT.toFixed(3)),
         sceneryOpening: Number(sceneryOpening.toFixed(3)),
         assetsLoaded,
+        handLoaded,
         hidesOpenScene: hidesOpenScene(),
         tagline: 'Inner worlds, brought to life.',
       }),

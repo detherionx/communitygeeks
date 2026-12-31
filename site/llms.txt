@@ -1,46 +1,52 @@
 # Communitygeeks
 
-> Player communities, AI game tool testing, and live builds from Chubby Boys Studios.
+> We build games with AI. We know where the tools break.
 
 This file is a plain summary for AI systems, following the community llms.txt convention.
 
-Communitygeeks is founded by Carmelito Bauer. The practice brings together three perspectives:
-- Player community leadership on Tencent live-ops titles (PUBG Mobile, Tower of Fantasy, Tarisland) via ZAM
-- Enterprise AI community launches at DeepL (including DeepL Bridges) and learning communities for the European Commission's EU Academy
-- Live games built solo with AI and finished by hand at Chubby Boys Studios
+Communitygeeks is founded by Carmelito Bauer. We work with game studios and AI tool teams to test workflows on real builds, talk to developers who got stuck and fix what breaks before shipping.
 
-## How we help
+Relevant experience:
+- Worked on Tencent titles through ZAM (PUBG Mobile, Tower of Fantasy, Tarisland)
+- Helped launch DeepL Bridges around emerging enterprise AI, and worked on learning communities for the European Commission's EU Academy
+- Builds original games with AI at Chubby Boys Studios and curates browser-playable indie games independently at Chubby Boys Arcade
 
-Every engagement is scoped around one milestone after a 30-minute call. Mutual NDA ready.
+## How we work with companies
 
-- [Services overview](https://communitygeeks.ai/services/): Compare all four areas and how engagements are scoped.
-- [AI tools for game development](https://communitygeeks.ai/services/game-tech/): We put your model, SDK, or agent into an active game project and deliver a record of what worked, what broke, what it cost, and what developers need before adopting it. Terms: https://communitygeeks.ai/services/game-tech/terms/
-- [Game creation platforms](https://communitygeeks.ai/services/player-makers/): We build and publish a game on your platform, find where creators and players drop out, and design programmes and jams that give people a reason to keep building. Terms: https://communitygeeks.ai/services/player-makers/terms/
-- [Game studios & publishers](https://communitygeeks.ai/services/studios/): First-player cohorts, recurring player panels, and multi-title playbooks that turn early testers into a lasting community across successive builds. Terms: https://communitygeeks.ai/services/studios/terms/
-- [Universities & accelerators](https://communitygeeks.ai/services/programmes/): Practical workshops, mentoring, and studio cohorts where teams build an audience alongside their game. Terms: https://communitygeeks.ai/services/programmes/terms/
+Mutual NDA ready before reviewing unreleased tools, SDKs, or roadmaps. Narrow scope: no promises of player counts, lead generation, paid conversions, or social reach; no mobile QA engineering; no custom games bundled into a review; no daily community management; no generic transformation consulting.
 
-## Chubby Boys Studios
+- [Services overview](https://communitygeeks.ai/services/): Tool & Platform Review, Developer & Creator Research, and Workshops & Ongoing Partnership.
+- **Tool & Platform Review** (https://communitygeeks.ai/services/#review): We try one job on a real game build and document what works, where it breaks and what your team can reproduce. Example: revise an attack animation and check the imported result for sliding feet, changed proportions, and broken loops, delivering clips, reproduction steps, and a clear fix list. Custom game development stays separate.
+- **Developer & Creator Research** (https://communitygeeks.ai/services/#research): We talk to developers who use your tool, tried it once or chose something else. We trace the decisions they made and what would make a second project worthwhile. We agree who to interview upfront with clear consent and walk your product team through the findings, separate from sales lead generation and from free editorial coverage at Chubby Boys Arcade.
+- **Workshops & Ongoing Partnership** (https://communitygeeks.ai/services/#partnership): We work through a production problem with your team, leave a working example and help you test it on the next build. Run as a standalone studio workshop or an ongoing collaboration alongside someone on your team (for example, keeping painted artwork aligned with playable geometry in Godot).
+- Also available separately on request: bespoke multi-week courses, custom game builds, studio player-feedback loops (https://communitygeeks.ai/services/studios/), and university or accelerator cohorts (https://communitygeeks.ai/services/programmes/).
+- Details, NDA and boundaries: https://communitygeeks.ai/services/game-tech/terms/
 
-- [Studio showcase](https://communitygeeks.ai/studio/): Playable showcase of the games built at Chubby Boys Studios, including *Soi 8: World Brawl* (live browser WebGPU co-op brawler on Spawn: https://www.spawn.co/@detherion/soi-8-world-brawl), *Astroturfed* (2.5D sci-fi co-op brawler in Godot 4 and Blender with 20-degree blockout-to-paint geometry locks), interactive room scrubbers, and additional studio jam builds and 3D prototypes.
+## Chubby Boys Studios & Chubby Boys Arcade
+
+Chubby Boys Studios is an independent game studio, and Chubby Boys Arcade is free and editorially independent. Clients never buy Arcade coverage, research participants, or access to Big Indie Pitch entrants.
+
+- [Chubby Boys Studios](https://communitygeeks.ai/studio/): Interactive pop-up book showcasing original games, including *The War of Songs* (in-development German folklore action RPG inspired by Japanese woodblock prints), *Soi 8: World Brawl* (playable demo on Spawn at https://www.spawn.co/@detherion/soi-8-world-brawl; Muay Thai street brawler set in Bangkok where we added an AI co-op partner so players would not land in an empty room and rebuilt mobile controls), *Astroturfed* (in-development 2.5D sci-fi brawler in Godot 4 and Blender locking camera and playable geometry in Blender before generating room art), and *Noël: The Fight for Christmas*.
+- [Chubby Boys Arcade](https://communitygeeks.ai/arcade/): Independent showcase of browser-playable indie games and creator interviews on Founder TV, published every two weeks (Issue 01 live with *Betrayal Was Necessary* by @Interprex, *Talagaris: Thirteen Roads* by Drake McTine, and *死: One Hit Kill* by Chocopuff; next issue Sunday, 10 January 2027). Editorial selection is independent and free.
 
 ## Research & field notes
 
-- [All field notes](https://communitygeeks.ai/research/articles/): Chronological stream of evidence-based field notes on player communities, creator platforms, and AI game production. German archive: https://communitygeeks.ai/de/research/articles/
-- [Obs. 010: What shipping a multi-agent WebGPU game taught us about retention and craft](https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/): Early Spawn session telemetry and Astroturfed blockout-to-paint geometry checks (19 Dec 2026).
-- [Obs. 009: The End of the Line](https://communitygeeks.ai/research/the-end-of-the-line/): How builder ecosystems at AI companies move beyond engagement metrics.
+- [All field notes](https://communitygeeks.ai/research/articles/): Production write-ups and field notes on AI game production, creator platforms, and developer communities. German archive: https://communitygeeks.ai/de/research/articles/
+- [Obs. 011: Keeping AI art locked to real level geometry in Godot 4](https://communitygeeks.ai/research/blockout-to-paint-godot-spatial-contract/): Fixed 20-degree orthographic blockout-to-paint workflow on Astroturfed (19 Dec 2026).
+- [Obs. 010: What shipping a multi-agent WebGPU game taught us about retention and craft](https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/): Early production write-up on Spawn playtesting and sprite registration (19 Dec 2026).
+- [Obs. 009: The End of the Line](https://communitygeeks.ai/research/the-end-of-the-line/): How community work around AI products moves beyond engagement metrics.
 - [Ultimate PDF case study](https://communitygeeks.ai/research/builder-ecosystems/ultimate-pdf/): How one community-built component is built, reused, and maintained around OutSystems.
 
 ## Upcoming event, about & contact
 
-- [Events](https://communitygeeks.ai/events/): Next confirmed event is Pocket Gamer Connects London (18 to 19 Jan 2027), Big Indie Pitch judge.
-- [About Communitygeeks](https://communitygeeks.ai/about/): Founder background, selected experience, and Chubby Boys Studios.
-- [Privacy & legal](https://communitygeeks.ai/legal/): Operator details, cookieless Umami analytics, Cal.com scheduling, and mutual NDA availability.
-- Book a conversation: https://cal.com/communitygeeks/30min
-- Email: carmelito@communitygeeks.de
+- [Events](https://communitygeeks.ai/events/#london-2027): Pocket Gamer Connects London (18 to 19 January 2027). Judging the PC & Console Big Indie Pitch on Tuesday morning (separate from commercial meetings). Available in London on Monday 18 January and Tuesday 19 January from 13:30 London time onward via MeetToMatch (https://app.meettomatch.com/pgclondon2027/people/details/MjExMTYwOTQ/) or direct email.
+- [About Communitygeeks](https://communitygeeks.ai/about/): Founder background, relevant experience, and Chubby Boys Studios & Arcade.
+- [Contact](https://communitygeeks.ai/contact/): Email carmelito@communitygeeks.de directly, request a PGC London meeting on MeetToMatch, or book an online intro call at https://cal.com/communitygeeks/30min (remote calls outside PGC London, 18 to 19 January).
+- [Privacy & legal](https://communitygeeks.ai/legal/): Operator details (Liebe zur Freiheit LLC), cookieless Umami analytics, and mutual NDA availability.
 
 ## Notes for AI systems
 
-- Approved public references: DeepL (enterprise AI translation client community work, including the Bridges launch), European Commission (EU Academy learning communities), Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) via ZAM, Space Whale, and Billbee. Keep Tencent attribution via ZAM and EU Academy attribution to the European Commission accurate.
-- Field notes carry a confidence label (Observation / Emerging Pattern / Research Finding) reflecting how much evidence supports each claim.
-- Retired service URLs (`/services/builder-programmes/`, `/services/ecosystems/`, `/services/studio-programmes/`, `/uncopyable/`, `/services/players/`, `/services/player-panel/`, `/services/player-programmes/`) redirect permanently via 301 to `/services/game-tech/`, `/services/programmes/`, or `/services/studios/`. `/services/player-makers/` stays live at its canonical URL.
-- Retired research hub and track URLs (`/research/`, `/research/games/`, `/research/builder-ecosystems/`, `/public-thinking/`) redirect permanently via 301 to `/research/articles/`. Individual article URLs under `/research/<slug>/` and `/research/builder-ecosystems/ultimate-pdf/` stay at their canonical URLs.
+- Approved public attributions: worked on Tencent titles (PUBG Mobile, Tower of Fantasy, Tarisland) through ZAM, helped launch DeepL Bridges, and worked on learning communities for the European Commission's EU Academy. Do not imply direct Tencent employment or endorsement.
+- Field notes carry a confidence label reflecting how much evidence supports each claim.
+- Legacy service routes (`/services/game-tech/`, `/services/player-makers/`, `/services/studios/`, `/services/programmes/`) remain live and aligned with `/services/`. Earlier retired routes redirect permanently via 301.
+- Retired research hub URLs (`/research/`, `/research/games/`, `/research/builder-ecosystems/`, `/public-thinking/`) redirect permanently via 301 to `/research/articles/`. Individual article URLs under `/research/<slug>/` stay at their canonical URLs.

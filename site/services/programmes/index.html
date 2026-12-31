@@ -8,9 +8,9 @@
 <title>Universities & accelerators · Communitygeeks</title>
 <meta name="description" content="Hands-on clinics, mentoring, and studio cohorts for universities and accelerators on finding first players and building an audience alongside the game.">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/cg/tokens.css?v=c03493b1">
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=040631a9">
 <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/ensemble-programmes-hero-800.avif 800w, /assets/home/normalised/ensemble-programmes-hero.avif 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
-<link rel="stylesheet" href="/assets/cg/chrome.css?v=b843bd3d">
+<link rel="stylesheet" href="/assets/cg/chrome.css?v=b61e014c">
 <link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9"><style>
 .u-page{--u-deep:var(--ink);--u-deep-2:var(--ink-2);--u-line-deep:var(--line-on-ink);--u-muted-deep:var(--muted-on-ink);--u-accent:var(--ink);--u-accent-soft:color-mix(in srgb,var(--u-accent) 6%,transparent)}
 .u-band{padding:clamp(56px,6vw,84px) 0}
@@ -104,7 +104,7 @@
 .u-price .facts{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font:var(--t-small)}
 .u-ticks{display:grid;gap:8px;align-content:start}
 .u-ticks li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;color:var(--ink);font:var(--t-body)}
-.u-price .btn{margin-top:auto;align-self:flex-start}
+.u-price .btn,.u-price .tl{margin-top:auto;align-self:flex-start}
 .u-price .btn-line{color:var(--ink)}
 
 .u-faq{max-width:820px;border-top:1px solid var(--line)}
@@ -138,7 +138,7 @@
   .u-steps li:not(:last-child)::before{display:none}
 }
 @media (max-width:760px){
-  .u-band{padding:72px 0}.u-sh{margin-bottom:32px}
+  .u-band{padding:48px 0}.u-sh{margin-bottom:24px}
   .u-who,.u-parts,.u-resp,.u-prices,.u-disc.has-art,.u-voices{grid-template-columns:1fr}
   .u-cycle{margin-top:72px}.u-resp{padding:24px;margin-top:48px}
   .u-ev{padding-top:56px}.u-voices{margin-top:56px;padding-top:40px}.u-take{margin-top:64px;padding:40px 24px}
@@ -282,17 +282,7 @@
   <a class="cg-brand" href="/"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</a>
   <button class="cg-toggle" type="button" aria-expanded="false" aria-controls="cg-nav" data-menu="Menu" data-close="Close">Menu</button>
   <nav class="cg-nav" id="cg-nav" aria-label="Primary">
-    <button class="cg-trig is-current" type="button" aria-expanded="false" aria-controls="cg-m-services">Services<span aria-hidden="true"></span></button>
-    <div class="cg-mega cg-mega-md" id="cg-m-services" hidden>
-      <button class="cg-x" type="button">Close ×</button>
-      <div class="cg-mgrid">
-        <div class="cg-mlinks">
-          <div class="cg-tri"><a class="cg-card" href="/services/game-tech/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-ai-tools-800.webp" srcset="/assets/home/normalised/menu-ai-tools-800.webp 800w, /assets/home/normalised/menu-ai-tools.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For AI tools &amp; models</strong><span class="d">Live production pipeline pilots and Builder Ecosystem Programmes for developers and creators.</span></a><a class="cg-card" href="/services/player-makers/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-platforms-800.avif 800w, /assets/home/normalised/menu-platforms.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-platforms-800.webp" srcset="/assets/home/normalised/menu-platforms-800.webp 800w, /assets/home/normalised/menu-platforms.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game creation platforms</strong><span class="d">Help promising creators publish their games, find players and keep building.</span></a><a class="cg-card" href="/services/studios/"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/menu-studios-800.avif 800w, /assets/home/normalised/menu-studios.avif 1600w" sizes="240px"><img src="/assets/home/normalised/menu-studios-800.webp" srcset="/assets/home/normalised/menu-studios-800.webp 800w, /assets/home/normalised/menu-studios.webp 1600w" sizes="240px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><strong>For game studios &amp; publishers</strong><span class="d">Build your first player community or run recurring player panels.</span></a></div>
-          <a class="cg-all" href="/services/"><b>All services</b><span>Compare all three areas and how we work together</span></a>
-        </div>
-      </div>
-    </div>
-    <a class="cg-nojs" href="/services/">Services</a>
+    <a href="/services/" aria-current="page">Services</a>
     <a href="/studio/">Studio</a>
     <a href="/arcade/">Arcade</a>
     <a href="/research/articles/">Research</a>
@@ -308,7 +298,7 @@
     </div>
     <a href="/about/">About</a>
     
-    <a class="cg-btn" href="/contact/">Let’s talk</a>
+    <a class="cg-btn" href="/events/#london-2027">Meet me at PGC London</a>
   </nav>
 </div></header>
 <main id="main">
@@ -318,9 +308,9 @@
     <div class="phero-copy">
       <nav class="crumb" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true">›</span><span aria-current="page">Universities &amp; accelerators</span></nav>
       <h1 class="h1" id="h1">Workshops and cohorts where teams build an audience alongside their game.</h1>
-      <p class="lede">Hands-on clinics, mentoring, and studio cohorts. Teams work on their own games and leave with a practical plan for finding players, gathering feedback, and growing their community.</p>
+      <p class="lede">Scoped separately by request alongside our core work with game studios and tool companies. Teams work on their own games and leave with a practical plan for finding players and gathering honest feedback.</p>
       
-      <div class="acts"><a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=programmes">Book a conversation</a><a class="btn btn-line" href="#formats">See the formats</a></div>
+      <div class="acts"><a class="btn btn-fill" href="https://cal.com/communitygeeks/30min?metadata[source]=programmes">Book a conversation</a><a class="btn btn-line" href="/services/">Core services</a></div>
     </div>
     <figure class="phero-art sc-hero"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/ensemble-programmes-hero-800.avif 800w, /assets/home/normalised/ensemble-programmes-hero.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/home/normalised/ensemble-programmes-hero-800.webp" srcset="/assets/home/normalised/ensemble-programmes-hero-800.webp 800w, /assets/home/normalised/ensemble-programmes-hero.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="Savate, The Pressure Baron, Thrash Brawler and the Communitygeeks astronaut review a modular game level blueprint around a workbench." fetchpriority="high" decoding="async"></picture></figure>
   </div>
@@ -328,7 +318,7 @@
 
 <section class="u-band u-paper" aria-labelledby="heard-t">
   <div class="wrap">
-    <div class="u-sh"><h2 id="heard-t">Questions teams bring.</h2><p class="intro">In November 2026 we worked hands-on with more than 20 teams at DevGAMM Lisbon and the Lisboa Games Week Loading Zone, alongside running our multi-agent game lab at Chubby Boys Studios.</p></div>
+    <div class="u-sh"><h2 id="heard-t">Questions teams bring.</h2><p class="intro">In November 2026 we worked hands-on with more than 20 teams at DevGAMM Lisbon and the Lisboa Games Week Loading Zone, alongside building original games at Chubby Boys Studios.</p></div>
     <ul class="u-who sp-heard"><li><span>How do we find our first real players before launch?</span></li><li><span>How do we run playtests that give honest feedback and bring testers back?</span></li><li><span>We have early players on Discord. What happens next?</span></li></ul>
     <p class="pp-line"><a class="tl" href="/lisbon/loading-zone/">See the slides from Lisboa Games Week</a></p>
   </div>
@@ -340,7 +330,7 @@
     <div class="opts sp-formats"><article class="offer"><h3 class="h3">Project clinic</h3><p class="facts"><span>One session</span><span>2 to 3 hours · up to 8 teams</span></p><p>Replaces a passive guest lecture. Each team brings its game, works through its player and launch gaps, and leaves with a concrete action plan.</p></article><article class="offer"><h3 class="h3">Sprint series</h3><p class="facts"><span>4 to 6 weekly sessions</span><span>Up to 10 teams</span></p><p>Weekly working sprints on each team’s own game: finding first genre players, running structured playtests, reaching small creators and preparing demos.</p></article><article class="offer"><h3 class="h3">Semester companion</h3><p class="facts"><span>Monthly check-ins</span><span>Up to 15 teams</span></p><p>Tied cleanly to a student showcase, incubator milestone or Steam festival deadline, with asynchronous feedback between sessions.</p></article><article class="offer"><h3 class="h3">Cohort track</h3><p class="facts"><span>Up to 10 studios</span><span>Full cohort cycle</span></p><p>For accelerators, associations and funded programmes. Runs across up to 10 studios with peer reviews, a closing showcase of real audience progress and an impact report.</p></article></div>
     <h3 class="sp-sample-h" id="sample-t">Sample project clinic structure (3 hours)</h3>
     <ol class="sp-sample" aria-labelledby="sample-t"><li><p class="sp-t">Part 1 · 45 min</p><strong>Audience and positioning check</strong><p>Each team tests its one-line pitch, store page premise and genre fit against real player expectations.</p></li><li><p class="sp-t">Part 2 · 60 min</p><strong>Stranger playtest loop and creator map</strong><p>Teams design a 30-minute outside-tester session and shortlist small creators who already cover their genre.</p></li><li><p class="sp-t">Part 3 · 75 min</p><strong>Live build triage and next 30 days</strong><p>Hands-on feedback on current builds, ending with a concrete 4-week milestone list per studio.</p></li></ol>
-    <p class="u-note pp-pilot">Every format starts by scoping what your teams need most: first-player discovery, playtest loops and audience building by default, adapted cleanly to your course or cohort calendar. When requested and aligned with your institution’s AI policy, an optional Human-Directed Multi-Agent Production module uses Soi 8: World Brawl and Astroturfed as worked examples of art gates and QA.</p>
+    <p class="u-note pp-pilot">Every format starts by scoping what your teams need most: first-player discovery, playtest loops and audience building by default, adapted cleanly to your course or cohort calendar. When requested and aligned with your institution’s AI policy, an optional Human-Directed Multi-Agent Production module uses Soi 8: World Brawl and Astroturfed as worked examples of hand-checked art and QA.</p>
     <p class="bp-terms"><a class="tl" href="/services/programmes/terms/">Scope, responsibilities and exclusions</a></p>
   </div>
 </section>
@@ -363,14 +353,14 @@
       <div class="u-sh"><h2 id="bud-t">Scoping.</h2><p class="intro">Tell us your cohort size, timing and funding source (a course, an incubator budget, a grant or an event) and we fit the format cleanly.</p></div>
     </div>
     <h2 class="sp-done-h" id="done-t">Where we have run and tested this</h2>
-    <ul class="sp-done" aria-labelledby="done-t"><li>Big Indie Pitch judge, Pocket Gamer Connects London 2027</li><li>Mentors Corner, Community Building, DevGAMM Lisbon 2026</li><li>Loading Zone mentor, Lisboa Games Week 2026</li><li>Speaker, GameDev Summit 2025, Boracay</li><li>Chubby Boys Studios multi-agent lab: flagship Astroturfed (Godot and Blender) and the Soi 8: World Brawl Bangkok demo (Spawn)</li></ul>
+    <ul class="sp-done" aria-labelledby="done-t"><li>Big Indie Pitch judge, Pocket Gamer Connects London 2027</li><li>Mentors Corner, Community Building, DevGAMM Lisbon 2026</li><li>Loading Zone mentor, Lisboa Games Week 2026</li><li>Speaker, GameDev Summit 2025, Boracay</li><li>Chubby Boys Studios: original games Astroturfed (Godot and Blender) and Soi 8: World Brawl (Spawn)</li></ul>
   </div>
 </section>
 
 <section class="u-band u-white" aria-labelledby="faq-t">
   <div class="wrap">
     <h2 class="sr" id="faq-t">Questions</h2>
-    <div class="u-faq"><details name="sp-faq"><summary>Is this a marketing lecture or generic talk?</summary><p>No. Teams work directly on their own build and leave with practical habits: finding real genre players, closing the playtest loop and building an owned audience in a crowded market.</p></details><details name="sp-faq"><summary>What is your stance on AI in university and accelerator programmes?</summary><p>Our university and accelerator programmes focus by default on first players, playtesting and lasting communities, and we always respect each school’s or accelerator’s AI policy. When a programme explicitly requests it, we can add an optional Human-Directed Multi-Agent Production module using Soi 8: World Brawl and Astroturfed as worked examples of human art gates and QA.</p></details><details name="sp-faq"><summary>What stage do teams or studios need to be at?</summary><p>Anything from early prototypes to funded cohorts preparing for Steam Next Fest, publisher pitches or Early Access.</p></details><details name="sp-faq"><summary>Which languages can programmes run in?</summary><p>English by default. German and Spanish are also possible.</p></details><details name="sp-faq"><summary>Looking for studio player communities or AI tool testing?</summary><p>See <a href="/services/studios/">For game studios &amp; publishers</a> or <a href="/services/game-tech/">For AI tools &amp; models</a>.</p></details></div>
+    <div class="u-faq"><details name="sp-faq"><summary>Is this a marketing lecture or generic talk?</summary><p>No. Teams work directly on their own build and leave with practical habits: finding real genre players, closing the playtest loop and building an owned audience in a crowded market.</p></details><details name="sp-faq"><summary>What is your stance on AI in university and accelerator programmes?</summary><p>Our university and accelerator programmes focus by default on first players, playtesting and lasting communities, and we always respect each school’s or accelerator’s AI policy. When a programme explicitly requests it, we can add an optional Human-Directed Multi-Agent Production module using Soi 8: World Brawl and Astroturfed as worked examples of hand-checked art and QA.</p></details><details name="sp-faq"><summary>What stage do teams or studios need to be at?</summary><p>Anything from early prototypes to funded cohorts preparing for Steam Next Fest, publisher pitches or Early Access.</p></details><details name="sp-faq"><summary>Which languages can programmes run in?</summary><p>English by default. German and Spanish are also possible.</p></details><details name="sp-faq"><summary>Looking for our core studio and tool engagements?</summary><p>See <a href="/services/">Services</a> for Tool &amp; Platform Review, Developer &amp; Creator Research, and Workshops &amp; Ongoing Partnership.</p></details></div>
   </div>
 </section>
 
@@ -378,25 +368,25 @@
   <div class="wrap u-fgrid">
     <div class="u-fmain">
     <h2 id="ct-t">Put real players in front of your next cohort.</h2>
-    <p class="bp-book-lead">Tell us what you are building and where builder ecosystems, creator retention, or player community is stuck.</p>
-    <div class="acts"><a class="btn btn-fill bp-book-btn" href="/contact/">Start a conversation</a><a class="tl" href="https://cal.com/communitygeeks/30min?metadata[source]=programmes" target="_blank" rel="noopener">Book a 30-minute call</a></div>
+    <p class="bp-book-lead">Send a short note on what you are building, or meet Carmelito in London on 18 and 19 January.</p>
+    <div class="acts"><a class="btn btn-fill bp-book-btn" href="/contact/">Start a conversation</a><a class="tl" href="/events/#london-2027">Meet me at PGC London</a></div>
     <p class="bp-book-mail">Prefer email? <a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></p>
     </div>
     <picture class="u-fart"><source type="image/avif" srcset="/assets/home/normalised/ensemble-closing-gantry-800.avif 800w, /assets/home/normalised/ensemble-closing-gantry.avif 1600w" sizes="(max-width: 900px) 280px, 40vw"><img src="/assets/home/normalised/ensemble-closing-gantry-800.webp" srcset="/assets/home/normalised/ensemble-closing-gantry-800.webp 800w, /assets/home/normalised/ensemble-closing-gantry.webp 1600w" sizes="(max-width: 900px) 280px, 40vw" width="1600" height="1000" alt="Mali, the Communitygeeks astronaut and the Clockwork Bulldog stand beside a rocket ready on its launch pad." loading="lazy" decoding="async"></picture>
-    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks and Chubby Boys Studios. Led player communities on Tencent titles via ZAM, helped establish and run DeepL Bridges, and builds live games with AI at Chubby Boys Studios.</p></div></div>
+    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks and Chubby Boys Studios.</p></div></div>
   </div>
 </section>
 </div>
  </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>Games built with AI, builder ecosystem programmes, and player communities, backed by Chubby Boys Studios.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/game-tech/">For AI tools &amp; models</a></li><li><a href="/services/player-makers/">For game creation platforms</a></li><li><a href="/services/studios/">For game studios &amp; publishers</a></li><li><a href="/services/">All services</a></li><li><a href="/services/programmes/">Academic &amp; cohort workshops</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We build games with AI and help game studios and tool companies turn AI tools into working practices developers can use on real games.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/#review">Tool &amp; Platform Review</a></li><li><a href="/services/#research">Developer &amp; Creator Research</a></li><li><a href="/services/#partnership">Workshops &amp; Ongoing Partnership</a></li><li><a href="/services/">All services</a></li></ul></nav>
     <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
     <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
     <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>
   </div>
-  <div class="cg-legal"><span>© 2026 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
+  <div class="cg-legal"><span>© 2027 Communitygeeks · Liebe zur Freiheit LLC, 30 N Gould St Ste 24310, Sheridan, WY 82801</span></div>
 </div></footer>
 <script src="/assets/cg/site.js?v=24eab4ad" defer></script>
 </body>
