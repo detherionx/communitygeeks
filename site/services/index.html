@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/services/">
-<title>Services · Tool reviews, developer research & workshops · Communitygeeks</title>
-<meta name="description" content="Tool & Platform Review, Developer & Creator Research, and Workshops & Ongoing Partnership helping game studios and tool companies fix AI workflows on real builds.">
+<title>Services · Community, research & AI game workshops · Communitygeeks</title>
+<meta name="description" content="We build games and know the people building them. Community and partnerships, developer research, and AI game development workshops from Carmelito Bauer.">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/cg/tokens.css?v=040631a9">
-<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=1a00e71c">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/home/normalised/devgamm-mentors-corner-800.avif 800w, /assets/home/normalised/devgamm-mentors-corner-1280.avif 1280w" imagesizes="(max-width: 920px) 100vw, 560px">
 <link rel="stylesheet" href="/assets/cg/chrome.css?v=b61e014c">
 <link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9"><style>
 .u-page{--u-deep:var(--ink);--u-deep-2:var(--ink-2);--u-line-deep:var(--line-on-ink);--u-muted-deep:var(--muted-on-ink);--u-accent:var(--ink);--u-accent-soft:color-mix(in srgb,var(--u-accent) 6%,transparent)}
@@ -150,76 +150,462 @@
   .u-parts .u-ic{width:64px;height:64px;margin:-4px -4px 0 0}
 }
 
-.bp-parts li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
-.bp-parts .sit{grid-area:auto;color:var(--muted);font:var(--t-small)}
-.bp-parts h3{grid-area:auto;align-self:start}
-.bp-parts li>p:not(.sit){grid-column:1/-1}
-.bp-steps{--art:150px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
-.bp-steps li{grid-template-rows:var(--art) var(--mk) auto auto auto}
-.bp-steps li:not(:last-child)::after{top:calc(var(--art) + 12px + var(--mk) / 2);right:calc(10px - var(--gap))}
-.bp-steps li:not(:last-child)::before{top:calc(var(--art) + 12px + var(--mk) / 2 - 3px)}
-.bp-steps .art{width:100%;height:var(--art)}
-.bp-steps .art img{display:block;width:100%;height:100%;object-fit:contain}
-.bp-steps h3{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-out{color:var(--ink);font:var(--t-body);font-weight:var(--w-bold)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
-#options .opts .offer{display:flex;flex-direction:column;gap:14px}
-#options .opts .offer .btn{margin-top:auto;align-self:flex-start}
-.bp-marks{color:var(--ink);font:var(--t-small);font-weight:var(--w-bold)}
-.gate{display:grid;gap:4px;padding:12px 0 0;border-top:1px solid var(--line);color:var(--muted);font:var(--t-body)}
-.gate b{color:var(--ink)}
-.offer .note{padding:12px 0 0;border-top:1px solid var(--line);background:none;border-radius:0;color:var(--muted);font:var(--t-small)}
-.offer .btn-line{color:var(--ink)}
-#options .u-resp,#formats .u-resp{background:var(--surface)}
-.bp-terms{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:20px;max-width:60ch;color:var(--muted);font:var(--t-body)}
-.bp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-bottom:44px}
-.bp-stats li{display:grid;gap:6px;padding-top:20px;border-top:1px solid var(--u-line-deep)}
-.bp-stats b{color:var(--paper);font:var(--t-h2)}
-.bp-stats span{color:var(--muted-on-ink);font:var(--t-body)}
-.bp-cases-h{margin-bottom:20px;color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}
-.bp-track li{display:grid;gap:8px;align-content:start;padding:24px;border-radius:16px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
-.bp-track h4{color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-track p{color:var(--muted-on-ink);font:var(--t-body)}
-.bp-cases{display:grid;grid-template-columns:1fr;gap:12px}
-.bp-cases li{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr) minmax(180px,220px);gap:8px 24px;align-items:baseline;padding:20px 24px;border-radius:14px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
-.bp-cases .org{color:var(--muted-on-ink);font:var(--t-small)}
-.bp-cases h4{color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-cases p:not(.org){color:var(--muted-on-ink);font:var(--t-body);max-width:54ch}
-.bp-cases a{justify-self:end;color:var(--link);font:var(--t-body);text-decoration:underline 1px;text-underline-offset:3px}
-.gt-compat{margin-top:20px;max-width:52ch;color:var(--muted);font:var(--t-body)}
-.gt-deliv,.offer .gt-deliv b{color:var(--ink);font:var(--t-body)}
-.gt-cast-proof{margin:36px 0 40px;padding:clamp(16px,2.5vw,28px);border-radius:16px;background:var(--u-deep-2);border:1px solid var(--u-line-deep)}
-.gt-cast-proof img{display:block;width:100%;height:auto}
-.gt-cast-proof figcaption{margin-top:14px;color:var(--muted-on-ink);font:var(--t-small)}
-.bp-ev-h{margin:36px 0 8px;color:var(--paper);font:var(--t-body);font-weight:var(--w-bold)}
-.bp-ev-sub{margin-bottom:16px;color:var(--muted-on-ink);font:var(--t-small);max-width:62ch}
-.bp-ev-acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:36px}
-@media (max-width:980px){.opts,.bp-track{grid-template-columns:1fr}}
-@media (max-width:900px){
-  .bp-steps{grid-template-columns:1fr;gap:32px}
-  .bp-steps li{grid-template-columns:var(--mk) minmax(0,1fr);grid-template-rows:auto;column-gap:16px;row-gap:8px}
-  .bp-steps .art{grid-column:2;grid-row:1;height:auto;max-width:280px;aspect-ratio:8/5}
-  .bp-steps .mk{grid-row:2/4}
-  .bp-steps h3,.bp-steps p{grid-column:2}
-  .bp-steps li:not(:last-child)::after{top:auto;bottom:-26px;height:calc(100% - var(--mk) - 24px)}
-  .bp-stats{grid-template-columns:1fr;gap:20px}
-}
-@media (max-width:760px){.bp-cases li{grid-template-columns:1fr}.bp-cases a{justify-self:start}}
-.u-steps .mk,.offer .facts{font-variant-numeric:normal}
-.bp-book-lead{margin-top:12px;color:var(--muted-on-ink);font:var(--t-body)}
-.u-final .bp-book-btn{min-height:56px;padding:10px 28px}
-.bp-book-mail{margin-top:20px;color:var(--muted-on-ink);font:var(--t-body)}
+.sv-page{--sv-deep:var(--ink);--sv-deep-2:var(--ink-2)}
+.sv-page .wrap{max-width:calc(1120px + 2*var(--g))}
 
-.sv-secondary{margin-top:16px;color:var(--muted);font:var(--t-small);max-width:64ch}
-.sv-cred-line{margin:0 0 28px;padding:14px 18px;border-radius:12px;background:var(--u-deep-2);border:1px solid var(--u-line-deep);color:var(--paper);font:var(--t-small);font-weight:var(--w-bold)}
+/* 1. Hero: dark editorial split with real photography and live studio footage */
+.sv-hero{
+  background:var(--ink);
+  color:var(--paper);
+  padding:clamp(28px,4vw,52px) 0 clamp(48px,6vw,76px);
+  border-bottom:1px solid var(--line-on-ink);
+  --link:var(--action-on-ink);
+  --focus:var(--action-on-ink);
+  --btn-bg:var(--action-on-ink);
+  --btn-fg:var(--ink);
+  --btn-bg-hover:var(--action-on-ink-hover);
+}
+.sv-hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:clamp(28px,4.5vw,56px);
+  align-items:center;
+  margin-top:var(--hero-gap-crumb);
+}
+.sv-hero-copy{
+  display:grid;
+  gap:20px;
+  justify-items:start;
+  align-content:start;
+}
+.sv-hero-copy h1{
+  margin:0;
+  color:var(--paper);
+  font:var(--t-h1);
+  max-width:15ch;
+  text-wrap:balance;
+}
+.sv-hero-copy .sv-lede{
+  margin:0;
+  color:var(--muted-on-ink);
+  font:var(--t-lede);
+  max-width:40ch;
+  text-wrap:pretty;
+}
+.sv-hero-acts{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 24px;
+  margin-top:6px;
+}
+.sv-hero-media{
+  display:grid;
+  gap:12px;
+}
+.sv-frame{
+  margin:0;
+  display:grid;
+  gap:8px;
+}
+.sv-frame-box{
+  display:block;
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--ink-2);
+  border:1px solid var(--line-on-ink);
+}
+.sv-frame-box picture,
+.sv-frame-box img,
+.sv-frame-box video{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.sv-frame-main .sv-frame-box{aspect-ratio:3/2}
+.sv-frame-sub .sv-frame-box{aspect-ratio:16/10}
+.sv-frame figcaption{
+  color:var(--muted-on-ink);
+  font:var(--t-small);
+}
+.sv-hero-strip{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+/* 2. Three alternating editorial offerings */
+.sv-work{
+  background:var(--paper);
+  color:var(--ink);
+  padding:clamp(56px,6.5vw,88px) 0;
+  --link:var(--action);
+  --focus:var(--action);
+  --btn-bg:var(--action);
+  --btn-fg:var(--surface);
+  --btn-bg-hover:var(--action-hover);
+}
+.sv-work-h{
+  margin:0 0 clamp(28px,3.5vw,44px);
+  color:var(--ink);
+  font:var(--t-h2);
+}
+.sv-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:clamp(24px,4.5vw,56px);
+  align-items:center;
+  padding:clamp(36px,4.5vw,56px) 0;
+  border-top:1px solid var(--line);
+  scroll-margin-top:96px;
+}
+.sv-row:last-of-type{border-bottom:1px solid var(--line)}
+.sv-row-flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.sv-row-flip .sv-row-media{order:-1}
+.sv-row-copy{
+  display:grid;
+  gap:16px;
+  justify-items:start;
+  align-content:start;
+}
+.sv-kicker{
+  margin:0;
+  color:var(--muted);
+  font:var(--t-small);
+  font-weight:var(--w-bold);
+}
+.sv-row-copy h3{
+  margin:0;
+  color:var(--ink);
+  font:var(--t-h2);
+  max-width:20ch;
+  text-wrap:balance;
+}
+.sv-row-copy p{
+  margin:0;
+  color:var(--charcoal);
+  font:var(--t-body);
+  max-width:48ch;
+  text-wrap:pretty;
+}
+.sv-eg{
+  margin:4px 0 0;
+  padding-left:16px;
+  border-left:2px solid var(--line);
+  display:grid;
+  gap:8px;
+}
+.sv-eg p{
+  color:var(--muted);
+  font:var(--t-small);
+  max-width:52ch;
+}
+.sv-eg strong{
+  color:var(--ink);
+  font-weight:var(--w-bold);
+}
+.sv-row-acts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 24px;
+  align-items:center;
+  margin-top:4px;
+}
+.sv-row-media{
+  margin:0;
+  display:grid;
+  gap:10px;
+}
+.sv-row-media .sv-photo-box{
+  display:block;
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--surface);
+  border:1px solid var(--line);
+  aspect-ratio:16/9;
+}
+.sv-row-media .sv-photo-box picture,
+.sv-row-media .sv-photo-box img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.sv-row-media figcaption{
+  color:var(--muted);
+  font:var(--t-small);
+}
+.sv-sheets{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  padding:18px;
+  border-radius:14px;
+  background:var(--ink);
+  border:1px solid var(--line-on-ink);
+}
+.sv-sheet{
+  display:block;
+  border-radius:8px;
+  overflow:hidden;
+  background:var(--surface);
+  aspect-ratio:3/4;
+}
+.sv-sheet img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+}
+.sv-foot-note{
+  margin:24px 0 0;
+  color:var(--muted);
+  font:var(--t-small);
+  max-width:70ch;
+}
+
+/* Restrained scroll reveal (no-JS and reduced-motion always stay visible) */
+.js .sv-reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .48s ease-out,transform .48s ease-out;
+}
+.js .sv-reveal.is-in{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* 3. Career background with real visual weight */
+.sv-bg{
+  background:var(--ink);
+  color:var(--paper);
+  padding:clamp(56px,6.5vw,88px) 0;
+  border-top:1px solid var(--line-on-ink);
+  --link:var(--action-on-ink);
+  --focus:var(--action-on-ink);
+  --btn-bg:var(--action-on-ink);
+  --btn-fg:var(--ink);
+  --btn-bg-hover:var(--action-on-ink-hover);
+}
+.sv-bg-head{
+  display:grid;
+  gap:14px;
+  max-width:60ch;
+  margin-bottom:clamp(28px,3.5vw,40px);
+}
+.sv-bg-head h2{
+  margin:0;
+  color:var(--paper);
+  font:var(--t-h2);
+  text-wrap:balance;
+}
+.sv-bg-head p{
+  margin:0;
+  color:var(--muted-on-ink);
+  font:var(--t-body);
+}
+.sv-bg-media{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-bottom:28px;
+}
+.sv-bg-media .sv-frame-box{aspect-ratio:3/2}
+.sv-pillars{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.sv-pillar{
+  display:grid;
+  gap:12px;
+  align-content:start;
+  padding:26px 28px;
+  border-radius:14px;
+  background:var(--ink-2);
+  border:1px solid var(--line-on-ink);
+}
+.sv-logos{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+  min-height:40px;
+}
+.sv-logo-mask{
+  display:block;
+  flex:none;
+  background-color:var(--paper);
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:left center;
+  mask-position:left center;
+}
+.sv-logo-tencent{-webkit-mask-image:url(/assets/home/tencent.png);mask-image:url(/assets/home/tencent.png);width:116px;height:22px}
+.sv-logo-zam{-webkit-mask-image:url(/assets/home/zam.png);mask-image:url(/assets/home/zam.png);width:104px;height:22px}
+.sv-logo-deepl{-webkit-mask-image:url(/assets/home/deepl.svg);mask-image:url(/assets/home/deepl.svg);width:116px;height:30px}
+.sv-logo-eu{-webkit-mask-image:url(/assets/home/european-commission.svg);mask-image:url(/assets/home/european-commission.svg);width:162px;height:40px}
+.sv-logo-cbs{
+  display:block;
+  height:48px;
+  width:auto;
+  object-fit:contain;
+}
+.sv-pillar h3{
+  margin:0;
+  color:var(--paper);
+  font:var(--t-body);
+  font-weight:var(--w-bold);
+}
+.sv-pillar-role{
+  margin:0;
+  color:var(--action-on-ink);
+  font:var(--t-small);
+  font-weight:var(--w-bold);
+}
+.sv-pillar p:last-child{
+  margin:0;
+  color:var(--muted-on-ink);
+  font:var(--t-body);
+  max-width:46ch;
+}
+.sv-bg-foot{
+  margin-top:28px;
+  padding-top:22px;
+  border-top:1px solid var(--line-on-ink);
+  display:grid;
+  gap:12px;
+}
+.sv-bg-foot p{
+  margin:0;
+  color:var(--muted-on-ink);
+  font:var(--t-small);
+  max-width:68ch;
+}
+.sv-bg-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 24px;
+}
+
+/* 4. Compact human FAQ */
+.sv-faq-band{
+  background:var(--surface);
+  color:var(--ink);
+  padding:clamp(44px,5.5vw,68px) 0;
+  --link:var(--action);
+  --focus:var(--action);
+}
+.sv-faq-band h2{
+  margin:0 0 20px;
+  color:var(--ink);
+  font:var(--t-h2);
+}
+
+/* 5. Human invitation closing band */
+.sv-close{
+  background:var(--ink);
+  color:var(--paper);
+  padding:clamp(56px,6.5vw,88px) 0;
+  border-top:1px solid var(--line-on-ink);
+  --link:var(--action-on-ink);
+  --focus:var(--action-on-ink);
+  --btn-bg:var(--action-on-ink);
+  --btn-fg:var(--ink);
+  --btn-bg-hover:var(--action-on-ink-hover);
+}
+.sv-close-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(240px,26vw,320px);
+  gap:clamp(28px,5vw,64px);
+  align-items:center;
+}
+.sv-close-copy{
+  display:grid;
+  gap:16px;
+  justify-items:start;
+}
+.sv-close-copy h2{
+  margin:0;
+  color:var(--paper);
+  font:var(--t-h2);
+  max-width:20ch;
+  text-wrap:balance;
+}
+.sv-close-lead{
+  margin:0;
+  color:var(--muted-on-ink);
+  font:var(--t-lede);
+  max-width:38ch;
+}
+.sv-close-acts{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 24px;
+  margin-top:8px;
+}
+.sv-close-mail{
+  margin:4px 0 0;
+  color:var(--muted-on-ink);
+  font:var(--t-small);
+}
+.sv-close-mail a{
+  color:var(--link);
+  text-decoration:underline 1px;
+  text-underline-offset:4px;
+}
+.sv-close-portrait{
+  margin:0;
+  display:grid;
+  gap:10px;
+}
+.sv-close-portrait img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  border-radius:16px;
+  object-fit:cover;
+  object-position:50% 20%;
+  border:1px solid var(--line-on-ink);
+}
+.sv-close-portrait figcaption{
+  color:var(--muted-on-ink);
+  font:var(--t-small);
+}
+
+@media (max-width:920px){
+  .sv-hero-grid,
+  .sv-row,
+  .sv-row-flip,
+  .sv-bg-media,
+  .sv-pillars,
+  .sv-close-grid{
+    grid-template-columns:1fr;
+  }
+  .sv-row-flip .sv-row-media{order:0}
+  .sv-close-portrait{max-width:300px}
+}
 @media (max-width:760px){
-  .u-band{padding:44px 0}
-  .u-sh{margin-bottom:20px}
-  .u-price{padding:20px;gap:12px}
-  .u-ticks{gap:6px}
-  .u-faq summary{padding:16px 0}
-  .u-faq details p{padding-bottom:16px}
+  .sv-hero{padding:24px 0 40px}
+  .sv-hero-strip{gap:10px}
+  .sv-work,.sv-bg,.sv-close{padding:44px 0}
+  .sv-row{padding:28px 0;gap:20px}
+  .sv-sheets{padding:12px;gap:10px}
+  .sv-pillar{padding:20px}
+  .u-faq summary{padding:18px 0}
+  .u-faq details p{padding-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .sv-reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 <link rel="stylesheet" href="/assets/cg/theme.css?v=b7a348e2">
@@ -228,8 +614,8 @@
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
-<meta property="og:title" content="Services · Tool reviews, developer research & workshops">
-<meta property="og:description" content="Tool & Platform Review, Developer & Creator Research, and Workshops & Ongoing Partnership helping game studios and tool companies fix AI workflows on real builds.">
+<meta property="og:title" content="Services · Community, research & AI game workshops">
+<meta property="og:description" content="We build games and know the people building them. Community and partnerships, developer research, and AI game development workshops from Carmelito Bauer.">
 <meta property="og:url" content="https://communitygeeks.ai/services/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/services-og.jpg">
@@ -237,8 +623,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two pairs of astronauts on grey benches: one pair playtests a red handheld game, the other connects a blue plug into a white software module.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Services · Tool reviews, developer research & workshops">
-<meta name="twitter:description" content="Tool & Platform Review, Developer & Creator Research, and Workshops & Ongoing Partnership helping game studios and tool companies fix AI workflows on real builds.">
+<meta name="twitter:title" content="Services · Community, research & AI game workshops">
+<meta name="twitter:description" content="We build games and know the people building them. Community and partnerships, developer research, and AI game development workshops from Carmelito Bauer.">
 <meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/services-og.jpg">
 <meta name="twitter:image:alt" content="Two pairs of astronauts on grey benches: one pair playtests a red handheld game, the other connects a blue plug into a white software module.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
@@ -259,7 +645,7 @@
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan 2027 · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
           <a class="cg-all" href="/events/"><b>All events</b></a>
         </div>
       </div>
@@ -270,93 +656,233 @@
   </nav>
 </div></header>
 <main id="main">
-<div class="u-page">
-<section class="phero" aria-labelledby="h1">
+<div class="sv-page">
+<section class="sv-hero" aria-labelledby="h1">
   <div class="wrap">
-    <div class="phero-copy">
-      <nav class="crumb" aria-label="Breadcrumb"><span aria-current="page">Services</span></nav>
-      <h1 class="h1" id="h1">We help game studios and tool companies fix AI workflows on real builds.</h1>
-      <p class="lede">We test tools on real game-production tasks, talk to developers who got stuck, and work alongside your team to fix what breaks.</p>
-      
-      <div class="acts"><a class="btn btn-fill" href="#engagements">See how we work</a><a class="btn btn-line" href="/events/#london-2027">Meet me at PGC London</a></div>
+    <nav class="crumb" aria-label="Breadcrumb"><span aria-current="page">Services</span></nav>
+    <div class="sv-hero-grid">
+      <div class="sv-hero-copy">
+        <h1 id="h1">We build games. We know the people building them.</h1>
+        <p class="sv-lede">Through Communitygeeks, I help technology companies work with game developers, understand how they use AI and build communities worth belonging to.</p>
+        <div class="sv-hero-acts">
+          <a class="btn btn-fill" href="/contact/">Talk to Carmelito</a>
+          <a class="tl" href="/events/#london-2027">Meet me at PGC London</a>
+        </div>
+      </div>
+      <div class="sv-hero-media">
+        <figure class="sv-frame sv-frame-main">
+          <div class="sv-frame-box"><picture><source type="image/avif" srcset="/assets/home/normalised/devgamm-mentors-corner-800.avif 800w, /assets/home/normalised/devgamm-mentors-corner-1280.avif 1280w" sizes="(max-width: 920px) 100vw, 560px"><img src="/assets/home/normalised/devgamm-mentors-corner-800.webp" srcset="/assets/home/normalised/devgamm-mentors-corner-800.webp 800w, /assets/home/normalised/devgamm-mentors-corner-1280.webp 1280w" sizes="(max-width: 920px) 100vw, 560px" width="1280" height="854" alt="Carmelito Bauer smiling in conversation with two game developers at Mentors Corner during DevGAMM Lisbon." fetchpriority="high" decoding="async"></picture></div>
+          <figcaption>DevGAMM Lisbon · Talking through builds with indie teams at Mentors Corner.</figcaption>
+        </figure>
+        <div class="sv-hero-strip">
+          <figure class="sv-frame sv-frame-sub">
+            <div class="sv-frame-box"><picture><source type="image/avif" srcset="/assets/home/normalised/lgw-stage-3x2-800.avif 800w, /assets/home/normalised/lgw-stage-3x2-1600.avif 1600w" sizes="(max-width: 920px) 50vw, 275px"><img src="/assets/home/normalised/lgw-stage-3x2-800.webp" srcset="/assets/home/normalised/lgw-stage-3x2-800.webp 800w, /assets/home/normalised/lgw-stage-3x2-1600.webp 1600w" sizes="(max-width: 920px) 50vw, 275px" width="1600" height="1067" alt="Carmelito Bauer speaking with a microphone on stage at Lisboa Games Week beside slides on finding first players." loading="lazy" decoding="async"></picture></div>
+            <figcaption>Lisboa Games Week · First players</figcaption>
+          </figure>
+          <figure class="sv-frame sv-frame-sub">
+            <div class="sv-frame-box">
+              <video class="sv-hero-video" muted loop playsinline preload="none" poster="/assets/home/normalised/wartburg-dragon-card-800.webp" data-src="/assets/home/normalised/wartburg-hero-loop.mp4" width="1280" height="720" aria-label="Gameplay footage from The War of Songs"></video>
+            </div>
+            <figcaption>The War of Songs · Playable Godot build</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
-    <figure class="phero-art sc-hero"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/menu-ai-tools-800.avif 800w, /assets/home/normalised/menu-ai-tools.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/home/normalised/menu-ai-tools-800.webp" srcset="/assets/home/normalised/menu-ai-tools-800.webp 800w, /assets/home/normalised/menu-ai-tools.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="The Communitygeeks astronaut CI inspects a glowing cobalt holographic starfighter wireframe held between both gloved hands." fetchpriority="high" decoding="async"></picture></figure>
   </div>
 </section>
 
-<section class="u-band u-paper" id="engagements" aria-labelledby="en-t">
+<section class="sv-work" id="engagements" aria-labelledby="en-t">
   <div class="wrap">
-    <div class="u-sh"><h2 id="en-t">How we work with companies.</h2><p class="intro">Pick the production problem or adoption gap you want to test first.</p></div>
-    <div class="u-prices u-three">
-      <article class="u-price" id="review">
-        <h3>Tool &amp; Platform Review</h3>
-        <p>We try one job on a real game build and document what works, where it breaks and what your team can reproduce.</p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Test a real task, like revising an attack animation and checking for sliding feet, changed proportions, and broken loops.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Deliver clips, reproduction steps, and a clear fix list your engineers can act on.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Focused on one existing workflow; custom game development stays separate.</span></li></ul>
-        <a class="tl" href="mailto:carmelito@communitygeeks.de?subject=Tool%20%26%20Platform%20Review">Ask about a tool review</a>
-      </article>
-      <article class="u-price" id="research">
-        <h3>Developer &amp; Creator Research</h3>
-        <p>We talk to developers who use your tool, tried it once or chose something else. We trace the decisions they made and what would make a second project worthwhile.</p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Talk to developers who use your tool, tried it once, or chose something else.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Agree who to interview upfront with clear consent, then walk your team through what we found.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Strictly separate from sales lead generation and free Chubby Boys Arcade coverage.</span></li></ul>
-        <a class="tl" href="mailto:carmelito@communitygeeks.de?subject=Developer%20%26%20Creator%20Research">Ask about developer research</a>
-      </article>
-      <article class="u-price top" id="partnership">
-        <h3>Workshops &amp; Ongoing Partnership</h3>
-        <p>We work through a production problem with your team, leave a working example and help you test it on the next build.</p>
-        <ul class="u-ticks"><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Standalone studio workshop or ongoing work alongside someone on your team.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Solve a real production problem, like keeping painted art aligned with playable geometry in Godot.</span></li><li><svg class="ic" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l6 6 12-13"/></svg><span>Leave a working example and test it again on the next build.</span></li></ul>
-        <a class="tl" href="mailto:carmelito@communitygeeks.de?subject=Workshop%20or%20Ongoing%20Partnership">Ask about a workshop</a>
-      </article>
-    </div>
-    <p class="bp-terms">Mutual NDA ready before reviewing unreleased tools, SDKs, or roadmaps. <a class="tl" href="/services/game-tech/terms/">Details, NDA and boundaries</a></p>
-    <p class="sv-secondary">Also available separately on request: bespoke multi-week courses, custom game builds, <a class="tl" href="/services/studios/">studio player-feedback loops</a>, and <a class="tl" href="/services/programmes/">university or accelerator cohorts</a>.</p>
-  </div>
-</section>
+    <h2 class="sv-work-h" id="en-t">Three things companies hire us for</h2>
 
-<section class="u-band u-deep" aria-labelledby="ev-t">
-  <div class="wrap">
-    <div class="u-sh"><h2 id="ev-t">Relevant experience and Godot geometry proof.</h2><p class="intro">Enterprise AI, global gaming communities, and real level geometry checks from our own builds.</p></div>
-    <p class="sv-cred-line">DeepL Bridges · Tencent titles through ZAM · Chubby Boys Studios &amp; Arcade</p>
-    <h3 class="bp-ev-h">Keeping painted artwork aligned with playable geometry (Astroturfed)</h3>
-    <p class="bp-ev-sub">We lock the camera and 3D blockout in Blender first, generate the artwork over it, and verify stairs, doors, and floors against real collision in Godot 4.</p>
-    <div class="visual-pair">
-      <figure>
-        <picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/astroturfed-gate-before-800.avif 800w, /assets/home/normalised/astroturfed-gate-before.avif 1600w" sizes="(max-width: 760px) 100vw, 540px"><img src="/assets/home/normalised/astroturfed-gate-before-800.webp" srcset="/assets/home/normalised/astroturfed-gate-before-800.webp 800w, /assets/home/normalised/astroturfed-gate-before.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="900" alt="Unpainted 3D grey blockout staircase and landing from Astroturfed before painting." loading="lazy" decoding="async"></picture>
-        <figcaption>Greybox in Blender</figcaption>
+    <article class="sv-row sv-reveal" id="community" aria-labelledby="com-t">
+      <div class="sv-row-copy">
+        <p class="sv-kicker">Community &amp; partnerships</p>
+        <h3 id="com-t">How do we get developers building with our technology?</h3>
+        <p>I design and run game jams, creator partnerships and developer programmes that bring working builders together around your tools. Real projects, honest feedback and reasons for developers to come back.</p>
+        <div class="sv-eg">
+          <p><strong>In practice:</strong> At Lisboa Games Week and DevGAMM Lisbon, I ran live pitch clinics and mentoring sessions with over 20 independent teams. Every two weeks I also curate and interview developers shipping playable AI games in Chubby Boys Arcade.</p>
+        </div>
+        <div class="sv-row-acts">
+          <a class="tl" href="/contact/">Talk about community &amp; partnerships</a>
+        </div>
+      </div>
+      <figure class="sv-row-media">
+        <div class="sv-photo-box"><picture><source type="image/avif" srcset="/assets/home/normalised/lgw-loading-zone-pitch-800.avif 800w, /assets/home/normalised/lgw-loading-zone-pitch-1280.avif 1280w" sizes="(max-width: 920px) 100vw, 600px"><img src="/assets/home/normalised/lgw-loading-zone-pitch-800.webp" srcset="/assets/home/normalised/lgw-loading-zone-pitch-800.webp 800w, /assets/home/normalised/lgw-loading-zone-pitch-1280.webp 1280w" sizes="(max-width: 920px) 100vw, 600px" width="1280" height="720" alt="An independent game developer pitching live at Lisboa Games Week Loading Zone while Carmelito Bauer listens from the front row." loading="lazy" decoding="async"></picture></div>
+        <figcaption>Lisboa Games Week Loading Zone · Live build clinics and mentoring with independent game teams.</figcaption>
       </figure>
-      <figure>
-        <picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/astroturfed-gate-after-800.avif 800w, /assets/home/normalised/astroturfed-gate-after.avif 1600w" sizes="(max-width: 760px) 100vw, 540px"><img src="/assets/home/normalised/astroturfed-gate-after-800.webp" srcset="/assets/home/normalised/astroturfed-gate-after-800.webp 800w, /assets/home/normalised/astroturfed-gate-after.webp 1600w" sizes="(max-width: 760px) 100vw, 540px" width="1600" height="900" alt="Finished painted wood and steel staircase landing from Astroturfed checked against the original level geometry." loading="lazy" decoding="async"></picture>
-        <figcaption>Painted room locked to geometry</figcaption>
+    </article>
+
+    <article class="sv-row sv-row-flip sv-reveal" id="research" aria-labelledby="res-t">
+      <div class="sv-row-copy">
+        <p class="sv-kicker">Developer research</p>
+        <h3 id="res-t">Why do developers try our product and then disappear?</h3>
+        <p>I interview developers who stayed with your tool, people who tried it once and switched, and serious builders who never signed up in the first place. You hear what shaped their decisions in their own words and what to fix first.</p>
+        <div class="sv-eg">
+          <p><strong>In practice:</strong> Through our published field notes on builder ecosystems and ongoing interviews with makers shipping across Spawn, itch.io and Godot, we trace the gap between weekend curiosity and developers trusting a platform with a real game.</p>
+          <a class="tl" href="/research/articles/">Read our published research</a>
+        </div>
+        <div class="sv-row-acts">
+          <a class="tl" href="/contact/">Talk about developer research</a>
+        </div>
+      </div>
+      <figure class="sv-row-media">
+        <div class="sv-sheets">
+          <div class="sv-sheet">
+            <img src="/assets/home/normalised/participation-lens-p1-800.webp" srcset="/assets/home/normalised/participation-lens-p1-800.webp 800w, /assets/home/normalised/participation-lens-p1-1200.webp 1200w" sizes="(max-width: 920px) 46vw, 280px" width="1200" height="1697" alt="Published Participation Lens worksheet: Six questions about the people around your product." loading="lazy" decoding="async">
+          </div>
+          <div class="sv-sheet">
+            <img src="/assets/home/normalised/first-players-check-p1-800.webp" srcset="/assets/home/normalised/first-players-check-p1-800.webp 800w, /assets/home/normalised/first-players-check-p1-1200.webp 1200w" sizes="(max-width: 920px) 46vw, 280px" width="1200" height="1697" alt="Published First Players Check worksheet: Where do your first players come from?" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption>Published field tools: The Participation Lens and First Players Check, alongside direct developer interviews.</figcaption>
+      </figure>
+    </article>
+
+    <article class="sv-row sv-reveal" id="workshops" aria-labelledby="wrk-t">
+      <div class="sv-row-copy">
+        <p class="sv-kicker">Workshops &amp; advisory</p>
+        <h3 id="wrk-t">Where does AI genuinely help our production team?</h3>
+        <p>We sit down with a real task from your game or tool and work through it together, separating what holds up in production from what breaks the moment a player touches it. Your team leaves with a workflow you can use on the next build.</p>
+        <div class="sv-eg">
+          <p><strong>In practice:</strong> On Astroturfed, generated room art looked convincing until characters tried to climb the stairs. Locking the camera and 3D blockout in Blender before painting solved it across every hall.</p>
+          <a class="tl" href="/research/blockout-to-paint-godot-spatial-contract/">Read the Godot field note</a>
+        </div>
+        <div class="sv-row-acts">
+          <a class="tl" href="/contact/">Talk about workshops &amp; advisory</a>
+        </div>
+      </div>
+      <figure class="sv-row-media">
+        <div class="sv-photo-box"><picture><source type="image/avif" srcset="/assets/home/normalised/astroturfed-before-after-800.avif 800w, /assets/home/normalised/astroturfed-before-after.avif 1600w" sizes="(max-width: 920px) 100vw, 600px"><img src="/assets/home/normalised/astroturfed-before-after-800.webp" srcset="/assets/home/normalised/astroturfed-before-after-800.webp 800w, /assets/home/normalised/astroturfed-before-after.webp 1600w" sizes="(max-width: 920px) 100vw, 600px" width="1600" height="900" alt="Before and after comparison from Astroturfed showing an unpainted prototype staircase beside the finished painted wood and steel landing." loading="lazy" decoding="async"></picture></div>
+        <figcaption>Astroturfed (Godot 4 &amp; Blender) · Locked 3D blockout beside the finished painted level.</figcaption>
+      </figure>
+    </article>
+
+    <p class="sv-foot-note">Also available separately on request: <a class="tl" href="/services/studios/">studio player-feedback loops</a>, <a class="tl" href="/services/programmes/">university and accelerator cohorts</a>, and <a class="tl" href="/services/game-tech/terms/">NDA and scope terms</a>.</p>
+  </div>
+</section>
+
+<section class="sv-bg" id="background" aria-labelledby="bg-t">
+  <div class="wrap">
+    <div class="sv-bg-head">
+      <h2 id="bg-t">A career bringing people together. Now building games with them.</h2>
+      <p>Most community consultants have never shipped a Godot build, and most AI builders have never run a global player community. I have done both.</p>
+    </div>
+    <div class="sv-bg-media sv-reveal">
+      <figure class="sv-frame">
+        <div class="sv-frame-box"><picture><source type="image/avif" srcset="/assets/home/normalised/lcw-stage-800.avif 800w, /assets/home/normalised/lcw-stage-1280.avif 1280w" sizes="(max-width: 920px) 100vw, 580px"><img src="/assets/home/normalised/lcw-stage-800.webp" srcset="/assets/home/normalised/lcw-stage-800.webp 800w, /assets/home/normalised/lcw-stage-1280.webp 1280w" sizes="(max-width: 920px) 100vw, 580px" width="1280" height="854" alt="Carmelito Bauer presenting on stage at Lisbon Community Week in front of a slide titled Same people. Wider jobs." loading="lazy" decoding="async"></picture></div>
+        <figcaption>Speaking at Lisbon Community Week · “Same people. Wider jobs.”</figcaption>
+      </figure>
+      <figure class="sv-frame">
+        <div class="sv-frame-box"><picture><source type="image/avif" srcset="/assets/home/normalised/soi8-current-stage-800.avif 800w, /assets/home/normalised/soi8-current-stage-1280.avif 1280w" sizes="(max-width: 920px) 100vw, 560px"><img src="/assets/home/normalised/soi8-current-stage-800.webp" srcset="/assets/home/normalised/soi8-current-stage-800.webp 800w, /assets/home/normalised/soi8-current-stage-1280.webp 1280w" sizes="(max-width: 920px) 100vw, 560px" width="1280" height="720" alt="Gameplay screenshot from Eighth Street: World Brawl showing Mali fighting Bangkok opponents while Madame Orchid watches from her couch outside Orchid Club." loading="lazy" decoding="async"></picture></div>
+        <figcaption>Eighth Street: World Brawl · Built and shipped by Chubby Boys Studios.</figcaption>
       </figure>
     </div>
-    <div class="bp-ev-acts"><a class="btn btn-line" href="/studio/">Explore Chubby Boys Studios</a><a class="tl" href="/arcade/">Visit Chubby Boys Arcade</a><a class="tl" href="/research/blockout-to-paint-godot-spatial-contract/">Read the Godot breakdown</a></div>
-  </div>
-</section>
-
-<section class="u-band u-white" aria-labelledby="faq-t">
-  <div class="wrap">
-    <h2 class="sr" id="faq-t">Questions</h2>
-    <div class="u-faq"><details name="sv-faq"><summary>Who do you work with, and is custom game development included?</summary><p>We work with game studios and AI tool teams on a specific production or adoption problem, such as launching a game-dev agent, automating part of QA, or revising animations without redoing a whole sequence. A Tool &amp; Platform Review tests one existing workflow; custom game builds are arranged separately.</p></details><details name="sv-faq"><summary>Can we book a standalone workshop without a long retainer?</summary><p>Yes. Workshops &amp; Ongoing Partnership works either as a single studio workshop on one production problem or as ongoing work alongside someone on your team.</p></details><details name="sv-faq"><summary>How do Chubby Boys Studios and Chubby Boys Arcade stay separate?</summary><p>Chubby Boys Studios is an independent game studio, and Chubby Boys Arcade is free and editorially independent. Clients never buy Arcade coverage, research participants, or access to Big Indie Pitch entrants, and research stays separate from sales lead generation.</p></details><details name="sv-faq"><summary>Do you sign a mutual NDA, and what stays outside scope?</summary><p>Yes, mutual NDA is ready before reviewing unreleased tools, models, SDKs, or roadmaps. We do not promise player counts, lead generation, paid conversions, or social reach, and we do not do mobile QA engineering, daily community management, or generic transformation consulting.</p></details></div>
-  </div>
-</section>
-
-<section class="u-band u-deep u-final" id="contact" aria-labelledby="ct-t">
-  <div class="wrap u-fgrid">
-    <div class="u-fmain">
-    <h2 id="ct-t">Tell us which production task you want to test.</h2>
-    <p class="bp-book-lead">Send a short note on what you are building, or meet Carmelito in London on 18 and 19 January.</p>
-    <div class="acts"><a class="btn btn-fill bp-book-btn" href="/contact/">Start a conversation</a><a class="tl" href="/events/#london-2027">Meet me at PGC London</a></div>
-    <p class="bp-book-mail">Prefer email? <a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></p>
+    <ul class="sv-pillars sv-reveal" aria-label="Career background">
+      <li class="sv-pillar">
+        <div class="sv-logos">
+          <span class="sv-logo-mask sv-logo-tencent" role="img" aria-label="Tencent"></span>
+          <span class="sv-logo-mask sv-logo-zam" role="img" aria-label="ZAM"></span>
+        </div>
+        <h3>Tencent titles through ZAM</h3>
+        <p class="sv-pillar-role">Player communities at scale</p>
+        <p>Worked on community programmes across global game launches including PUBG Mobile, Tower of Fantasy and Tarisland.</p>
+      </li>
+      <li class="sv-pillar">
+        <div class="sv-logos">
+          <span class="sv-logo-mask sv-logo-deepl" role="img" aria-label="DeepL"></span>
+        </div>
+        <h3>DeepL Bridges</h3>
+        <p class="sv-pillar-role">Enterprise AI adoption</p>
+        <p>Helped launch DeepL Bridges, connecting product teams directly with technical power users around emerging enterprise AI.</p>
+      </li>
+      <li class="sv-pillar">
+        <div class="sv-logos">
+          <span class="sv-logo-mask sv-logo-eu" role="img" aria-label="European Commission"></span>
+        </div>
+        <h3>European Commission EU Academy</h3>
+        <p class="sv-pillar-role">Learning communities</p>
+        <p>Worked on European-scale learning communities for the European Commission’s EU Academy.</p>
+      </li>
+      <li class="sv-pillar">
+        <div class="sv-logos"><picture><source type="image/avif" srcset="/assets/home/normalised/chubby-boys-horizontal-480.avif 1x, /assets/home/normalised/chubby-boys-horizontal-960.avif 2x"><img class="sv-logo-cbs" src="/assets/home/normalised/chubby-boys-horizontal-480.webp" srcset="/assets/home/normalised/chubby-boys-horizontal-480.webp 1x, /assets/home/normalised/chubby-boys-horizontal-960.webp 2x" width="480" height="232" alt="Chubby Boys Studios" loading="lazy" decoding="async"></picture></div>
+        <h3>Chubby Boys Studios &amp; Arcade</h3>
+        <p class="sv-pillar-role">Building and publishing games firsthand</p>
+        <p>Shipping The War of Songs on itch.io, Eighth Street: World Brawl on Spawn and Astroturfed in Godot 4, and curating indie games in Chubby Boys Arcade.</p>
+      </li>
+    </ul>
+    <div class="sv-bg-foot">
+      <p>Chubby Boys Studios and Chubby Boys Arcade stay strictly independent. No client buys Arcade coverage, private community access or Big Indie Pitch influence.</p>
+      <div class="sv-bg-links">
+        <a class="tl" href="/studio/">Explore Chubby Boys Studios</a>
+        <a class="tl" href="/arcade/">Visit Chubby Boys Arcade</a>
+        <a class="tl" href="/about/">About Carmelito</a>
+      </div>
     </div>
-    <picture class="u-fart"><source type="image/avif" srcset="/assets/home/normalised/ensemble-closing-gantry-800.avif 800w, /assets/home/normalised/ensemble-closing-gantry.avif 1600w" sizes="(max-width: 900px) 280px, 40vw"><img src="/assets/home/normalised/ensemble-closing-gantry-800.webp" srcset="/assets/home/normalised/ensemble-closing-gantry-800.webp 800w, /assets/home/normalised/ensemble-closing-gantry.webp 1600w" sizes="(max-width: 900px) 280px, 40vw" width="1600" height="1000" alt="Mali, the Communitygeeks astronaut and the Clockwork Bulldog stand beside a rocket ready on its launch pad." loading="lazy" decoding="async"></picture>
-    <div class="u-fmeta"><div class="founder"><img src="/assets/home/founder.webp" width="720" height="900" alt="" loading="lazy"><p><b>Carmelito Bauer</b>, founder of Communitygeeks and Chubby Boys Studios.</p></div></div>
+  </div>
+</section>
+
+<section class="sv-faq-band" aria-labelledby="faq-t">
+  <div class="wrap">
+    <h2 id="faq-t">A few practical questions</h2>
+    <div class="u-faq"><details name="sv-faq"><summary>How do engagements usually start?</summary><p>Most teams start with one focused piece of work: a developer research study, a game jam or creator programme, or a hands-on team workshop. If it makes sense to keep working together after that, we can.</p></details><details name="sv-faq"><summary>How do Chubby Boys Studios and Chubby Boys Arcade stay independent?</summary><p>Chubby Boys Studios makes the games we want to play, and Chubby Boys Arcade is a free editorial showcase for indie browser games. Neither exists to generate consulting leads, and clients never buy Arcade coverage, private developer lists or influence over Big Indie Pitch judging.</p></details><details name="sv-faq"><summary>Do you sign a mutual NDA before seeing unreleased tools or builds?</summary><p>Yes. A mutual NDA is ready before you share unreleased tools, SDKs, game builds or roadmaps, and nothing is ever published without your written sign-off.</p></details></div>
+  </div>
+</section>
+
+<section class="sv-close" id="contact" aria-labelledby="ct-t">
+  <div class="wrap sv-close-grid">
+    <div class="sv-close-copy">
+      <h2 id="ct-t">What are you building, and who do you want building with you?</h2>
+      <p class="sv-close-lead">Tell me a little about your project. I’ll tell you where I think I can help.</p>
+      <div class="sv-close-acts">
+        <a class="btn btn-fill" href="/contact/">Talk to Carmelito</a>
+        <a class="tl" href="/events/#london-2027">Meet me at PGC London</a>
+      </div>
+      <p class="sv-close-mail">Or write directly to <a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></p>
+    </div>
+    <figure class="sv-close-portrait">
+      <picture><source type="image/avif" srcset="/assets/home/normalised/devgamm-carmelito-portrait-4x5.avif"><img src="/assets/home/normalised/devgamm-carmelito-portrait-4x5.webp" width="683" height="854" alt="Carmelito Bauer smiling in conversation at DevGAMM Lisbon." loading="lazy" decoding="async"></picture>
+      <figcaption>Carmelito Bauer · Founder, Communitygeeks &amp; Chubby Boys Studios</figcaption>
+    </figure>
   </div>
 </section>
 </div>
+<script>(() => {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const vid = document.querySelector('.sv-hero-video[data-src]');
+  if (vid && !reduced && !saveData) {
+    const startVideo = () => {
+      if (vid.getAttribute('src')) return;
+      vid.setAttribute('src', vid.dataset.src);
+      vid.load();
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    if (document.readyState === 'complete') startVideo();
+    else window.addEventListener('load', startVideo, { once: true });
+  }
+  const rows = document.querySelectorAll('.sv-reveal');
+  if (!rows.length) return;
+  if (reduced || !('IntersectionObserver' in window)) {
+    rows.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  rows.forEach((el) => io.observe(el));
+})();</script>
  </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We build games with AI and help game studios and tool companies turn AI tools into working practices developers can use on real games.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/#review">Tool &amp; Platform Review</a></li><li><a href="/services/#research">Developer &amp; Creator Research</a></li><li><a href="/services/#partnership">Workshops &amp; Ongoing Partnership</a></li><li><a href="/services/">All services</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We build games with AI at Chubby Boys Studios and help technology companies understand, reach and build lasting relationships with game developers.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/#community">Developer Community &amp; Partnerships</a></li><li><a href="/services/#research">Developer Research</a></li><li><a href="/services/#workshops">AI Game Dev Workshops &amp; Advisory</a></li><li><a href="/services/">All services</a></li></ul></nav>
     <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
     <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
     <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>

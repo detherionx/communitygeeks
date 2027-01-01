@@ -452,6 +452,26 @@ html:not(.js) .studio-sr-catalogue {
   font-size: 12.5px;
 }
 
+@media (max-height: 500px) and (orientation: landscape) {
+  .studio-chapter-actions {
+    gap: 2px;
+  }
+  .studio-chapter-actions .studio-play-cta {
+    min-height: 28px;
+    padding: 3px 12px;
+    font-size: 11.5px;
+  }
+  .studio-chapter-actions .studio-status-line {
+    font-size: 10px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .studio-chapter-actions .studio-secondary-link {
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+}
+
 /* Whole-video clickable Play launch overlay (Soi 8 Watch view) with centred crimson-gold storybook plaque */
 .studio-video-launch {
   position: absolute;

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://communitygeeks.ai/research/articles/">
-<title>Research · Field Notes & Production Teardowns · Communitygeeks</title>
-<meta name="description" content="Reproducible build teardowns, Godot 4 geometry checks, live WebGPU telemetry, and creator platform studies from Communitygeeks and Chubby Boys Studios.">
+<title>Research · Field Notes & Developer Ecosystem Writing · Communitygeeks</title>
+<meta name="description" content="Field notes on developer communities, creator platforms, and practical game development with AI from Communitygeeks and Chubby Boys Studios.">
 <link rel="alternate" hreflang="en" href="https://communitygeeks.ai/research/articles/">
 <link rel="alternate" hreflang="de" href="https://communitygeeks.ai/de/research/articles/">
 <link rel="alternate" hreflang="x-default" href="https://communitygeeks.ai/research/articles/">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/cg/tokens.css?v=040631a9">
+<link rel="stylesheet" href="/assets/cg/tokens.css?v=1a00e71c">
 <link rel="stylesheet" href="/assets/cg/chrome.css?v=b61e014c">
 <link rel="stylesheet" href="/assets/cg/system.css?v=812f70f9"><style>
 .rs{background:var(--ink);color:var(--paper);padding:clamp(32px,4vw,56px) 0 clamp(64px,7vw,96px);--link:var(--action-on-ink);--focus:var(--action-on-ink);--btn-bg:var(--action-on-ink);--btn-fg:var(--ink);--btn-bg-hover:var(--action-on-ink-hover)}
@@ -56,8 +56,8 @@ picture.sc>source{display:none}
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Communitygeeks">
-<meta property="og:title" content="Research · Field Notes & Production Teardowns">
-<meta property="og:description" content="Reproducible build teardowns, Godot 4 geometry checks, live WebGPU telemetry, and creator platform studies from Communitygeeks and Chubby Boys Studios.">
+<meta property="og:title" content="Research · Field Notes & Developer Ecosystem Writing">
+<meta property="og:description" content="Field notes on developer communities, creator platforms, and practical game development with AI from Communitygeeks and Chubby Boys Studios.">
 <meta property="og:url" content="https://communitygeeks.ai/research/articles/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://communitygeeks.ai/assets/home/normalised/research-og.jpg">
@@ -65,8 +65,8 @@ picture.sc>source{display:none}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two astronauts playtest a red handheld game with a notebook for feedback; two more connect white software modules with blue plugs at a workbench.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Research · Field Notes & Production Teardowns">
-<meta name="twitter:description" content="Reproducible build teardowns, Godot 4 geometry checks, live WebGPU telemetry, and creator platform studies from Communitygeeks and Chubby Boys Studios.">
+<meta name="twitter:title" content="Research · Field Notes & Developer Ecosystem Writing">
+<meta name="twitter:description" content="Field notes on developer communities, creator platforms, and practical game development with AI from Communitygeeks and Chubby Boys Studios.">
 <meta name="twitter:image" content="https://communitygeeks.ai/assets/home/normalised/research-og.jpg">
 <meta name="twitter:image:alt" content="Two astronauts playtest a red handheld game with a notebook for feedback; two more connect white software modules with blue plugs at a workbench.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="946e1838-6105-4e34-a6c0-e171c82e7efb" data-domains="communitygeeks.ai"></script>
@@ -87,7 +87,7 @@ picture.sc>source{display:none}
       <button class="cg-x" type="button">Close ×</button>
       <div class="cg-mgrid">
         <div class="cg-mlinks">
-          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan 2027 · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
+          <div class="cg-pair"><a class="cg-card" href="/events/#london-2027"><span class="cg-art"><picture><source type="image/avif" srcset="/assets/home/normalised/london-events-870.avif"><img src="/assets/home/normalised/london-events-870.webp" width="870" height="490" alt="" loading="lazy" decoding="async"></picture></span><strong>Next: London, January 2027</strong><span class="d">Pocket Gamer Connects London · 18–19 Jan · Big Indie Pitch judge</span></a><div class="cg-card cg-card-trip cg-card-side"><strong>Past</strong><a class="d" href="/events/#bilbao-2026">Bilbao, December 2026</a><a class="d" href="/lisbon/">Lisbon, November 2026</a></div></div>
           <a class="cg-all" href="/events/"><b>All events</b></a>
         </div>
       </div>
@@ -102,8 +102,8 @@ picture.sc>source{display:none}
   <div class="wrap">
     <div class="phero-copy">
       
-      <h1 class="h1" id="h1">Field Notes &amp; Production Teardowns</h1>
-      <p class="lede">Build notes, screenshots, geometry locks, live platform telemetry, and creator platform studies from Chubby Boys Studios and active AI production.</p>
+      <h1 class="h1" id="h1">Field Notes &amp; Research</h1>
+      <p class="lede">Observations on developer communities, creator platforms, and building games with AI at Chubby Boys Studios.</p>
       
       
     </div>
@@ -114,7 +114,7 @@ picture.sc>source{display:none}
 <div class="band rs">
   <div class="wrap">
     <section class="rs-tabs" aria-labelledby="all-t">
-      <h2 class="sr" id="all-t">Field notes and AI production teardowns</h2>
+      <h2 class="sr" id="all-t">Field notes and developer ecosystem writing</h2>
       <div class="rs-filter" role="radiogroup" aria-label="Filter teardowns by topic"><input type="radio" name="topic" id="f-all" checked><label for="f-all">All teardowns</label><input type="radio" name="topic" id="f-games"><label for="f-games">Game production</label><input type="radio" name="topic" id="f-ai"><label for="f-ai">AI &amp; builder ecosystems</label></div>
       <ul class="grid"><li class="post" data-topic="games ai"><a href="/research/blockout-to-paint-godot-spatial-contract/"><span class="img"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/astroturfed-before-after-800.avif 800w, /assets/home/normalised/astroturfed-before-after.avif 1600w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/home/normalised/astroturfed-before-after-800.webp" srcset="/assets/home/normalised/astroturfed-before-after-800.webp 800w, /assets/home/normalised/astroturfed-before-after.webp 1600w" sizes="(max-width: 760px) 100vw, 380px" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></picture></span><span class="meta">19 Dec 2026</span><h3>Keeping AI art locked to real level geometry in Godot 4</h3><p>How a 20-degree 3D grey blockout and footprint checks keep AI room paint aligned with real stairs, doors, and collision in Godot 4.</p></a></li><li class="post" data-topic="games ai"><a href="/research/multi-agent-webgpu-retention-craft/"><span class="img"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-obs-010-800.avif 800w, /assets/home/normalised/research-obs-010.avif 1600w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/home/normalised/research-obs-010-800.webp" srcset="/assets/home/normalised/research-obs-010-800.webp 800w, /assets/home/normalised/research-obs-010.webp 1600w" sizes="(max-width: 760px) 100vw, 380px" width="1600" height="1000" alt="" fetchpriority="high" decoding="async"></picture></span><span class="meta">19 Dec 2026</span><h3>What shipping a multi-agent WebGPU game taught us about retention and craft</h3><p>Week-1 live UX and QA catch across our first 32 Spawn players, paired with 111-frame sprite registration and Godot 4 checks.</p></a></li><li class="post" data-topic="ai"><a href="/research/the-end-of-the-line/"><span class="img"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-obs-009-800.avif 800w, /assets/home/normalised/research-obs-009.avif 1600w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/home/normalised/research-obs-009-800.webp" srcset="/assets/home/normalised/research-obs-009-800.webp 800w, /assets/home/normalised/research-obs-009.webp 1600w" sizes="(max-width: 760px) 100vw, 380px" width="1600" height="1000" alt="" fetchpriority="high" decoding="async"></picture></span><span class="meta">15 Oct 2026</span><h3>The End of the Line</h3><p>Builder ecosystems at AI companies show how community management is moving beyond engagement metrics.</p></a></li><li class="post" data-topic="games"><a href="/research/idea-to-product/"><span class="img"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-obs-008-800.avif 800w, /assets/home/normalised/research-obs-008.avif 1600w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/home/normalised/research-obs-008-800.webp" srcset="/assets/home/normalised/research-obs-008-800.webp 800w, /assets/home/normalised/research-obs-008.webp 1600w" sizes="(max-width: 760px) 100vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><span class="meta">8 Oct 2026</span><h3>What do you do if idea-to-product takes minutes?</h3><p>AI-made games, modding and fan co-creation reveal why trust and participation matter as production gets cheaper.</p></a></li><li class="post" data-topic="ai"><a href="/research/ai-coding-agents-systems-builders/"><span class="img"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-obs-006-800.avif 800w, /assets/home/normalised/research-obs-006.avif 1600w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/home/normalised/research-obs-006-800.webp" srcset="/assets/home/normalised/research-obs-006-800.webp 800w, /assets/home/normalised/research-obs-006.webp 1600w" sizes="(max-width: 760px) 100vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><span class="meta">11 Sept 2026</span><h3>Building with AI coding agents: what still needs human judgment</h3><p>A recruiting workflow built with AI coding agents shows why problem framing, verification and oversight still matter.</p></a></li><li class="post" data-topic="ai"><a href="/research/what-remains-human-when-ai-takes-over/"><span class="img"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-obs-004-800.avif 800w, /assets/home/normalised/research-obs-004.avif 1600w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/home/normalised/research-obs-004-800.webp" srcset="/assets/home/normalised/research-obs-004-800.webp 800w, /assets/home/normalised/research-obs-004.webp 1600w" sizes="(max-width: 760px) 100vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><span class="meta">7 Sept 2026</span><h3>What people still need to judge for themselves when working with AI</h3><p>On deciding what matters, checking claims and taking responsibility for how we treat others.</p></a></li><li class="post" data-topic="ai"><a href="/research/who-keeps-the-thread/"><span class="img"><picture class="sc"><source type="image/avif" srcset="/assets/home/normalised/research-obs-003-800.avif 800w, /assets/home/normalised/research-obs-003.avif 1600w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/home/normalised/research-obs-003-800.webp" srcset="/assets/home/normalised/research-obs-003-800.webp 800w, /assets/home/normalised/research-obs-003.webp 1600w" sizes="(max-width: 760px) 100vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></picture></span><span class="meta">4 Sept 2026</span><h3>Who sets the limits when AI and teams can do more?</h3><p>Deciding what should happen, what should not, and when to intervene, in AI and in developer relations.</p></a></li></ul>
     </section>
@@ -128,8 +128,8 @@ picture.sc>source{display:none}
     <section class="basis" id="basis" aria-labelledby="bs-t">
       <div><h2 id="bs-t">How our research works</h2></div>
       <div>
-        <p class="big">We stress-test AI models, creation platforms, and player loops inside live game production (Soi 8: World Brawl and Astroturfed) at Chubby Boys Studios alongside direct conversations with makers.</p>
-        <p>We keep reproducible production measurements, company-reported figures, and our own interpretation strictly separate, and we name sample sizes and open checks directly.</p>
+        <p class="big">Our writing comes from building original games at Chubby Boys Studios alongside ongoing conversations with independent developers, platform teams and community leaders.</p>
+        <p>We keep direct build observations, developer conversations, company-reported figures and our own interpretation clearly separate, and we name sample sizes and open questions directly.</p>
       </div>
     </section>
   </div>
@@ -137,15 +137,15 @@ picture.sc>source{display:none}
 <section class="cta rs-cta" id="contact" aria-labelledby="ct-t">
   <div class="wrap">
     <h2 class="h2" id="ct-t">Tell us what you are building.</h2>
-    <p class="lede">Tell us which production task or developer workflow you are testing right now.</p>
+    <p class="lede">Tell us about the developers you want to reach, understand or support.</p>
     <div class="acts"><a class="btn btn-fill" href="/contact/">Start a conversation</a><a class="tl" href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
   </div>
 </section>
 </main>
 <footer class="cg-foot"><div class="cg-w">
   <div class="cg-fgrid">
-    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We build games with AI and help game studios and tool companies turn AI tools into working practices developers can use on real games.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
-    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/#review">Tool &amp; Platform Review</a></li><li><a href="/services/#research">Developer &amp; Creator Research</a></li><li><a href="/services/#partnership">Workshops &amp; Ongoing Partnership</a></li><li><a href="/services/">All services</a></li></ul></nav>
+    <div class="cg-fabout"><p class="cg-brand"><img src="/assets/home/icon.webp" width="30" height="30" alt="">Communitygeeks</p><p>We build games with AI at Chubby Boys Studios and help technology companies understand, reach and build lasting relationships with game developers.</p><a href="mailto:carmelito@communitygeeks.de">carmelito@communitygeeks.de</a></div>
+    <nav aria-labelledby="cg-f1"><h2 id="cg-f1">Services.</h2><ul><li><a href="/services/#community">Developer Community &amp; Partnerships</a></li><li><a href="/services/#research">Developer Research</a></li><li><a href="/services/#workshops">AI Game Dev Workshops &amp; Advisory</a></li><li><a href="/services/">All services</a></li></ul></nav>
     <nav aria-labelledby="cg-f2"><h2 id="cg-f2">Research.</h2><ul><li><a href="/research/articles/">All articles</a></li><li><a href="/research/articles/#basis">How the research works</a></li><li><a href="/de/research/articles/">Artikel (DE)</a></li></ul></nav>
     <nav aria-labelledby="cg-f3"><h2 id="cg-f3">Meet us.</h2><ul><li>London&nbsp;·&nbsp;<span class="cg-nw">18–19 Jan</span></li><li><a href="/events/">All events</a></li></ul></nav>
     <nav aria-labelledby="cg-f4"><h2 id="cg-f4">Company.</h2><ul><li><a href="/studio/">Chubby Boys Studios</a></li><li><a href="/arcade/">Chubby Boys Arcade</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Start a conversation</a></li><li><a href="mailto:carmelito@communitygeeks.de">Email</a></li><li><a href="/legal/">Privacy &amp; legal</a></li></ul></nav>

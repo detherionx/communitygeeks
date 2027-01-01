@@ -1,4 +1,5 @@
-// Communitygeeks Version 3.0 Enter-a-World homepage interactions.
+// Communitygeeks homepage interactions (on-demand hero reel,
+// Direction B mechanical selector, and studio-only "One more game?" exit).
 // Progressive enhancement: degrades cleanly without JavaScript or when reduced motion is requested.
 (() => {
   const root = document.documentElement;
@@ -7,23 +8,20 @@
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reducedMotion = motionQuery.matches;
 
-  const hydrateVideo = (video, options = {}) => {
+  const hydrateVideo = (video) => {
     if (!video) return false;
-    const { forcePlay = false } = options;
-    let hydratedNow = false;
     if (!video.getAttribute('src') && video.dataset.src) {
       video.setAttribute('src', video.dataset.src);
       video.preload = 'metadata';
       video.load();
-      hydratedNow = true;
+      return true;
     }
-    if (forcePlay || (video.dataset.autoplay === '1' && !reducedMotion)) {
-      video.play().catch(() => {});
-    }
-    return hydratedNow;
+    return false;
   };
 
-  // 1. Cinematic Expansive Hero Stage (#hero-stage + .hero-picks)
+  // =========================================================================
+  // 1. On-Demand Hero Stage (#hero-stage + .hero-picks)
+  // =========================================================================
   const initHeroStage = () => {
     const stage = document.getElementById('hero-stage');
     if (!stage) return;
@@ -34,90 +32,61 @@
     const playBtn = stage.querySelector('.hero-play-btn');
     const playLabel = playBtn ? playBtn.querySelector('[data-play-label]') : null;
     const pickButtons = [...stage.querySelectorAll('.hero-pick[data-reel], [data-hero-reel]')];
+    const reelBar = stage.querySelector('[data-hero-reel-bar]');
+    const reelStatus = reelBar ? reelBar.querySelector('[data-reel-status]') : null;
+    const reelPrimary = reelBar ? reelBar.querySelector('[data-reel-primary]') : null;
+    const reelSecondary = reelBar ? reelBar.querySelector('[data-reel-secondary]') : null;
 
-    let userPaused = false;
-    let userExplicitPlay = false;
-    let inView = true;
-    const isMobileHero = () => window.matchMedia('(max-width: 760px)').matches;
+    const syncReelLink = (el, label, url, isExt) => {
+      if (!el || !label || !url) return;
+      el.textContent = label;
+      el.setAttribute('href', url);
+      if (isExt) {
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener');
+      } else {
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+      }
+    };
 
     const syncPlayButton = (isPlaying) => {
       if (!playBtn) return;
       const pauseText = playBtn.dataset.labelPause || 'Pause reel';
       const playText = playBtn.dataset.labelPlay || 'Play reel';
       playBtn.dataset.state = isPlaying ? 'playing' : 'paused';
-      playBtn.setAttribute('aria-pressed', String(!isPlaying));
+      playBtn.setAttribute('aria-pressed', String(isPlaying));
       playBtn.setAttribute('aria-label', isPlaying ? pauseText : playText);
       if (playLabel) playLabel.textContent = isPlaying ? pauseText : playText;
     };
 
-    const pauseAtStart = () => {
-      if (!video) return;
-      video.removeAttribute('autoplay');
-      video.autoplay = false;
-      video.pause();
-      try {
-        video.currentTime = 0;
-      } catch {
-        // Ignore seek errors before metadata loads.
-      }
+    const pauseHeroVideo = () => {
+      if (video && !video.paused) video.pause();
       syncPlayButton(false);
     };
 
+    const playHeroOnDemand = () => {
+      if (!video) return;
+      hydrateVideo(video);
+      video.play().then(() => syncPlayButton(true)).catch(() => syncPlayButton(false));
+    };
+
     if (video) {
-      video.addEventListener('play', () => {
-        if (reducedMotion && !userExplicitPlay) {
-          pauseAtStart();
-          return;
-        }
-        const proofVideo = document.querySelector('#godot-proof video.godot-proof-video');
-        if (proofVideo && !proofVideo.paused) proofVideo.pause();
-        syncPlayButton(true);
-      });
+      // Cold load stays poster-only until user interacts.
+      video.preload = 'none';
+      syncPlayButton(false);
+
+      video.addEventListener('play', () => syncPlayButton(true));
       video.addEventListener('pause', () => syncPlayButton(false));
       video.addEventListener('click', () => {
-        if (!video.getAttribute('src') && video.dataset.src) {
-          userPaused = false;
-          userExplicitPlay = true;
-          hydrateVideo(video, { forcePlay: true });
-        }
+        if (video.paused) playHeroOnDemand();
+        else pauseHeroVideo();
       });
-
-      if (reducedMotion) {
-        pauseAtStart();
-        video.addEventListener('loadedmetadata', () => {
-          if (reducedMotion && !userExplicitPlay) pauseAtStart();
-        }, { once: true });
-      } else if (isMobileHero()) {
-        // Keep mobile initial load lightweight: show poster until user taps Play or switches game.
-        video.preload = 'none';
-        syncPlayButton(Boolean(video.getAttribute('src')) && !video.paused);
-      } else if (!video.getAttribute('src') && video.dataset.src) {
-        const autoDesktop = video.dataset.autoplayDesktop === '1' || video.dataset.autoplay === '1';
-        hydrateVideo(video, { forcePlay: autoDesktop });
-        syncPlayButton(autoDesktop);
-      } else {
-        syncPlayButton(!video.paused);
-      }
 
       if (playBtn) {
         playBtn.addEventListener('click', () => {
-          if (!video.getAttribute('src') && video.dataset.src) {
-            userPaused = false;
-            userExplicitPlay = true;
-            hydrateVideo(video, { forcePlay: false });
-            video.play().then(() => syncPlayButton(true)).catch(() => syncPlayButton(false));
-            return;
-          }
-          if (video.paused) {
-            userPaused = false;
-            userExplicitPlay = true;
-            video.play().then(() => syncPlayButton(true)).catch(() => syncPlayButton(false));
-          } else {
-            userPaused = true;
-            userExplicitPlay = false;
-            video.pause();
-            syncPlayButton(false);
-          }
+          if (video.paused) playHeroOnDemand();
+          else pauseHeroVideo();
         });
       }
 
@@ -126,28 +95,17 @@
           (entries) => {
             const entry = entries[0];
             if (!entry) return;
-            const visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
-            inView = visible;
-            if (!visible) {
-              if (!video.paused) video.pause();
-            } else if (!userPaused && !reducedMotion) {
-              if (isMobileHero()) {
-                if (userExplicitPlay && video.getAttribute('src')) {
-                  video.play().catch(() => syncPlayButton(false));
-                }
-              } else {
-                hydrateVideo(video, { forcePlay: false });
-                video.play().catch(() => syncPlayButton(false));
-              }
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
+              pauseHeroVideo();
             }
           },
-          { threshold: [0, 0.15, 0.25] }
+          { threshold: [0, 0.15] }
         );
         observer.observe(stage);
       }
     }
 
-    // Subtle desktop fine-pointer parallax (max +-3px via --px / --py)
+    // Subtle desktop fine-pointer parallax (disabled on reduced motion)
     const finePointer =
       window.matchMedia('(pointer: fine)').matches &&
       window.matchMedia('(hover: hover)').matches;
@@ -174,7 +132,6 @@
         if (reducedMotion) return;
         rect = frame.getBoundingClientRect();
       });
-
       frame.addEventListener('pointermove', (event) => {
         if (reducedMotion) return;
         if (!rect) rect = frame.getBoundingClientRect();
@@ -185,22 +142,16 @@
         targetY = Math.max(-3, Math.min(3, ny * 3));
         if (!rafId) rafId = window.requestAnimationFrame(commitParallax);
       });
-
       frame.addEventListener('pointerleave', () => {
         rect = null;
         resetParallax();
       });
-
-      window.addEventListener('resize', () => {
-        rect = null;
-      }, { passive: true });
-
+      window.addEventListener('resize', () => { rect = null; }, { passive: true });
       motionQuery.addEventListener('change', (event) => {
         if (event.matches) resetParallax();
       });
     }
 
-    // Rectangular 3-Game Switcher (.hero-pick[data-reel="wartburg"|"soi8"|"astroturfed"])
     const selectReel = (btn) => {
       const reelKey = btn.dataset.reel || btn.dataset.heroReel || 'wartburg';
       stage.dataset.reel = reelKey;
@@ -208,11 +159,13 @@
       pickButtons.forEach((item) => {
         const on = item === btn;
         item.classList.toggle('is-active', on);
-        if (item.getAttribute('role') === 'tab' || item.hasAttribute('aria-selected')) {
-          item.setAttribute('aria-selected', String(on));
-        }
+        item.setAttribute('aria-selected', String(on));
         item.setAttribute('aria-pressed', String(on));
       });
+
+      if (reelStatus && btn.dataset.barStatus) reelStatus.textContent = btn.dataset.barStatus;
+      syncReelLink(reelPrimary, btn.dataset.primaryLabel, btn.dataset.primaryUrl, btn.dataset.primaryExt === '1');
+      syncReelLink(reelSecondary, btn.dataset.secondaryLabel, btn.dataset.secondaryUrl, btn.dataset.secondaryExt === '1');
 
       if (video) {
         const nextSrc = btn.dataset.src || '';
@@ -223,14 +176,15 @@
         if (nextSrc) {
           video.dataset.src = nextSrc;
           if (video.getAttribute('src') !== nextSrc) {
-            userPaused = false;
-            userExplicitPlay = true;
-            video.setAttribute('src', nextSrc);
-            video.preload = 'metadata';
-            video.load();
-            if (reducedMotion || !inView) {
-              pauseAtStart();
+            if (reducedMotion) {
+              video.pause();
+              video.removeAttribute('src');
+              video.load();
+              syncPlayButton(false);
             } else {
+              video.setAttribute('src', nextSrc);
+              video.preload = 'metadata';
+              video.load();
               video.play().then(() => syncPlayButton(true)).catch(() => syncPlayButton(false));
             }
           }
@@ -238,488 +192,342 @@
       }
     };
 
-    if (pickButtons.length) {
-      pickButtons.forEach((btn, idx) => {
-        btn.addEventListener('click', () => selectReel(btn));
-        btn.addEventListener('keydown', (event) => {
-          let nextIdx = -1;
-          if (event.key === 'ArrowRight') nextIdx = (idx + 1) % pickButtons.length;
-          else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + pickButtons.length) % pickButtons.length;
-          else if (event.key === 'Home') nextIdx = 0;
-          else if (event.key === 'End') nextIdx = pickButtons.length - 1;
-          if (nextIdx >= 0) {
-            event.preventDefault();
-            pickButtons[nextIdx].focus();
-            selectReel(pickButtons[nextIdx]);
-          }
-        });
+    pickButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectReel(btn));
+      btn.addEventListener('keydown', (event) => {
+        let nextIdx = -1;
+        if (event.key === 'ArrowRight') nextIdx = (idx + 1) % pickButtons.length;
+        else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + pickButtons.length) % pickButtons.length;
+        else if (event.key === 'Home') nextIdx = 0;
+        else if (event.key === 'End') nextIdx = pickButtons.length - 1;
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          pickButtons[nextIdx].focus();
+          selectReel(pickButtons[nextIdx]);
+        }
       });
-    }
+    });
 
     motionQuery.addEventListener('change', (event) => {
       reducedMotion = event.matches;
-      if (reducedMotion) {
-        pauseAtStart();
-      } else if (video && inView && !userPaused) {
-        if (!isMobileHero() || userExplicitPlay) {
-          video.play().catch(() => syncPlayButton(false));
+      if (reducedMotion) pauseHeroVideo();
+    });
+  };
+
+  // =========================================================================
+  // 2. Arcade — Direction B, Mechanical Selector (#ma-stage)
+  // =========================================================================
+  const initDirectionBSelector = () => {
+    const stage = document.getElementById('ma-stage');
+    const dataEl = document.getElementById('home-arcade-data');
+    if (!stage || !dataEl) return;
+
+    let games = [];
+    try {
+      games = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      return;
+    }
+    if (!games.length) return;
+
+    let activeIdx = Number(stage.dataset.activeIdx || 0) % games.length;
+    let spinning = false;
+
+    const bCrts = [...stage.querySelectorAll('.mb-crt')];
+    const carriage = document.getElementById('mb-rail-carriage');
+    const railNum = document.getElementById('mb-rail-num');
+    const mobRailGlow = document.getElementById('mb-mob-rail-glow');
+
+    const plaque = document.getElementById('mb-plaque');
+    const plaqueSlot = document.getElementById('mb-plaque-slot');
+    const plaqueMain = document.getElementById('mb-plaque-main');
+    const plaqueBy = document.getElementById('mb-plaque-by');
+
+    const mobPoster = document.getElementById('ma-mob-poster');
+    const mobSlot = document.getElementById('ma-mob-slot');
+    const mobTitle = document.getElementById('ma-mob-title');
+    const mobCreator = document.getElementById('ma-mob-creator');
+    const mobPlaque = document.getElementById('mb-mob-plaque');
+    const mobPlaqueMain = document.getElementById('mb-mob-plaque-main');
+    const mobPlaqueBy = document.getElementById('mb-mob-plaque-by');
+
+    const liveRegion = document.getElementById('mb-live');
+
+    const renderStation = (idx, opts = {}) => {
+      const { chasing = false, landed = false } = opts;
+      activeIdx = ((idx % games.length) + games.length) % games.length;
+      stage.dataset.activeIdx = String(activeIdx);
+      const g = games[activeIdx];
+
+      bCrts.forEach((el, i) => {
+        el.classList.toggle('is-active', i === activeIdx);
+        el.classList.toggle('is-chasing', chasing && i === activeIdx);
+      });
+      if (carriage) carriage.dataset.pos = String(activeIdx);
+      if (railNum) railNum.textContent = g.slot;
+      if (mobRailGlow) mobRailGlow.dataset.pos = String(activeIdx);
+
+      if (mobPoster) {
+        mobPoster.src = g.poster;
+        mobPoster.alt = `${g.title} gameplay`;
+      }
+      if (mobSlot) mobSlot.textContent = `Station ${g.slot} · ${g.platform}`;
+      if (mobTitle) mobTitle.textContent = g.title;
+      if (mobCreator) mobCreator.textContent = g.creator;
+
+      const labelText = landed ? `Play ${g.title} ↗` : g.title;
+      const ariaText = `Play ${g.title} by ${g.creator} (opens in a new tab)`;
+
+      if (plaque) {
+        plaque.href = g.url;
+        plaque.dataset.landed = landed ? '1' : '0';
+        plaque.classList.toggle('is-landed', landed);
+        plaque.setAttribute('aria-label', ariaText);
+      }
+      if (plaqueSlot) plaqueSlot.textContent = g.slot;
+      if (plaqueMain) plaqueMain.textContent = labelText;
+      if (plaqueBy) plaqueBy.textContent = `by ${g.creator}`;
+
+      if (mobPlaque) {
+        mobPlaque.href = g.url;
+        mobPlaque.dataset.landed = landed ? '1' : '0';
+        mobPlaque.classList.toggle('is-landed', landed);
+        mobPlaque.setAttribute('aria-label', ariaText);
+      }
+      if (mobPlaqueMain) mobPlaqueMain.textContent = labelText;
+      if (mobPlaqueBy) mobPlaqueBy.textContent = `by ${g.creator}`;
+
+      if (landed) {
+        stage.dataset.landed = '1';
+        if (liveRegion) {
+          liveRegion.textContent = `Selected ${g.title} by ${g.creator}. Activate the nameplate to open the game.`;
         }
       }
-    });
-  };
-
-  // 2. Interactive Drag-to-Scrub Geometry Lock (#craft-scrubber)
-  const initCraftScrubber = () => {
-    const scrubber = document.getElementById('craft-scrubber');
-    if (!scrubber) return;
-
-    const range = scrubber.querySelector('.scrub-range');
-    const presets = [...scrubber.querySelectorAll('[data-scrub-preset]')];
-
-    const applySplit = (rawValue) => {
-      const numeric = Number(rawValue);
-      const clamped = Number.isFinite(numeric) ? Math.max(5, Math.min(95, Math.round(numeric))) : 50;
-      scrubber.style.setProperty('--split', `${clamped}%`);
-
-      if (range) {
-        range.value = String(clamped);
-        range.setAttribute('aria-valuetext', `${clamped}% blockout, ${100 - clamped}% painted room`);
-      }
-
-      presets.forEach((btn) => {
-        const presetVal = Number(btn.dataset.scrubPreset);
-        btn.setAttribute('aria-pressed', String(presetVal === clamped));
-      });
     };
 
-    if (range) {
-      range.addEventListener('input', () => applySplit(range.value));
-      range.addEventListener('change', () => applySplit(range.value));
-      range.addEventListener('pointerdown', () => scrubber.classList.add('is-dragging'));
-      const endDrag = () => scrubber.classList.remove('is-dragging');
-      range.addEventListener('pointerup', endDrag);
-      range.addEventListener('pointercancel', endDrag);
-      range.addEventListener('blur', endDrag);
-    }
+    const runSpin = () => {
+      if (spinning) return;
+      const target = (activeIdx + 1 + Math.floor(Math.random() * Math.max(1, games.length - 1))) % games.length;
 
-    presets.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applySplit(btn.dataset.scrubPreset);
-        if (range) range.focus({ preventScroll: true });
+      if (reducedMotion) {
+        renderStation(target, { chasing: false, landed: true });
+        return;
+      }
+
+      spinning = true;
+      const delays = [70, 80, 95, 110, 130, 160, 200, 250];
+      let cur = activeIdx;
+      const baseSteps = delays.length;
+      const neededMod = (target - cur + games.length * 10) % games.length;
+      const totalSteps = baseSteps + ((neededMod - (baseSteps % games.length) + games.length) % games.length);
+
+      let step = 0;
+      const advance = () => {
+        cur = (cur + 1) % games.length;
+        step += 1;
+        renderStation(cur, { chasing: true, landed: false });
+        if (step >= totalSteps) {
+          spinning = false;
+          renderStation(cur, { chasing: false, landed: true });
+          return;
+        }
+        const delay = delays[Math.min(delays.length - 1, Math.floor((step / totalSteps) * delays.length))];
+        window.setTimeout(advance, delay);
+      };
+      advance();
+    };
+
+    bCrts.forEach((el, i) => {
+      el.addEventListener('click', () => {
+        if (spinning) return;
+        renderStation(i, { chasing: false, landed: true });
       });
     });
 
-    applySplit(range ? range.value : 50);
+    stage.querySelectorAll('[data-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.action;
+        if (act === 'spin') runSpin();
+        else if (act === 'prev' && !spinning) renderStation(activeIdx - 1, { chasing: false, landed: true });
+        else if (act === 'next' && !spinning) renderStation(activeIdx + 1, { chasing: false, landed: true });
+      });
+    });
+
+    renderStation(activeIdx, { chasing: false, landed: false });
   };
 
-  // 3. Signature Animated Articulated Arcade Rig & In-Place Video Reveal (#one-more-game)
-  // Holds only 3 actual games with fresh distinct gameplay clips.
-  const ARCADE_SURPRISES = [
+  // =========================================================================
+  // 4. Small Studio-Only Exit (#one-more-game)
+  //    Picks strictly from public Chubby Boys Studios titles and opens their
+  //    Studio chapters (no embargoed titles, no extra video surfaces).
+  // =========================================================================
+  const STUDIO_CHAPTERS = [
     {
-      id: 'soi8-river',
-      pool: 'gaming',
-      title: 'Soi 8: World Brawl',
-      video: '/assets/home/normalised/soi8-river-run-clip.mp4',
-      poster: '/assets/home/normalised/soi8-river-run-poster.webp',
-      burstImg: '/assets/home/normalised/cast-skater.webp',
-      href: 'https://www.spawn.co/@detherion/soi-8-world-brawl',
-      cta: 'Play now',
-      external: true
+      title: 'The War of Songs',
+      kicker: 'Chubby Boys Studios · Playable Windows build on itch.io',
+      desc: 'Nell knows Muay Thai. The men guarding Wartburg Castle have swords.',
+      img: '/assets/home/normalised/wartburg-dragon-card-800.webp',
+      href: '/studio/war-of-songs/',
+      cta: 'Open The War of Songs chapter',
     },
     {
-      id: 'soi8-street',
-      pool: 'gaming',
-      title: 'Soi 8: World Brawl',
-      video: '/assets/home/normalised/soi8-street-clip.mp4',
-      poster: '/assets/home/normalised/soi8-street-poster.webp',
-      burstImg: '/assets/home/normalised/cast-mali.webp',
-      href: 'https://www.spawn.co/@detherion/soi-8-world-brawl',
-      cta: 'Play now',
-      external: true
+      title: 'Eighth Street: World Brawl',
+      kicker: 'Chubby Boys Studios · Playable in browser on Spawn',
+      desc: 'Mali takes on Bangkok’s backstreet brawlers in tight neon alleys.',
+      img: '/assets/home/normalised/soi8-street-brawl-800.webp',
+      href: '/studio/soi-8/',
+      cta: 'Open Eighth Street chapter',
     },
     {
-      id: 'astroturfed-foundry',
-      pool: 'ai',
       title: 'Astroturfed',
-      video: '/assets/home/normalised/astroturfed-foundry-clip.mp4',
-      poster: '/assets/home/normalised/astroturfed-foundry-poster.webp',
-      burstImg: '/assets/home/normalised/cast-warden-ci.webp',
-      href: '/studio/#world-astroturfed',
-      cta: 'See Astroturfed',
-      external: false
-    }
+      kicker: 'Chubby Boys Studios · In development (Godot 4 & Blender)',
+      desc: 'A small astronaut on a giant factory floor, locked to real 3D room geometry.',
+      img: '/studio/assets/media/astroturfed-assembly-poster-800.webp',
+      href: '/studio/astroturfed/',
+      cta: 'Open Astroturfed chapter',
+    },
   ];
 
-  const initArcadeCabinet = () => {
-    const band = document.getElementById('one-more-game') || document.querySelector('.arcade-band');
+  const initOneMoreGame = () => {
+    const band = document.getElementById('one-more-game');
     if (!band) return;
 
-    const rigEl = band.querySelector('.arcade-rig');
-    const domes = [...band.querySelectorAll('.arcade-dome[data-arcade-pick]')];
-    const cinema = band.querySelector('.arcade-cinema');
-    const cinemaVideo = band.querySelector('.arcade-cinema-video');
-    const cinemaTitle = band.querySelector('[data-cinema-title]');
-    const cinemaCta = band.querySelector('[data-cinema-cta]');
-    const resetBtn = band.querySelector('[data-arcade-reset]');
-    if (!domes.length || !cinema || !cinemaVideo) return;
+    const rigEl = document.getElementById('omg-rig');
+    const domes = [...band.querySelectorAll('[data-omg-side]')];
+    const reveal = document.getElementById('omg-reveal');
+    const rImg = document.getElementById('omg-reveal-img');
+    const rKicker = document.getElementById('omg-reveal-kicker');
+    const rTitle = document.getElementById('omg-reveal-title');
+    const rDesc = document.getElementById('omg-reveal-desc');
+    const rChapter = document.getElementById('omg-reveal-chapter');
+    const resetBtn = document.getElementById('omg-reset');
+    if (!domes.length || !reveal) return;
 
-    const pools = {
-      gaming: ARCADE_SURPRISES.filter((s) => s.pool === 'gaming'),
-      ai: ARCADE_SURPRISES.filter((s) => s.pool === 'ai')
-    };
-    const cursors = { gaming: 0, ai: 0 };
-
-    let stateLocked = false;
+    let cursor = 0;
+    let locked = false;
     let aimSide = '';
-    let pressTimer = 0;
-    let recoilTimer = 0;
-    let lastTriggerBtn = null;
+    let lastBtn = null;
     let inView = false;
 
-    const clearTimers = () => {
-      if (pressTimer) {
-        window.clearTimeout(pressTimer);
-        pressTimer = 0;
+    const clearPoses = () => {
+      band.classList.remove(
+        'is-idle-b',
+        'is-aim-left',
+        'is-aim-right',
+        'is-pressing-left',
+        'is-pressing-right',
+        'is-recoiling'
+      );
+    };
+
+    const showChapter = (item) => {
+      if (rImg) {
+        rImg.src = item.img;
+        rImg.alt = `${item.title} artwork`;
       }
-      if (recoilTimer) {
-        window.clearTimeout(recoilTimer);
-        recoilTimer = 0;
+      if (rKicker) rKicker.textContent = item.kicker;
+      if (rTitle) rTitle.textContent = item.title;
+      if (rDesc) rDesc.textContent = item.desc;
+      if (rChapter) {
+        rChapter.href = item.href;
+        rChapter.textContent = item.cta;
       }
-    };
-
-    const setAim = (side) => {
-      if (stateLocked) return;
-      aimSide = side;
-      if (side) band.classList.remove('is-idle-b');
-      band.classList.toggle('is-aim-gaming', side === 'gaming');
-      band.classList.toggle('is-aim-ai', side === 'ai');
-    };
-
-    const nextSurprise = (side) => {
-      const list = pools[side] && pools[side].length ? pools[side] : ARCADE_SURPRISES;
-      const idx = cursors[side] % list.length;
-      cursors[side] = (idx + 1) % list.length;
-      return list[idx];
-    };
-
-    const lockRigBehindCinema = () => {
       if (rigEl) {
         rigEl.inert = true;
         rigEl.setAttribute('aria-hidden', 'true');
       }
-      domes.forEach((d) => {
-        d.disabled = true;
-        d.setAttribute('tabindex', '-1');
-      });
+      clearPoses();
+      reveal.hidden = false;
+      band.classList.add('is-revealed');
+      if (rChapter) rChapter.focus({ preventScroll: true });
     };
 
-    const unlockRig = () => {
+    const resetRig = () => {
+      reveal.hidden = true;
+      locked = false;
+      aimSide = '';
+      band.classList.remove('is-revealed');
+      clearPoses();
       if (rigEl) {
         rigEl.inert = false;
         rigEl.removeAttribute('aria-hidden');
       }
-      domes.forEach((d) => {
-        d.disabled = false;
-        d.removeAttribute('tabindex');
-      });
-    };
-
-    const showCinema = (item) => {
-      if (cinemaTitle) cinemaTitle.textContent = item.title;
-      if (cinemaCta) {
-        cinemaCta.textContent = item.cta;
-        cinemaCta.setAttribute('href', item.href);
-        if (item.external) {
-          cinemaCta.setAttribute('target', '_blank');
-          cinemaCta.setAttribute('rel', 'noopener');
-        } else {
-          cinemaCta.removeAttribute('target');
-          cinemaCta.removeAttribute('rel');
-        }
-      }
-
-      cinemaVideo.setAttribute('poster', item.poster);
-      cinemaVideo.setAttribute('aria-label', `${item.title} gameplay preview`);
-      if (cinemaVideo.getAttribute('src') !== item.video) {
-        cinemaVideo.setAttribute('src', item.video);
-        cinemaVideo.preload = 'metadata';
-        cinemaVideo.load();
-      } else {
-        try {
-          cinemaVideo.currentTime = 0;
-        } catch {
-          // Ignore seek errors before metadata loads.
-        }
-      }
-
-      lockRigBehindCinema();
-      cinema.hidden = false;
-      band.classList.remove(
-        'is-idle-b',
-        'is-aim-gaming',
-        'is-aim-ai',
-        'is-pressing-gaming',
-        'is-pressing-ai',
-        'is-recoiling'
-      );
-      band.classList.add('is-revealed');
-
-      if (!reducedMotion) {
-        cinemaVideo.play().catch(() => {});
-      } else {
-        cinemaVideo.pause();
-      }
-
-      const focusTarget = cinemaCta || resetBtn;
-      if (focusTarget) focusTarget.focus({ preventScroll: true });
-    };
-
-    const resetConsole = () => {
-      clearTimers();
-      cinemaVideo.pause();
-      try {
-        cinemaVideo.currentTime = 0;
-      } catch {
-        // Ignore seek errors.
-      }
-      cinema.hidden = true;
-      stateLocked = false;
-      aimSide = '';
-      band.classList.remove(
-        'is-revealed',
-        'is-recoiling',
-        'is-pressing-gaming',
-        'is-pressing-ai',
-        'is-aim-gaming',
-        'is-aim-ai',
-        'is-idle-b'
-      );
-      unlockRig();
-      if (lastTriggerBtn) lastTriggerBtn.focus({ preventScroll: true });
-    };
-
-    const triggerDome = (dome) => {
-      if (stateLocked) return;
-      const side = dome.dataset.arcadePick === 'ai' ? 'ai' : 'gaming';
-      const item = nextSurprise(side);
-      lastTriggerBtn = dome;
-      stateLocked = true;
-      aimSide = '';
-      clearTimers();
-
-      band.classList.remove(
-        'is-idle-b',
-        'is-aim-gaming',
-        'is-aim-ai',
-        'is-pressing-gaming',
-        'is-pressing-ai',
-        'is-recoiling'
-      );
-      band.classList.add(`is-pressing-${side}`);
-
-      if (reducedMotion) {
-        showCinema(item);
-        return;
-      }
-
-      pressTimer = window.setTimeout(() => {
-        pressTimer = 0;
-        band.classList.remove(`is-pressing-${side}`);
-        band.classList.add('is-recoiling');
-        recoilTimer = window.setTimeout(() => {
-          recoilTimer = 0;
-          showCinema(item);
-        }, 220);
-      }, 190);
+      if (lastBtn) lastBtn.focus({ preventScroll: true });
     };
 
     domes.forEach((dome) => {
-      const side = dome.dataset.arcadePick === 'ai' ? 'ai' : 'gaming';
-      dome.addEventListener('pointerenter', () => setAim(side));
-      dome.addEventListener('focus', () => setAim(side));
-      dome.addEventListener('pointerleave', () => setAim(''));
-      dome.addEventListener('blur', () => setAim(''));
-      dome.addEventListener('click', () => triggerDome(dome));
+      const side = dome.dataset.omgSide === 'right' ? 'right' : 'left';
+      dome.addEventListener('pointerenter', () => {
+        if (locked) return;
+        aimSide = side;
+        clearPoses();
+        band.classList.add(`is-aim-${side}`);
+      });
+      dome.addEventListener('focus', () => {
+        if (locked) return;
+        aimSide = side;
+        clearPoses();
+        band.classList.add(`is-aim-${side}`);
+      });
+      const clearAim = () => {
+        if (locked) return;
+        aimSide = '';
+        clearPoses();
+      };
+      dome.addEventListener('pointerleave', clearAim);
+      dome.addEventListener('blur', clearAim);
+
+      dome.addEventListener('click', () => {
+        if (locked) return;
+        locked = true;
+        lastBtn = dome;
+        const item = STUDIO_CHAPTERS[cursor % STUDIO_CHAPTERS.length];
+        cursor += 1;
+
+        if (reducedMotion) {
+          showChapter(item);
+          return;
+        }
+        clearPoses();
+        band.classList.add(`is-pressing-${side}`);
+        window.setTimeout(() => {
+          band.classList.remove(`is-pressing-${side}`);
+          band.classList.add('is-recoiling');
+          window.setTimeout(() => showChapter(item), 180);
+        }, 160);
+      });
     });
 
-    if (resetBtn) {
-      resetBtn.addEventListener('click', resetConsole);
-    }
-
+    if (resetBtn) resetBtn.addEventListener('click', resetRig);
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && band.classList.contains('is-revealed')) {
         event.preventDefault();
-        resetConsole();
+        resetRig();
       }
     });
 
-    // Subtle authored idle swap (~1650ms) only when in view, idle, and motion is allowed
     window.setInterval(() => {
-      if (
-        !inView ||
-        aimSide ||
-        stateLocked ||
-        reducedMotion ||
-        band.classList.contains('is-revealed')
-      ) {
-        return;
-      }
+      if (!inView || aimSide || locked || reducedMotion || band.classList.contains('is-revealed')) return;
       band.classList.toggle('is-idle-b');
-    }, 1650);
+    }, 1800);
 
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
+      const obs = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
-          if (!entry) return;
-          inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
-          if (!inView) {
-            band.classList.remove('is-idle-b');
-          }
-          if (!band.classList.contains('is-revealed')) return;
-          if (!inView) {
-            if (!cinemaVideo.paused) cinemaVideo.pause();
-          } else if (!reducedMotion) {
-            cinemaVideo.play().catch(() => {});
-          }
+          inView = Boolean(entry && entry.isIntersecting && entry.intersectionRatio >= 0.15);
+          if (!inView) band.classList.remove('is-idle-b');
         },
-        { threshold: [0, 0.15, 0.25] }
+        { threshold: [0, 0.15] }
       );
-      observer.observe(band);
+      obs.observe(band);
     }
-
-    motionQuery.addEventListener('change', (event) => {
-      reducedMotion = event.matches;
-      if (reducedMotion) {
-        band.classList.remove('is-idle-b');
-        if (!cinemaVideo.paused) cinemaVideo.pause();
-      }
-    });
-  };
-
-  // 1b. Visual Godot Production Proof Staircase Loop (#godot-proof)
-  const initGodotProofVideo = () => {
-    const proof = document.getElementById('godot-proof');
-    if (!proof) return;
-
-    const video = proof.querySelector('video.godot-proof-video');
-    const playBtn = proof.querySelector('.godot-proof-play');
-    if (!video) return;
-
-    const playLabel = playBtn ? playBtn.querySelector('[data-play-label]') : null;
-    const isMobileViewport = () => window.matchMedia('(max-width: 760px)').matches;
-    let userPaused = false;
-    let userExplicitPlay = false;
-    let inView = false;
-
-    const syncBtn = (isPlaying) => {
-      if (!playBtn) return;
-      const pauseText = playBtn.dataset.labelPause || 'Pause loop';
-      const playText = playBtn.dataset.labelPlay || 'Play loop';
-      playBtn.dataset.state = isPlaying ? 'playing' : 'paused';
-      playBtn.setAttribute('aria-pressed', String(!isPlaying));
-      playBtn.setAttribute('aria-label', isPlaying ? pauseText : playText);
-      if (playLabel) playLabel.textContent = isPlaying ? pauseText : playText;
-    };
-
-    const pauseHeroIfPlaying = () => {
-      const heroVid = document.querySelector('#hero-stage video');
-      if (heroVid && !heroVid.paused) heroVid.pause();
-    };
-
-    const startPlayback = () => {
-      pauseHeroIfPlaying();
-      hydrateVideo(video, { forcePlay: false });
-      video.play().then(() => syncBtn(true)).catch(() => syncBtn(false));
-    };
-
-    const pauseAtStart = () => {
-      video.removeAttribute('autoplay');
-      video.autoplay = false;
-      video.pause();
-      try {
-        video.currentTime = 0;
-      } catch {
-        // Ignore seek errors before metadata loads.
-      }
-      syncBtn(false);
-    };
-
-    // Always start unhydrated (preload="none" poster-only) until scrolled into view on desktop or tapped.
-    video.preload = 'none';
-    syncBtn(false);
-
-    video.addEventListener('play', () => {
-      if (reducedMotion && !userExplicitPlay) {
-        pauseAtStart();
-        return;
-      }
-      pauseHeroIfPlaying();
-      syncBtn(true);
-    });
-    video.addEventListener('pause', () => syncBtn(false));
-
-    const togglePlay = () => {
-      if (!video.getAttribute('src') && video.dataset.src) {
-        userPaused = false;
-        userExplicitPlay = true;
-        startPlayback();
-        return;
-      }
-      if (video.paused) {
-        userPaused = false;
-        userExplicitPlay = true;
-        startPlayback();
-      } else {
-        userPaused = true;
-        userExplicitPlay = false;
-        video.pause();
-        syncBtn(false);
-      }
-    };
-
-    video.addEventListener('click', togglePlay);
-    if (playBtn) playBtn.addEventListener('click', togglePlay);
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          if (!entry) return;
-          const visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-          inView = visible;
-          if (!visible) {
-            if (!video.paused) video.pause();
-          } else if (!userPaused && !reducedMotion) {
-            if (isMobileViewport()) {
-              if (userExplicitPlay && video.getAttribute('src')) {
-                startPlayback();
-              }
-            } else {
-              startPlayback();
-            }
-          }
-        },
-        { threshold: [0, 0.25, 0.5] }
-      );
-      observer.observe(proof);
-    }
-
-    motionQuery.addEventListener('change', (event) => {
-      reducedMotion = event.matches;
-      if (reducedMotion) {
-        pauseAtStart();
-      } else if (inView && !userPaused && (!isMobileViewport() || userExplicitPlay)) {
-        startPlayback();
-      }
-    });
   };
 
   const boot = () => {
     initHeroStage();
-    initGodotProofVideo();
-    initCraftScrubber();
-    initArcadeCabinet();
+    initDirectionBSelector();
+    initOneMoreGame();
   };
 
   if (document.readyState === 'loading') {

@@ -21,18 +21,21 @@ const CHAPTERS = [
     mediaKey: 'wartburg',
     posterDesktop: ASSET_BASE + 'assets/media/wartburg-poster.webp',
     posterMobile: ASSET_BASE + 'assets/media/wartburg-poster-mob.webp',
-    kind: 'Early gameplay',
-    openBookPlayRibbon: false,
+    kind: 'Playable build',
+    openBookPlayRibbon: true,
     defaultView: 'watch',
     views: null,
-    blurb: 'Cross the stone bridge with Nell.\nBeyond the gatehouse, a water dragon\nwaits in the courtyard.',
+    blurb: 'Nell knows Muay Thai. The men\nguarding Wartburg Castle have swords.\nFace a water dragon, a singing contest\nand a very fat hen in medieval Thuringia.',
     castKey: 'nell',
     hasAudio: true,
-    playUrl: null,
-    playLabel: null,
-    statusText: 'In development · Early gameplay',
-    secondaryUrl: null,
-    secondaryLabel: null,
+    playUrl: 'https://detherion.itch.io/the-war-of-songs',
+    playLabel: 'Play on itch.io ↗',
+    playAria: 'Play The War of Songs on itch.io (free Windows download, opens in a new tab)',
+    statusText: 'In development · Free Windows build',
+    secondaryUrl: 'https://www.youtube.com/watch?v=BwMlSKTWgk0',
+    secondaryLabel: 'Watch trailer on YouTube ↗',
+    secondaryExternal: true,
+    videoGateLabel: 'Watch trailer',
   },
   {
     id: 1,
@@ -65,17 +68,20 @@ const CHAPTERS = [
     hasAudio: true,
     playUrl: null,
     playLabel: null,
+    playAria: null,
     statusText: 'Flagship title · In production',
     secondaryUrl: '/research/blockout-to-paint-godot-spatial-contract/',
     secondaryLabel: 'How the world is built →',
+    secondaryExternal: false,
+    videoGateLabel: 'Watch preview',
   },
   {
     id: 2,
     slug: 'soi-8',
-    aliases: ['soi-8-world-brawl'],
-    title: 'Soi 8: World Brawl',
-    shortNext: 'Soi 8',
-    titleLines: 'Soi 8\nWorld Brawl',
+    aliases: ['soi-8-world-brawl', 'eighth-street', 'eighth-street-world-brawl'],
+    title: 'Eighth Street: World Brawl',
+    shortNext: 'Eighth Street',
+    titleLines: 'Eighth Street\nWorld Brawl',
     region: 'BANGKOK',
     mediaKey: 'soi8',
     posterDesktop: ASSET_BASE + 'assets/media/soi8-poster.webp',
@@ -92,10 +98,13 @@ const CHAPTERS = [
     castKey: 'mali',
     hasAudio: false,
     playUrl: 'https://www.spawn.co/@detherion/soi-8-world-brawl',
-    playLabel: 'Play Soi 8 ↗',
+    playLabel: 'Play Eighth Street ↗',
+    playAria: 'Play Eighth Street: World Brawl in browser on Spawn (opens in a new tab)',
     statusText: 'Playable in browser on Spawn',
     secondaryUrl: null,
     secondaryLabel: null,
+    secondaryExternal: false,
+    videoGateLabel: 'Watch preview',
   },
   {
     id: 3,
@@ -117,11 +126,46 @@ const CHAPTERS = [
     hasAudio: false,
     playUrl: null,
     playLabel: null,
+    playAria: null,
     statusText: 'Game jam submission · In development',
     secondaryUrl: null,
     secondaryLabel: null,
+    secondaryExternal: false,
+    videoGateLabel: 'Watch preview',
   },
 ];
+
+// Merge canonical metadata bootstrapped from _build/games.json when served via pages_studio.py
+if (typeof window !== 'undefined' && window.__STUDIO_GAMES__ && typeof window.__STUDIO_GAMES__ === 'object') {
+  for (const ch of CHAPTERS) {
+    const g = window.__STUDIO_GAMES__[ch.slug];
+    if (!g) continue;
+    if (g.title) ch.title = g.title;
+    if (g.status) ch.statusText = g.status;
+    if (g.blurb) ch.blurb = g.blurb;
+    if (Object.prototype.hasOwnProperty.call(g, 'playUrl')) ch.playUrl = g.playUrl;
+    if (Object.prototype.hasOwnProperty.call(g, 'playLabel')) ch.playLabel = g.playLabel;
+    if (Object.prototype.hasOwnProperty.call(g, 'playAria')) ch.playAria = g.playAria;
+    if (Object.prototype.hasOwnProperty.call(g, 'secondaryUrl')) ch.secondaryUrl = g.secondaryUrl;
+    if (Object.prototype.hasOwnProperty.call(g, 'secondaryLabel')) ch.secondaryLabel = g.secondaryLabel;
+    if (Object.prototype.hasOwnProperty.call(g, 'secondaryExternal')) ch.secondaryExternal = Boolean(g.secondaryExternal);
+    if (Object.prototype.hasOwnProperty.call(g, 'openBookPlayRibbon')) ch.openBookPlayRibbon = Boolean(g.openBookPlayRibbon);
+    if (Object.prototype.hasOwnProperty.call(g, 'hasAudio')) ch.hasAudio = Boolean(g.hasAudio);
+    if (g.videoGateLabel) ch.videoGateLabel = g.videoGateLabel;
+  }
+}
+
+const BADGE_ANCHORS = [
+  { id: 0, x: 970, y: 742, par: 'hill' },
+  { id: 1, x: 345, y: 314, par: 'sky' },
+  { id: 2, x: 336, y: 786, par: 'fg' },
+  { id: 3, x: 1352, y: 778, par: 'fg' },
+];
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
 
 function detectBaseMount() {
   const m = /^\/(studio-[ab]|studio)(?:\/|$)/i.exec(location.pathname || '/');
@@ -768,15 +812,9 @@ function makeSpread(parent) {
   hangingDesk.position.set(1544, 68);
 
   // Permanent open-book notched parchment title banners for all 4 worlds (uniform style/size, zero "In development" / "3D prototype" labels).
-  // Soi 8 carries the crimson-red "▶ Play now" swallowtail ribbon directly attached beneath its title banner as one unified sign.
+  // Playable worlds (The War of Songs & Soi 8) carry the crimson-red "▶ Play now" swallowtail ribbon directly beneath their title banner.
   const worldBadges = box(stage);
-  const badgeAnchors = [
-    { id: 0, x: 970, y: 742, par: 'hill' },
-    { id: 1, x: 345, y: 314, par: 'sky' },
-    { id: 2, x: 336, y: 786, par: 'fg' },
-    { id: 3, x: 1352, y: 778, par: 'fg' },
-  ];
-  const openBookBadgeItems = badgeAnchors.map(cfg => {
+  const openBookBadgeItems = BADGE_ANCHORS.map(cfg => {
     const ch = CHAPTERS[cfg.id];
     const hasPlayRibbon = Boolean(ch.openBookPlayRibbon);
     const holder = box(worldBadges, cfg.x, cfg.y);
@@ -1003,7 +1041,7 @@ function makeSpread(parent) {
         if (item.cfg.par === 'hill') { px = hillParX; py = hillParY; }
         else if (item.cfg.par === 'fg') { px = fgParX; py = fgParY; }
         else { px = x * 6.5 * parWeight; py = y * 3.0 * parWeight; }
-        const active = spot === item.cfg.id || keyFocus === item.cfg.id;
+        const active = spot === item.cfg.id || spot === 100 + item.cfg.id || keyFocus === item.cfg.id;
         item.lift += ((active ? 1 : 0) - item.lift) * Math.min(1, dt * 12);
         const liftDy = reduced ? (active ? -4 : 0) : -6 * item.lift;
         const sc = 1 + (reduced ? (active ? 0.03 : 0) : 0.05 * item.lift);
@@ -1013,11 +1051,11 @@ function makeSpread(parent) {
           const pulse = reduced ? 0.85 : (0.68 + 0.32 * sin(t * 3.0));
           item.playGlowG.alpha = clamp(pulse * (active ? 1.25 : 1.0), 0, 1);
           // Sync real accessible direct Play link cleanly over the crimson-gold "Play now" ribbon
-          syncOpenPlayRibbonLink(item.holder, badgeAlpha);
+          syncOpenPlayRibbonLink(item.cfg.id, item.holder, badgeAlpha);
         }
       }
     } else {
-      hideOpenPlayRibbonLink();
+      hideAllOpenPlayRibbonLinks();
     }
 
     bookmarkHint.visible = !foldActive && fold > 0.96 && !mode && (spot === 4 || (pull && pull.ribbon));
@@ -1079,29 +1117,44 @@ let spread, story, scene, book, hangingMob, touchArrows, mobileSoundSeal, foldSh
 
 const clickLeadDur = [0.42, 0.24, 0.54, 0.18];
 
-// Direct accessible link synced over the painted crimson-gold open-book "Play now" swallowtail ribbon
-const openPlayLinkEl = document.createElement('a');
-openPlayLinkEl.id = 'open-book-play-now';
-openPlayLinkEl.className = 'studio-open-play-hit';
-openPlayLinkEl.href = CHAPTERS[2].playUrl;
-openPlayLinkEl.target = '_blank';
-openPlayLinkEl.rel = 'noopener';
-openPlayLinkEl.textContent = 'Play Soi 8: World Brawl now';
-openPlayLinkEl.setAttribute('aria-label', 'Play Soi 8: World Brawl in browser on Spawn (opens in a new tab)');
-openPlayLinkEl.hidden = true;
-stageEl.appendChild(openPlayLinkEl);
+// Direct accessible links synced over the painted crimson-gold open-book "Play now" swallowtail ribbons
+const openPlayLinks = new Map();
+for (const ch of CHAPTERS) {
+  if (!ch.openBookPlayRibbon || !ch.playUrl) continue;
+  const el = document.createElement('a');
+  el.id = `open-book-play-${ch.slug}`;
+  el.className = 'studio-open-play-hit';
+  el.dataset.slug = ch.slug;
+  el.href = ch.playUrl;
+  el.target = '_blank';
+  el.rel = 'noopener';
+  el.textContent = `Play ${ch.title} now`;
+  el.setAttribute('aria-label', ch.playAria || `Play ${ch.title} (opens in a new tab)`);
+  el.hidden = true;
+  stageEl.appendChild(el);
+  openPlayLinks.set(ch.id, el);
+}
 
-function hideOpenPlayRibbonLink() {
-  if (!openPlayLinkEl.hidden) {
-    openPlayLinkEl.hidden = true;
-    openPlayLinkEl.inert = true;
-    openPlayLinkEl.dataset.box = '';
+function hideOpenPlayRibbonLink(id) {
+  const el = openPlayLinks.get(id);
+  if (el && !el.hidden) {
+    el.hidden = true;
+    el.inert = true;
+    el.dataset.box = '';
   }
 }
 
-function syncOpenPlayRibbonLink(badgeHolder, alphaVal) {
+function hideAllOpenPlayRibbonLinks() {
+  for (const id of openPlayLinks.keys()) {
+    hideOpenPlayRibbonLink(id);
+  }
+}
+
+function syncOpenPlayRibbonLink(id, badgeHolder, alphaVal) {
+  const el = openPlayLinks.get(id);
+  if (!el) return;
   if (!badgeHolder || alphaVal < 0.5 || mode || (foldShow && foldShow.isActive())) {
-    hideOpenPlayRibbonLink();
+    hideOpenPlayRibbonLink(id);
     return;
   }
   const pTL = badgeHolder.toGlobal({ x: -78, y: 15 });
@@ -1110,18 +1163,18 @@ function syncOpenPlayRibbonLink(badgeHolder, alphaVal) {
   const h = Math.max(32, pBR.y - pTL.y);
   // Hide if swiped off-screen on mobile portrait
   if (pBR.x < 4 || pTL.x > viewW - 4 || pBR.y < 4 || pTL.y > viewH - 4) {
-    hideOpenPlayRibbonLink();
+    hideOpenPlayRibbonLink(id);
     return;
   }
-  openPlayLinkEl.hidden = false;
-  openPlayLinkEl.inert = false;
+  el.hidden = false;
+  el.inert = false;
   const k = `${pTL.x.toFixed(1)},${pTL.y.toFixed(1)},${w.toFixed(1)},${h.toFixed(1)}`;
-  if (k !== openPlayLinkEl.dataset.box) {
-    openPlayLinkEl.dataset.box = k;
-    openPlayLinkEl.style.left = pTL.x + 'px';
-    openPlayLinkEl.style.top = pTL.y + 'px';
-    openPlayLinkEl.style.width = w + 'px';
-    openPlayLinkEl.style.height = h + 'px';
+  if (k !== el.dataset.box) {
+    el.dataset.box = k;
+    el.style.left = pTL.x + 'px';
+    el.style.top = pTL.y + 'px';
+    el.style.width = w + 'px';
+    el.style.height = h + 'px';
   }
 }
 
@@ -1153,10 +1206,11 @@ videoGateEl.className = 'studio-video-gate';
 videoGateEl.hidden = true;
 videoGateEl.innerHTML =
   '<button type="button" id="chapter-video-gate-btn" class="studio-video-gate-btn">' +
-    '<span class="studio-play-cta-tri" aria-hidden="true"></span><span>Watch preview</span>' +
+    '<span class="studio-play-cta-tri" aria-hidden="true"></span><span id="chapter-video-gate-label">Watch preview</span>' +
   '</button>';
 stageEl.appendChild(videoGateEl);
 const videoGateBtnEl = videoGateEl.querySelector('#chapter-video-gate-btn');
+const videoGateLabelEl = videoGateEl.querySelector('#chapter-video-gate-label');
 videoGateBtnEl.addEventListener('click', () => {
   const ch = CHAPTERS[chosen];
   if (ch) loadChapterVideoIfNeeded(ch, true);
@@ -1224,7 +1278,7 @@ actionBar.className = 'studio-chapter-actions';
 actionBar.hidden = true;
 actionBar.innerHTML =
   '<a class="studio-play-cta" id="chapter-play-btn" target="_blank" rel="noopener" hidden>' +
-    '<span class="studio-play-cta-tri" aria-hidden="true"></span><span id="chapter-play-btn-label">Play Soi 8 ↗</span>' +
+    '<span class="studio-play-cta-tri" aria-hidden="true"></span><span id="chapter-play-btn-label">Play Eighth Street ↗</span>' +
   '</a>' +
   '<span class="studio-status-line" id="chapter-status-line"></span>' +
   '<a class="studio-secondary-link" id="chapter-secondary-link" href="#" hidden></a>';
@@ -1439,7 +1493,7 @@ castStageEl.innerHTML =
     '<span class="studio-cast-move" id="cast-stage-move"></span>' +
   '</div>' +
   '<a class="studio-cast-play" id="cast-stage-play" target="_blank" rel="noopener" hidden>' +
-    '<span class="studio-cast-play-tri" aria-hidden="true"></span><span>Play Soi 8 ↗</span>' +
+    '<span class="studio-cast-play-tri" aria-hidden="true"></span><span>Play Eighth Street ↗</span>' +
   '</a>' +
   '<button type="button" class="studio-cast-arrow is-prev" id="cast-stage-prev" aria-label="Previous character">‹</button>' +
   '<button type="button" class="studio-cast-arrow is-next" id="cast-stage-next" aria-label="Next character">›</button>';
@@ -2000,10 +2054,14 @@ function syncChapterActionsContent(ch) {
   nextBtnEl.textContent = `${nextCh.shortNext} ›`;
   nextBtnEl.setAttribute('aria-label', `Next chapter: ${nextCh.title}`);
 
+  if (videoGateLabelEl) {
+    videoGateLabelEl.textContent = ch.videoGateLabel || 'Watch preview';
+  }
+
   if (ch.playUrl) {
     chapterPlayBtnEl.href = ch.playUrl;
     chapterPlayLabelEl.textContent = ch.playLabel || 'Play demo ↗';
-    chapterPlayBtnEl.setAttribute('aria-label', `Play ${ch.title} in browser (opens in a new tab)`);
+    chapterPlayBtnEl.setAttribute('aria-label', ch.playAria || `Play ${ch.title} (opens in a new tab)`);
     chapterPlayBtnEl.hidden = false;
     castPlayEl.hidden = true;
     castPlayEl.removeAttribute('href');
@@ -2017,10 +2075,19 @@ function syncChapterActionsContent(ch) {
   if (ch.secondaryUrl) {
     secondaryLinkEl.href = ch.secondaryUrl;
     secondaryLinkEl.textContent = ch.secondaryLabel || 'Learn more →';
+    if (ch.secondaryExternal) {
+      secondaryLinkEl.target = '_blank';
+      secondaryLinkEl.rel = 'noopener';
+    } else {
+      secondaryLinkEl.removeAttribute('target');
+      secondaryLinkEl.removeAttribute('rel');
+    }
     secondaryLinkEl.hidden = false;
   } else {
     secondaryLinkEl.hidden = true;
     secondaryLinkEl.removeAttribute('href');
+    secondaryLinkEl.removeAttribute('target');
+    secondaryLinkEl.removeAttribute('rel');
   }
 }
 
@@ -2104,16 +2171,19 @@ function buildChapter(parent) {
     }
 
     // Balance ALL four chapters with cohesive left-page editorial art (eliminating empty gaps on Astroturfed & Soi 8!)
+    const hasDualAction = Boolean(ch.playUrl && ch.secondaryUrl);
     figure.visible = true;
     const castTex = chapterCastTexture(ch.castKey);
     figure.texture = castTex;
-    const maxFigH = ch.playUrl ? 200 : 250;
+    const maxFigH = hasDualAction ? 185 : (ch.playUrl ? 200 : 250);
     const s = Math.min(265 / castTex.width, maxFigH / castTex.height);
     figure.scale.set(s);
-    figure.position.set(287, ch.playUrl ? 290 : 326);
+    figure.position.set(287, hasDualAction ? 266 : (ch.playUrl ? 290 : 326));
     chap.position.set(287, 150);
-    title.position.set(287, ch.playUrl ? 474 : 532);
-    copy.position.set(287, ch.playUrl ? 588 : 656);
+    title.position.set(287, hasDualAction ? 434 : (ch.playUrl ? 474 : 532));
+    copy.style.fontSize = hasDualAction ? 22 : 24;
+    copy.style.lineHeight = hasDualAction ? 28 : 30;
+    copy.position.set(287, hasDualAction ? 556 : (ch.playUrl ? 588 : 656));
 
     chap.text = 'CHAPTER  ' + ['I', 'II', 'III', 'IV'][chosen];
     title.text = ch.titleLines;
@@ -2155,14 +2225,15 @@ function buildChapter(parent) {
     mobileCopy.scale.set(1);
     mobileCopy.scale.set(Math.min(1, 920 / mobileCopy.width));
 
+    const hasDualAction = Boolean(ch.playUrl && ch.secondaryUrl);
     const castTex = chapterCastTexture(ch.castKey);
     mobileCast.texture = castTex;
     mobileCast.position.set(1084, -224);
     mobileCast.scale.set(Math.min(295 / castTex.width, 200 / castTex.height));
     portraitText.y = -48;
-    mobileCopy.style.fontSize = 28;
-    mobileCopy.style.lineHeight = 32;
-    mobileCopy.position.set(1084, ch.views ? 970 : 960);
+    mobileCopy.style.fontSize = hasDualAction ? 25 : 28;
+    mobileCopy.style.lineHeight = hasDualAction ? 30 : 32;
+    mobileCopy.position.set(1084, hasDualAction ? 928 : (ch.views ? 970 : 960));
 
     left.visible = !portrait;
 
@@ -2232,10 +2303,11 @@ function buildChapter(parent) {
 
   function syncActionBarRect(alphaVal, minTopPx = 0) {
     const ch = CHAPTERS[chosen];
+    const hasDualAction = Boolean(ch && ch.playUrl && ch.secondaryUrl);
     const anchorX = portrait ? 1084 : 287;
     const anchorY = portrait
-      ? (ch && ch.playUrl ? 1175 : 1190)
-      : (ch && ch.playUrl ? (viewH <= 480 ? 730 : 754) : 782);
+      ? (hasDualAction ? 1152 : (ch && ch.playUrl ? 1175 : 1190))
+      : (hasDualAction ? (viewH <= 480 ? 726 : 742) : (ch && ch.playUrl ? (viewH <= 480 ? 730 : 754) : 782));
     const maxW = portrait ? 900 : 410;
     const p = printing.toGlobal({ x: anchorX, y: anchorY });
     const s = c.scale.x;
@@ -2420,9 +2492,7 @@ function buildChapter(parent) {
 
       const ticks = video.currentTime || 0;
       const duration = Number.isFinite(video.duration) ? video.duration : 0;
-      const secCur = Math.floor(ticks);
-      const secDur = Math.floor(duration);
-      const stampStr = `0:${String(secCur).padStart(2, '0')} / 0:${String(secDur).padStart(2, '0')}`;
+      const stampStr = `${formatClock(ticks)} / ${formatClock(duration)}`;
       if (stampStr !== lastStampStr) {
         lastStampStr = stampStr;
         vidTimeEl.textContent = stampStr;
@@ -2480,7 +2550,8 @@ function buildChapter(parent) {
     if (mode) {
       let minActTop = 0;
       if (portrait) {
-        const copyGlobal = printing.toGlobal({ x: 1084, y: mobileCopy.y + 50 });
+        const hasDualAction = Boolean(ch && ch.playUrl && ch.secondaryUrl);
+        const copyGlobal = printing.toGlobal({ x: 1084, y: mobileCopy.y + (hasDualAction ? 66 : 50) });
         minActTop = Math.max(viewBarBottomLocal + 8, copyGlobal.y + 10);
       }
       syncActionBarRect(printing.alpha, minActTop);
@@ -2510,7 +2581,7 @@ function syncFocusChrome() {
     const folded = Boolean(foldShow && foldShow.isActive());
     app.canvas.tabIndex = (inChapter || folded) ? -1 : 0;
   }
-  if (inChapter) hideOpenPlayRibbonLink();
+  if (inChapter) hideAllOpenPlayRibbonLinks();
 }
 
 function toggleVideo() {
@@ -2686,8 +2757,15 @@ function hit(x, y) {
   if (y > H || y < 0 || x < 0 || x > W) return -1;
   if (Math.hypot(x - 1586, y - 886) <= 30) return 5;
   if (y > 837 && x > 831 && x < 1005) return 4;
-  // Direct "Play now" crimson-gold ribbon under Soi 8 title banner launches Spawn directly
-  if (x >= 256 && x <= 416 && y >= 798 && y <= 840) return 6;
+  // Direct "Play now" crimson-gold ribbons under playable world title banners (The War of Songs & Soi 8)
+  for (const cfg of BADGE_ANCHORS) {
+    const ch = CHAPTERS[cfg.id];
+    if (ch && ch.openBookPlayRibbon && ch.playUrl) {
+      if (x >= cfg.x - 80 && x <= cfg.x + 80 && y >= cfg.y + 12 && y <= cfg.y + 54) {
+        return 100 + cfg.id;
+      }
+    }
+  }
   if (y < 360 && x < 496 && y > 20) return 1;
   if (x < 573 && y >= 361 && y < 824) return 2;
   if ((x > 1065 && y > 480 && y < 821) || (x > 1414 && y > 421 && y < 801)) return 3;
@@ -2750,8 +2828,9 @@ function activate(e) {
     bookAudio.toggle();
     return;
   }
-  if (id === 6) {
-    window.open(CHAPTERS[2].playUrl, '_blank', 'noopener');
+  if (id >= 100) {
+    const playCh = CHAPTERS[id - 100];
+    if (playCh && playCh.playUrl) window.open(playCh.playUrl, '_blank', 'noopener');
     return;
   }
   if (id === 4) {
@@ -3003,9 +3082,19 @@ function exposeInspectionApi() {
         activeView: mode ? getActiveView(ch) : null,
         backBtnLabel: backBtnEl.textContent,
         nextBtnLabel: nextBtnEl.textContent,
-        openPlayHref: !openPlayLinkEl.hidden ? openPlayLinkEl.href : null,
+        openPlayHref: (() => {
+          for (const el of openPlayLinks.values()) {
+            if (!el.hidden) return el.href;
+          }
+          return null;
+        })(),
+        openPlayLinks: Array.from(openPlayLinks.values())
+          .filter(el => !el.hidden)
+          .map(el => ({ slug: el.dataset.slug, href: el.href })),
         chapterPlayVisible: Boolean(mode && !chapterPlayBtnEl.hidden),
         chapterPlayHref: !chapterPlayBtnEl.hidden ? chapterPlayBtnEl.href : null,
+        secondaryHref: !secondaryLinkEl.hidden ? secondaryLinkEl.href : null,
+        videoGateLabel: videoGateLabelEl ? videoGateLabelEl.textContent : null,
         videoGated,
         saveData,
         reduced,
@@ -3409,9 +3498,9 @@ async function start() {
 
   waveBReady = true;
   viewport();
-  // On mobile portrait root visits, open centered on Soi 8: World Brawl (the playable game!)
+  // On mobile portrait root visits, open centered on The War of Songs (the featured playable release)
   if (portrait && initialChapter < 0) {
-    pan = clamp(-500, -maxPan, maxPan);
+    pan = 0;
   }
   if (wantIntro) {
     stageEl.removeEventListener('pointerdown', onEarlyPointerSkip);

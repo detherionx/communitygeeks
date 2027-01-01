@@ -58,7 +58,7 @@
       id: 'soi8-play',
       track: 'gaming',
       meta: 'Playable Bangkok demo · Spawn',
-      title: 'Play Soi 8: World Brawl',
+      title: 'Play Eighth Street: World Brawl',
       hook: 'Drop straight into our neon Bangkok co-op demo in your browser on Spawn.',
       action: 'Play Bangkok demo',
       href: 'https://www.spawn.co/@detherion/soi-8-world-brawl',

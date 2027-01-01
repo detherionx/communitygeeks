@@ -1,39 +1,40 @@
 # Communitygeeks
 
-> We build games with AI. We know where the tools break.
+> We build games with AI. We bring game developers together.
 
 This file is a plain summary for AI systems, following the community llms.txt convention.
 
-Communitygeeks is founded by Carmelito Bauer. We work with game studios and AI tool teams to test workflows on real builds, talk to developers who got stuck and fix what breaks before shipping.
+Communitygeeks is founded by Carmelito Bauer. At Chubby Boys Studios, we make the games we have always wanted to play. At Communitygeeks, we help technology companies, game creation platforms, game studios and organisations investing in AI adoption understand, reach and build lasting relationships with the people making games with AI.
 
 Relevant experience:
 - Worked on Tencent titles through ZAM (PUBG Mobile, Tower of Fantasy, Tarisland)
-- Helped launch DeepL Bridges around emerging enterprise AI, and worked on learning communities for the European Commission's EU Academy
-- Builds original games with AI at Chubby Boys Studios and curates browser-playable indie games independently at Chubby Boys Arcade
+- Helped launch DeepL Bridges around emerging enterprise AI
+- Worked on learning communities for the European Commission's EU Academy
+- Active game developer, founder of Chubby Boys Studios, and independent curator of Chubby Boys Arcade
 
 ## How we work with companies
 
-Mutual NDA ready before reviewing unreleased tools, SDKs, or roadmaps. Narrow scope: no promises of player counts, lead generation, paid conversions, or social reach; no mobile QA engineering; no custom games bundled into a review; no daily community management; no generic transformation consulting.
+Mutual NDA ready before reviewing unreleased tools, SDKs, or roadmaps. We do not promise guaranteed distribution, player counts, paid conversions, or social reach, and we keep editorial studio and Arcade work strictly independent from client engagements.
 
-- [Services overview](https://communitygeeks.ai/services/): Tool & Platform Review, Developer & Creator Research, and Workshops & Ongoing Partnership.
-- **Tool & Platform Review** (https://communitygeeks.ai/services/#review): We try one job on a real game build and document what works, where it breaks and what your team can reproduce. Example: revise an attack animation and check the imported result for sliding feet, changed proportions, and broken loops, delivering clips, reproduction steps, and a clear fix list. Custom game development stays separate.
-- **Developer & Creator Research** (https://communitygeeks.ai/services/#research): We talk to developers who use your tool, tried it once or chose something else. We trace the decisions they made and what would make a second project worthwhile. We agree who to interview upfront with clear consent and walk your product team through the findings, separate from sales lead generation and from free editorial coverage at Chubby Boys Arcade.
-- **Workshops & Ongoing Partnership** (https://communitygeeks.ai/services/#partnership): We work through a production problem with your team, leave a working example and help you test it on the next build. Run as a standalone studio workshop or an ongoing collaboration alongside someone on your team (for example, keeping painted artwork aligned with playable geometry in Godot).
-- Also available separately on request: bespoke multi-week courses, custom game builds, studio player-feedback loops (https://communitygeeks.ai/services/studios/), and university or accelerator cohorts (https://communitygeeks.ai/services/programmes/).
+- [Services overview](https://communitygeeks.ai/services/): Developer Community & Partnerships, Developer Research, and AI Game Development Workshops & Advisory.
+- **Developer Community & Partnerships** (https://communitygeeks.ai/services/#community): Developer community strategy and hands-on establishment; creator and developer partnerships; game jams, developer programmes and collaborative events; identifying and bringing together relevant builders; helping companies establish credibility within developer communities.
+- **Developer Research** (https://communitygeeks.ai/services/#research): Firsthand conversations with active developers; understanding adoption, retention and purchasing decisions; cross-platform behaviour and production practices; why developers choose particular tools, abandon them or withhold commercial projects; qualitative research that informs product and community decisions.
+- **AI Game Development Workshops & Advisory** (https://communitygeeks.ai/services/#workshops): Practical workshops grounded in our own production experience; AI-assisted game development practices; helping teams understand current capabilities and limitations; ongoing strategic support where appropriate. Hands-on tool evaluation can be used as a method within engagements where helpful.
+- Also available separately on request: bespoke multi-week courses, studio player-feedback loops (https://communitygeeks.ai/services/studios/), and university or accelerator cohorts (https://communitygeeks.ai/services/programmes/).
 - Details, NDA and boundaries: https://communitygeeks.ai/services/game-tech/terms/
 
 ## Chubby Boys Studios & Chubby Boys Arcade
 
-Chubby Boys Studios is an independent game studio, and Chubby Boys Arcade is free and editorially independent. Clients never buy Arcade coverage, research participants, or access to Big Indie Pitch entrants.
+Chubby Boys Studios is a genuine independent game studio with its own creative ambitions. Chubby Boys Arcade is a free, editorially independent indie game showcase. Neither exists to generate consulting leads. Clients never purchase Arcade coverage, access private community members, or buy relationships with individual developers.
 
-- [Chubby Boys Studios](https://communitygeeks.ai/studio/): Interactive pop-up book showcasing original games, including *The War of Songs* (in-development German folklore action RPG inspired by Japanese woodblock prints), *Soi 8: World Brawl* (playable demo on Spawn at https://www.spawn.co/@detherion/soi-8-world-brawl; Muay Thai street brawler set in Bangkok where we added an AI co-op partner so players would not land in an empty room and rebuilt mobile controls), *Astroturfed* (in-development 2.5D sci-fi brawler in Godot 4 and Blender locking camera and playable geometry in Blender before generating room art), and *Noël: The Fight for Christmas*.
+- [Chubby Boys Studios](https://communitygeeks.ai/studio/): Interactive pop-up book showcasing original games, including *The War of Songs* (playable Chapter One Windows build on itch.io at https://detherion.itch.io/the-war-of-songs; official trailer at https://www.youtube.com/watch?v=BwMlSKTWgk0; medieval Thuringia action game in Godot and Blender painted like a Japanese woodblock print, in development), *Eighth Street: World Brawl* (playable demo on Spawn at https://www.spawn.co/@detherion/soi-8-world-brawl; Muay Thai street brawler set in Bangkok), *Astroturfed* (in-development 2.5D sci-fi brawler in Godot 4 and Blender), and *Noël: The Fight for Christmas*.
 - [Chubby Boys Arcade](https://communitygeeks.ai/arcade/): Independent showcase of browser-playable indie games and creator interviews on Founder TV, published every two weeks (Issue 01 live with *Betrayal Was Necessary* by @Interprex, *Talagaris: Thirteen Roads* by Drake McTine, and *死: One Hit Kill* by Chocopuff; next issue Sunday, 10 January 2027). Editorial selection is independent and free.
 
 ## Research & field notes
 
-- [All field notes](https://communitygeeks.ai/research/articles/): Production write-ups and field notes on AI game production, creator platforms, and developer communities. German archive: https://communitygeeks.ai/de/research/articles/
-- [Obs. 011: Keeping AI art locked to real level geometry in Godot 4](https://communitygeeks.ai/research/blockout-to-paint-godot-spatial-contract/): Fixed 20-degree orthographic blockout-to-paint workflow on Astroturfed (19 Dec 2026).
-- [Obs. 010: What shipping a multi-agent WebGPU game taught us about retention and craft](https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/): Early production write-up on Spawn playtesting and sprite registration (19 Dec 2026).
+- [All field notes](https://communitygeeks.ai/research/articles/): Field notes on developer communities, creator platforms, and building games with AI. German archive: https://communitygeeks.ai/de/research/articles/
+- [Obs. 011: Keeping AI art locked to real level geometry in Godot 4](https://communitygeeks.ai/research/blockout-to-paint-godot-spatial-contract/): Fixed 20-degree orthographic blockout-to-paint geometry notes on Astroturfed (19 Dec 2026).
+- [Obs. 010: What shipping a multi-agent WebGPU game taught us about retention and craft](https://communitygeeks.ai/research/multi-agent-webgpu-retention-craft/): Early production observations on Spawn playtesting and sprite registration (19 Dec 2026).
 - [Obs. 009: The End of the Line](https://communitygeeks.ai/research/the-end-of-the-line/): How community work around AI products moves beyond engagement metrics.
 - [Ultimate PDF case study](https://communitygeeks.ai/research/builder-ecosystems/ultimate-pdf/): How one community-built component is built, reused, and maintained around OutSystems.
 

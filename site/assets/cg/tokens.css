@@ -87,6 +87,23 @@
   --ac-standby-hi:#141A24;
   --ac-standby-lo:#080B10;
   --ac-standby-line:#1E2634;
+  /* Animator's Light Table & Direction B Selector tokens (Homepage) */
+  --lt-desk:#171B22;
+  --lt-desk-edge:#2E3643;
+  --lt-ivory:#F5EFE2;
+  --lt-ivory-deep:#E9DFCA;
+  --lt-ivory-line:#CFC3A9;
+  --lt-pencil:#6B6558;
+  --lt-rail:#3957C5;
+  --lt-rail-deep:#28419E;
+  --lt-rail-pin:#D8E2FA;
+  --lt-brass:#C89232;
+  --lt-brass-hi:#F2CA6B;
+  --lt-brass-lo:#8C5D14;
+  --lt-trace:#2E5BE0;
+  --lt-trace-hi:#7EA2FF;
+  --lt-ribbon:#B8292F;
+  --lt-ribbon-deep:#82191E;
 }
 
 /* Type scale (28 Oct 2026): four sizes, plus the hero subtitle size below. Weights 400 and 700 only.
@@ -152,6 +169,17 @@
   --t-ac-toast-lh:1;
   --t-exit-name-size:1rem;--t-exit-name-lh:1.08;
   --t-exit-sub-size:0.84375rem;--t-exit-sub-lh:1.1;
+  /* Homepage light-table & Direction B mechanical selector typography tokens */
+  --t-rail-size:clamp(0.8125rem,1.4vw,1.1875rem);--t-rail-lh:1.1;
+  --t-plaque-size:clamp(0.75rem,1.05vw,0.9375rem);--t-plaque-lh:1.2;
+  --t-crt-label-size:clamp(0.6875rem,0.95vw,0.875rem);--t-crt-label-lh:1.18;
+  --t-crt-sub-size:clamp(0.625rem,0.78vw,0.75rem);--t-crt-sub-lh:1.2;
+  --t-diagram-size:0.875rem;--t-diagram-lh:1.38;
+  --t-rail:var(--w-bold) var(--t-rail-size)/var(--t-rail-lh) var(--font);
+  --t-plaque:var(--w-bold) var(--t-plaque-size)/var(--t-plaque-lh) var(--font);
+  --t-crt-label:var(--w-bold) var(--t-crt-label-size)/var(--t-crt-label-lh) var(--font);
+  --t-crt-sub:var(--w-regular) var(--t-crt-sub-size)/var(--t-crt-sub-lh) var(--font);
+  --t-diagram:var(--w-regular) var(--t-diagram-size)/var(--t-diagram-lh) var(--font);
   /* Spacing (8px base) */
   --space-8:8px;--space-16:16px;--space-20:20px;--space-32:32px;
   /* Hero rhythm, 8px base */
